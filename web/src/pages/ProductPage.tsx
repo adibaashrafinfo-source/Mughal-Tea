@@ -1,20 +1,45 @@
+import { useEffect } from 'react'
 import { useParams } from 'react-router-dom'
-import { getProductBySlug } from '@/lib/content'
+import { content, getProductBySlug } from '@/lib/content'
+import AnnouncementBar from '@/components/AnnouncementBar'
+import Header from '@/components/Header'
+import Footer from '@/components/Footer'
+import WhatsAppFloat from '@/components/WhatsAppFloat'
+import ProductBreadcrumbTabs from '@/sections/product/ProductBreadcrumbTabs'
+import ProductHero from '@/sections/product/ProductHero'
+import ProductDetailsCards from '@/sections/product/ProductDetailsCards'
+import ProductBenefits from '@/sections/product/ProductBenefits'
+import ProductFacilityStrip from '@/sections/product/ProductFacilityStrip'
+import ProductCompareCards from '@/sections/product/ProductCompareCards'
+import ProductCtaBand from '@/sections/product/ProductCtaBand'
 
 export default function ProductPage() {
   const { slug } = useParams<{ slug: string }>()
   const product = slug ? getProductBySlug(slug) : undefined
 
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [slug])
+
   if (!product) {
-    return <main className="p-8">Product not found.</main>
+    return <main style={{ padding: 48, textAlign: 'center' }}>Product not found.</main>
   }
 
   return (
-    <main className="min-h-screen bg-cream-pure p-8 text-navy">
-      <h1 className="text-2xl font-heading-en">{product.name}</h1>
-      <p className="text-sm text-navy/70">
-        Product page will be built in Phase 3 against design-reference/product-{product.id}.reference.html.
-      </p>
-    </main>
+    <div style={{ width: '100%', minWidth: 320, background: '#FBF7EC', overflowX: 'hidden' }}>
+      <AnnouncementBar />
+      <Header navItems={content.nav.product} logoHref="/" cartHref="/#checkout" />
+      <main>
+        <ProductBreadcrumbTabs product={product} />
+        <ProductHero product={product} />
+        <ProductDetailsCards product={product} />
+        <ProductBenefits product={product} />
+        <ProductFacilityStrip />
+        <ProductCompareCards product={product} />
+        <ProductCtaBand product={product} />
+      </main>
+      <Footer compact />
+      <WhatsAppFloat />
+    </div>
   )
 }
