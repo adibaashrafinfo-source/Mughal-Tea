@@ -33,7 +33,7 @@ export default function Footer({ compact = false }: FooterProps) {
 
         {!compact && (
           <div style={{ flex: '1 1 180px', minWidth: 0 }}>
-            <h4 style={{ color: '#F2CF63', fontSize: 17, margin: '0 0 16px' }}>{t(content.footer.quickLinks as { bn: string; en: string })}</h4>
+            <p style={{ color: '#F2CF63', fontSize: 17, fontWeight: 700, margin: '0 0 16px' }}>{t(content.footer.quickLinks as { bn: string; en: string })}</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 16 }}>
               {(content.nav.landing as { href: string; label: { bn: string; en: string } }[]).map((item) => (
                 <a key={item.href} href={`/${item.href}`}>
@@ -46,7 +46,7 @@ export default function Footer({ compact = false }: FooterProps) {
 
         <div style={{ flex: compact ? '0 1 auto' : '1 1 180px', minWidth: 0 }}>
           {!compact && (
-            <h4 style={{ color: '#F2CF63', fontSize: 17, margin: '0 0 16px' }}>{t(content.footer.policies as { bn: string; en: string })}</h4>
+            <p style={{ color: '#F2CF63', fontSize: 17, fontWeight: 700, margin: '0 0 16px' }}>{t(content.footer.policies as { bn: string; en: string })}</p>
           )}
           <div style={{ display: 'flex', flexDirection: compact ? 'row' : 'column', gap: compact ? 8 : 10, fontSize: 16 }}>
             {compact && <Link to="/">{t({ bn: 'হোম', en: 'Home' })}</Link>}
@@ -62,7 +62,7 @@ export default function Footer({ compact = false }: FooterProps) {
 
         <div style={{ flex: compact ? '1 1 360px' : '1 1 280px', minWidth: 0 }}>
           {!compact && (
-            <h4 style={{ color: '#F2CF63', fontSize: 17, margin: '0 0 16px' }}>{t(content.footer.contact as { bn: string; en: string })}</h4>
+            <p style={{ color: '#F2CF63', fontSize: 17, fontWeight: 700, margin: '0 0 16px' }}>{t(content.footer.contact as { bn: string; en: string })}</p>
           )}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 16, lineHeight: 1.6 }}>
             <span>{t(contact.address)}</span>

@@ -19,5 +19,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
+    // src/e2e/** are Playwright specs (run via `npx playwright test`), not Vitest.
+    exclude: ['**/node_modules/**', '**/dist/**', 'src/e2e/**'],
   },
 })

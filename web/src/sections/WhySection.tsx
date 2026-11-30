@@ -33,7 +33,7 @@ export default function WhySection() {
                 <span style={{ width: 60, height: 60, borderRadius: '50%', background: '#F2CF63', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <Icon name={item.icon as keyof typeof content.icons} size={30} stroke="#0A4D3A" strokeWidth={1.8} />
                 </span>
-                <span style={{ fontFamily: "'Playfair Display',serif", fontWeight: 700, fontSize: 48, color: 'rgba(242,207,99,.4)' }}>
+                <span aria-hidden="true" style={{ fontFamily: "'Playfair Display',serif", fontWeight: 700, fontSize: 48, color: 'rgba(242,207,99,.4)' }}>
                   {locale === 'bn' ? bnDigits(item.n) : item.n}
                 </span>
               </div>

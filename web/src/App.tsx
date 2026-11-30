@@ -11,22 +11,10 @@ export default function App() {
       <Route path="/" element={<Landing />} />
       <Route path="/product/:slug" element={<ProductPage />} />
       <Route path="/order-success/:orderNo" element={<OrderSuccess />} />
-      <Route
-        path="/privacy"
-        element={<PolicyPage titleBn="প্রাইভেসি পলিসি" titleEn="Privacy Policy" />}
-      />
-      <Route
-        path="/terms"
-        element={<PolicyPage titleBn="শর্তাবলি" titleEn="Terms & Conditions" />}
-      />
-      <Route
-        path="/refund"
-        element={<PolicyPage titleBn="রিফান্ড ও রিটার্ন" titleEn="Refund & Return" />}
-      />
-      <Route
-        path="/shipping"
-        element={<PolicyPage titleBn="শিপিং পলিসি" titleEn="Shipping Policy" />}
-      />
+      <Route path="/privacy" element={<PolicyPage slug="privacy" />} />
+      <Route path="/terms" element={<PolicyPage slug="terms" />} />
+      <Route path="/refund" element={<PolicyPage slug="refund" />} />
+      <Route path="/shipping" element={<PolicyPage slug="shipping" />} />
       <Route path="/admin/*" element={<AdminApp />} />
     </Routes>
   )

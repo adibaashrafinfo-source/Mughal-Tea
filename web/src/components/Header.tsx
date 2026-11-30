@@ -73,11 +73,11 @@ export default function Header({ navItems, logoHref, cartHref = '#checkout' }: H
               cursor: 'pointer',
             }}
           >
-            <span style={{ opacity: locale === 'bn' ? 1 : 0.55 }}>বাংলা</span>
-            <span aria-hidden="true" style={{ opacity: 0.6 }}>
+            <span style={{ color: locale === 'bn' ? '#F2CF63' : '#C9D2EA' }}>বাংলা</span>
+            <span aria-hidden="true" style={{ color: '#C9D2EA' }}>
               |
             </span>
-            <span style={{ opacity: locale === 'en' ? 1 : 0.55 }}>EN</span>
+            <span style={{ color: locale === 'en' ? '#F2CF63' : '#C9D2EA' }}>EN</span>
           </button>
           <a
             href={cartHref}
