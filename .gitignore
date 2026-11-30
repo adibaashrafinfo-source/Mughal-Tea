@@ -1,0 +1,24 @@
+# Node
+web/node_modules/
+web/dist/
+web/dist-ssr/
+*.log
+
+# Env
+.env
+web/.env
+web/.env.local
+server/.env
+server/private/.env
+
+# Build output
+release/
+
+# OS / editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# PHP
+server/vendor/

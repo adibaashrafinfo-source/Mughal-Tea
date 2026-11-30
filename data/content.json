@@ -1,0 +1,1435 @@
+{
+  "_readme": "Single source of truth for all site copy + product data. Every user-facing string is {bn,en}. Prices for 100g/200g are SAMPLE values (only 500g came from the quotation) — keep them editable in the admin.",
+  "brand": {
+    "name": "Mughal Tea",
+    "tagline": {
+      "bn": "Shob Se Sheera Cha",
+      "en": "Shob Se Sheera Cha"
+    },
+    "taglineSecondary": "Mughal Tea – A Sip of Tranquility in Your Daily Cup of Tea.",
+    "footerBlurb": {
+      "bn": "বাছাইকৃত সেরা পাতা, প্রকৃতির আসল স্বাদ। সব সে শীরা চা।",
+      "en": "Hand-picked finest leaves, nature's true taste. Shob Se Sheera Cha."
+    },
+    "logo": "/assets/logo.jpg",
+    "copyright": {
+      "bn": "© ২০২৬ Mughal Tea. সর্বস্বত্ব সংরক্ষিত।",
+      "en": "© 2026 Mughal Tea. All rights reserved."
+    },
+    "designCredit": "Design: Abrar IT"
+  },
+  "contact": {
+    "hotline": "+8801322551100",
+    "hotlineDisplay": {
+      "bn": "০১৩২২-৫৫১১০০",
+      "en": "01322-551100"
+    },
+    "whatsapp": "https://wa.me/8801322551100",
+    "tel": "tel:+8801322551100",
+    "address": {
+      "bn": "কাউছার মোল্লা কলোনি, ইস্পাহানি গোডাউন, পাহাড়তলী, চট্টগ্রাম",
+      "en": "Kawser Molla Colony, Ispahani Godown, Pahartali, Chattogram"
+    },
+    "email": null,
+    "facebook": null,
+    "_todo": "Email / Facebook / Google Maps link not yet supplied — leave hidden until client provides."
+  },
+  "commerce": {
+    "currency": "BDT",
+    "currencySymbol": "৳",
+    "freeDeliveryThreshold": 1500,
+    "packSizes": [
+      100,
+      200,
+      500
+    ],
+    "defaultSize": 500,
+    "zones": [
+      {
+        "id": "ctg",
+        "fee": 60,
+        "label": {
+          "bn": "চট্টগ্রাম শহর",
+          "en": "Chattogram city"
+        }
+      },
+      {
+        "id": "dhaka",
+        "fee": 100,
+        "label": {
+          "bn": "ঢাকা",
+          "en": "Dhaka"
+        }
+      },
+      {
+        "id": "out",
+        "fee": 130,
+        "label": {
+          "bn": "সারা দেশ (অন্যান্য)",
+          "en": "Rest of Bangladesh"
+        }
+      }
+    ],
+    "zoneFeesAreSample": true,
+    "payments": [
+      {
+        "id": "cod",
+        "label": {
+          "bn": "ক্যাশ অন ডেলিভারি",
+          "en": "Cash on Delivery"
+        },
+        "enabledPhase1": true
+      },
+      {
+        "id": "bkash",
+        "label": {
+          "bn": "বিকাশ",
+          "en": "bKash"
+        },
+        "enabledPhase1": true,
+        "mode": "manual-trxid"
+      },
+      {
+        "id": "nagad",
+        "label": {
+          "bn": "নগদ",
+          "en": "Nagad"
+        },
+        "enabledPhase1": true,
+        "mode": "manual-trxid"
+      },
+      {
+        "id": "card",
+        "label": {
+          "bn": "কার্ড",
+          "en": "Card"
+        },
+        "enabledPhase1": false,
+        "mode": "gateway-phase2"
+      }
+    ],
+    "districts": [
+      [
+        "chattogram",
+        "চট্টগ্রাম",
+        "Chattogram"
+      ],
+      [
+        "dhaka",
+        "ঢাকা",
+        "Dhaka"
+      ],
+      [
+        "sylhet",
+        "সিলেট",
+        "Sylhet"
+      ],
+      [
+        "rajshahi",
+        "রাজশাহী",
+        "Rajshahi"
+      ],
+      [
+        "khulna",
+        "খুলনা",
+        "Khulna"
+      ],
+      [
+        "barishal",
+        "বরিশাল",
+        "Barishal"
+      ],
+      [
+        "rangpur",
+        "রংপুর",
+        "Rangpur"
+      ],
+      [
+        "mymensingh",
+        "ময়মনসিংহ",
+        "Mymensingh"
+      ],
+      [
+        "other",
+        "অন্যান্য",
+        "Other"
+      ]
+    ]
+  },
+  "i18n": {
+    "defaultLocale": "bn",
+    "locales": [
+      "bn",
+      "en"
+    ],
+    "digits": {
+      "bn": "Bangla digits ০-৯ everywhere (prices, qty, phone display, order no.)",
+      "en": "Latin digits 0-9"
+    },
+    "htmlLang": {
+      "bn": "bn",
+      "en": "en"
+    }
+  },
+  "announcement": [
+    {
+      "bn": "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি",
+      "en": "Cash on delivery all over Bangladesh"
+    },
+    {
+      "bn": "১,৫০০ টাকার উপরে অর্ডারে ফ্রি ডেলিভারি",
+      "en": "Free delivery on orders above ৳1,500"
+    },
+    {
+      "bn": "হটলাইন: ০১৩২২-৫৫১১০০",
+      "en": "Hotline: 01322-551100"
+    }
+  ],
+  "nav": {
+    "landing": [
+      {
+        "href": "#products",
+        "label": {
+          "bn": "আমাদের চা",
+          "en": "Our Tea"
+        }
+      },
+      {
+        "href": "#compare",
+        "label": {
+          "bn": "তুলনা",
+          "en": "Compare"
+        }
+      },
+      {
+        "href": "#facility",
+        "label": {
+          "bn": "সুবিধা",
+          "en": "Benefits"
+        }
+      },
+      {
+        "href": "#why",
+        "label": {
+          "bn": "কেন মুগল টি",
+          "en": "Why Mughal Tea"
+        }
+      },
+      {
+        "href": "#checkout",
+        "label": {
+          "bn": "অর্ডার",
+          "en": "Order"
+        }
+      }
+    ],
+    "product": [
+      {
+        "href": "/",
+        "label": {
+          "bn": "হোম",
+          "en": "Home"
+        }
+      },
+      {
+        "href": "#details",
+        "label": {
+          "bn": "বিবরণ",
+          "en": "Details"
+        }
+      },
+      {
+        "href": "#benefits",
+        "label": {
+          "bn": "উপকারিতা",
+          "en": "Benefits"
+        }
+      },
+      {
+        "href": "#compare",
+        "label": {
+          "bn": "তুলনা",
+          "en": "Compare"
+        }
+      }
+    ],
+    "cart": {
+      "bn": "কার্ট",
+      "en": "Cart"
+    }
+  },
+  "hero": {
+    "eyebrow": {
+      "bn": "প্রকৃতির উপহার · Shob Se Sheera Cha",
+      "en": "Nature's gift · Shob Se Sheera Cha"
+    },
+    "titleLine1": {
+      "bn": "বিশুদ্ধ চা,",
+      "en": "Pure tea,"
+    },
+    "titleLine2": {
+      "bn": "প্রতিটি চুমুকে প্রশান্তি",
+      "en": "peace in every sip"
+    },
+    "sub": {
+      "bn": "বাছাইকৃত সেরা পাতা থেকে তৈরি মুগল চা, যা আপনার সকালকে করবে আরও সতেজ এবং প্রাণবন্ত।",
+      "en": "Mughal tea made from hand-picked finest leaves — to make your mornings fresher and more lively."
+    },
+    "ctaPrimary": {
+      "bn": "চা কিনুন",
+      "en": "Buy tea"
+    },
+    "ctaSecondary": {
+      "bn": "হোয়াটসঅ্যাপে অর্ডার",
+      "en": "Order on WhatsApp"
+    },
+    "ticks": [
+      {
+        "bn": "১০০% ফ্রেশ পাতা",
+        "en": "100% fresh leaves"
+      },
+      {
+        "bn": "ক্যাশ অন ডেলিভারি",
+        "en": "Cash on delivery"
+      },
+      {
+        "bn": "১০০ / ২০০ / ৫০০ গ্রাম প্যাক",
+        "en": "100 / 200 / 500 g packs"
+      }
+    ],
+    "packs": [
+      "diamond",
+      "gold",
+      "silver"
+    ]
+  },
+  "trust": [
+    {
+      "icon": "leaf",
+      "title": {
+        "bn": "ফ্রেশ পাতা",
+        "en": "Fresh leaves"
+      },
+      "sub": {
+        "bn": "১০০% ফ্রেশ ও বিশুদ্ধ",
+        "en": "100% fresh & pure"
+      }
+    },
+    {
+      "icon": "truck",
+      "title": {
+        "bn": "দ্রুত ডেলিভারি",
+        "en": "Fast delivery"
+      },
+      "sub": {
+        "bn": "সারা বাংলাদেশে",
+        "en": "All over Bangladesh"
+      }
+    },
+    {
+      "icon": "cash",
+      "title": {
+        "bn": "ক্যাশ অন ডেলিভারি",
+        "en": "Cash on delivery"
+      },
+      "sub": {
+        "bn": "পণ্য হাতে পেয়ে টাকা দিন",
+        "en": "Pay when you receive"
+      }
+    },
+    {
+      "icon": "shield",
+      "title": {
+        "bn": "নিরাপদ পেমেন্ট",
+        "en": "Secure payment"
+      },
+      "sub": {
+        "bn": "বিকাশ, নগদ, কার্ড",
+        "en": "bKash, Nagad, card"
+      }
+    }
+  ],
+  "productsSection": {
+    "eyebrow": {
+      "bn": "আমাদের কালেকশন",
+      "en": "Our collection"
+    },
+    "title": {
+      "bn": "প্রিমিয়াম চা পাতা",
+      "en": "Premium tea leaves"
+    },
+    "sub": {
+      "bn": "আপনার পছন্দের স্বাদ অনুযায়ী বেছে নিন আমাদের বিশেষ কালেকশন থেকে। প্যাকের পরিমাণ বেছে সরাসরি অর্ডার করুন।",
+      "en": "Choose your favourite taste from our special collection. Pick a pack size and order directly."
+    }
+  },
+  "ui": {
+    "perUnit": {
+      "bn": "/ {size} গ্রাম",
+      "en": "/ {size} g"
+    },
+    "grams": {
+      "bn": "{n} গ্রাম",
+      "en": "{n} g"
+    },
+    "addToCart": {
+      "bn": "কার্টে যোগ করুন",
+      "en": "Add to cart"
+    },
+    "added": {
+      "bn": "যোগ হয়েছে",
+      "en": "Added"
+    },
+    "orderNow": {
+      "bn": "এখনই অর্ডার করুন",
+      "en": "Order now"
+    },
+    "packSize": {
+      "bn": "প্যাকের পরিমাণ",
+      "en": "Pack size"
+    },
+    "viewing": {
+      "bn": "আপনি দেখছেন",
+      "en": "You are viewing"
+    },
+    "viewProduct": {
+      "bn": "{name} দেখুন",
+      "en": "View {name}"
+    },
+    "features": {
+      "bn": "বৈশিষ্ট্য",
+      "en": "Feature"
+    },
+    "whatsappOrder": {
+      "bn": "হোয়াটসঅ্যাপে অর্ডার বা প্রশ্ন করুন:",
+      "en": "Order or ask on WhatsApp:"
+    },
+    "whatsappFloat": {
+      "bn": "অর্ডার করতে মেসেজ দিন",
+      "en": "Message us to order"
+    },
+    "whatsappKnow": {
+      "bn": "হোয়াটসঅ্যাপে জানুন",
+      "en": "Ask on WhatsApp"
+    },
+    "breadcrumbHome": {
+      "bn": "হোম",
+      "en": "Home"
+    },
+    "breadcrumbTea": {
+      "bn": "আমাদের চা",
+      "en": "Our Tea"
+    },
+    "cartEmpty": {
+      "bn": "আপনার কার্ট খালি",
+      "en": "Your cart is empty"
+    }
+  },
+  "compareSection": {
+    "eyebrow": {
+      "bn": "সহজে বেছে নিন",
+      "en": "Choose with ease"
+    },
+    "title": {
+      "bn": "তিনটি প্রোডাক্টের তুলনা",
+      "en": "Compare the three products"
+    },
+    "sub": {
+      "bn": "পছন্দের স্বাদ অনুযায়ী বেছে নিতে নিচের তুলনাটি দেখুন।",
+      "en": "See the comparison below to pick the taste you like."
+    },
+    "rows": {
+      "teaCategory": {
+        "bn": "Tea Category",
+        "en": "Tea Category"
+      },
+      "mainAppeal": {
+        "bn": "মূল আকর্ষণ",
+        "en": "Main appeal"
+      },
+      "suitability": {
+        "bn": "উপযোগিতা",
+        "en": "Suitability"
+      },
+      "packaging": {
+        "bn": "প্যাকেজিং",
+        "en": "Packaging"
+      }
+    },
+    "productPageTitle": {
+      "bn": "তিনটি প্রোডাক্টের তুলনা",
+      "en": "Compare the three products"
+    },
+    "productPageEyebrow": {
+      "bn": "অন্য ব্লেন্ড দেখুন",
+      "en": "Explore other blends"
+    }
+  },
+  "brandSection": {
+    "eyebrow": {
+      "bn": "Mughal Tea-এর বিশেষত্ব",
+      "en": "What makes Mughal Tea special"
+    },
+    "title": {
+      "bn": "কেন বেছে নেবেন Mughal Tea?",
+      "en": "Why choose Mughal Tea?"
+    },
+    "paras": [
+      {
+        "bn": "Mughal Tea শুধু একটি চায়ের নাম নয়, এটি প্রতিদিনের চা পানের মুহূর্তকে আরও উপভোগ্য করে তোলার একটি প্রচেষ্টা।",
+        "en": "Mughal Tea is not just a name for tea — it is an effort to make every daily tea moment more enjoyable."
+      },
+      {
+        "bn": "আমাদের প্রতিটি ব্লেন্ডে রয়েছে নিজস্ব বৈশিষ্ট্য, স্বাদ ও পছন্দের ভিন্নতা।",
+        "en": "Each of our blends has its own character, taste and personality."
+      }
+    ],
+    "quote": "Mughal Tea – A Sip of Tranquility in Your Daily Cup of Tea.",
+    "points": [
+      {
+        "bn": "Premium CTC Tea Collection",
+        "en": "Premium CTC Tea Collection"
+      },
+      {
+        "bn": "Gold, Diamond & Silver – তিনটি ভিন্ন পছন্দ",
+        "en": "Gold, Diamond & Silver – three different choices"
+      },
+      {
+        "bn": "দুধ চা ও রং চায়ের উপযোগী",
+        "en": "Suitable for milk tea and black tea"
+      },
+      {
+        "bn": "আকর্ষণীয় প্রিমিয়াম প্যাকেজিং",
+        "en": "Attractive premium packaging"
+      },
+      {
+        "bn": "প্রতিদিনের চা পানের জন্য বিশেষ আয়োজন",
+        "en": "A special treat for everyday tea drinking"
+      }
+    ]
+  },
+  "facilitySection": {
+    "eyebrow": {
+      "bn": "পণ্যের সুবিধা",
+      "en": "Our benefits"
+    },
+    "title": {
+      "bn": "অর্ডার থেকে ডেলিভারি, সবই নিশ্চিন্তে",
+      "en": "From order to delivery, worry-free"
+    },
+    "items": [
+      {
+        "icon": "cash",
+        "title": {
+          "bn": "ক্যাশ অন ডেলিভারি",
+          "en": "Cash on delivery"
+        },
+        "text": {
+          "bn": "পণ্য হাতে পেয়ে মূল্য পরিশোধ করুন। কোনো অগ্রিম ঝুঁকি নেই।",
+          "en": "Pay when you receive the product. No upfront risk."
+        },
+        "shortText": {
+          "bn": "পণ্য হাতে পেয়ে মূল্য পরিশোধ করুন।",
+          "en": "Pay when you receive the product."
+        }
+      },
+      {
+        "icon": "truck",
+        "title": {
+          "bn": "সারা দেশে ডেলিভারি",
+          "en": "Nationwide delivery"
+        },
+        "text": {
+          "bn": "কুরিয়ারের মাধ্যমে বাংলাদেশের যেকোনো প্রান্তে পৌঁছে যাবে আপনার চা।",
+          "en": "Your tea reaches any corner of Bangladesh by courier."
+        },
+        "shortText": {
+          "bn": "কুরিয়ারে বাংলাদেশের যেকোনো প্রান্তে।",
+          "en": "By courier to anywhere in Bangladesh."
+        }
+      },
+      {
+        "icon": "leaf",
+        "title": {
+          "bn": "১০০% ফ্রেশ ও বিশুদ্ধ",
+          "en": "100% fresh & pure"
+        },
+        "text": {
+          "bn": "বাছাইকৃত পাতা, সতেজ প্যাকেজিং, আসল স্বাদ ও সুবাস।",
+          "en": "Hand-picked leaves, fresh packaging, true taste and aroma."
+        }
+      },
+      {
+        "icon": "shield",
+        "title": {
+          "bn": "নিরাপদ পেমেন্ট",
+          "en": "Secure payment"
+        },
+        "text": {
+          "bn": "বিকাশ, নগদ, রকেট ও কার্ডে নিরাপদে পেমেন্ট করার সুযোগ।",
+          "en": "Pay safely with bKash, Nagad, Rocket and card."
+        },
+        "shortText": {
+          "bn": "বিকাশ, নগদ, রকেট ও কার্ডে পেমেন্ট।",
+          "en": "Pay with bKash, Nagad, Rocket and card."
+        }
+      },
+      {
+        "icon": "gift",
+        "title": {
+          "bn": "ফ্রি ডেলিভারি অফার",
+          "en": "Free delivery offer"
+        },
+        "text": {
+          "bn": "১,৫০০ টাকার উপরে অর্ডারে ডেলিভারি চার্জ সম্পূর্ণ ফ্রি।",
+          "en": "Delivery is completely free on orders above ৳1,500."
+        },
+        "shortText": {
+          "bn": "১,৫০০ টাকার উপরে অর্ডারে ডেলিভারি ফ্রি।",
+          "en": "Free delivery on orders above ৳1,500."
+        }
+      },
+      {
+        "icon": "shop",
+        "title": {
+          "bn": "ডিলার ও পাইকারি",
+          "en": "Dealers & wholesale"
+        },
+        "text": {
+          "bn": "রিটেইলারদের জন্য পাইকারি দাম এবং বিশেষ সাপোর্ট।",
+          "en": "Wholesale prices and special support for retailers."
+        }
+      }
+    ],
+    "productPageEyebrow": {
+      "bn": "অর্ডার সুবিধা",
+      "en": "Order benefits"
+    },
+    "productPageTitle": {
+      "bn": "অর্ডার করুন নিশ্চিন্তে",
+      "en": "Order with confidence"
+    }
+  },
+  "whySection": {
+    "eyebrow": {
+      "bn": "কেন মুগল টি",
+      "en": "Why Mughal Tea"
+    },
+    "title": {
+      "bn": "সরাসরি বাগান থেকে, আপনার কাপে",
+      "en": "From the garden, straight to your cup"
+    },
+    "sub": {
+      "bn": "আমরা নিশ্চিত করি সর্বোচ্চ গুণমান এবং আসল স্বাদ, যা আপনার প্রতিদিনের ক্লান্তি দূর করবে।",
+      "en": "We ensure the highest quality and true taste, to wash away your everyday tiredness."
+    },
+    "items": [
+      {
+        "n": "01",
+        "icon": "plant",
+        "title": {
+          "bn": "সরাসরি বাগান থেকে",
+          "en": "Straight from the garden"
+        },
+        "text": {
+          "bn": "সরাসরি চা বাগান থেকে সংগৃহীত সেরা মানের পাতা, মাঝখানে কোনো আপস নেই।",
+          "en": "Top-quality leaves collected directly from the tea garden — no compromise in between."
+        }
+      },
+      {
+        "n": "02",
+        "icon": "leaf",
+        "title": {
+          "bn": "পরিবেশবান্ধব চাষাবাদ",
+          "en": "Eco-friendly farming"
+        },
+        "text": {
+          "bn": "প্রকৃতির যত্ন নিয়ে উৎপাদিত আমাদের প্রতিটি পাতা, সম্পূর্ণ রাসায়নিক মুক্ত।",
+          "en": "Every leaf is grown with care for nature, completely chemical-free."
+        }
+      },
+      {
+        "n": "03",
+        "icon": "star",
+        "title": {
+          "bn": "বাছাইকৃত সেরা পাতা",
+          "en": "Hand-picked finest leaves"
+        },
+        "text": {
+          "bn": "শুধু সেরা পাতা বেছে নিয়ে তৈরি, যা আপনার প্রতিদিনের প্রতিটি কাপকে করে তোলে প্রাণবন্ত।",
+          "en": "Made by selecting only the finest leaves, making every daily cup lively."
+        }
+      }
+    ],
+    "_claimsNote": "'chemical-free', 'direct from garden' and 'eco-friendly' come from the client's supplied marketing copy. Ask the client to confirm they can substantiate these claims before launch."
+  },
+  "checkout": {
+    "eyebrow": {
+      "bn": "অর্ডার করুন",
+      "en": "Place your order"
+    },
+    "title": {
+      "bn": "চেকআউট",
+      "en": "Checkout"
+    },
+    "sub": {
+      "bn": "তথ্য দিন, বাকিটা আমরা সামলাব। ডেলিভারির সময় টাকা দিন।",
+      "en": "Fill in your details and we'll handle the rest. Pay on delivery."
+    },
+    "deliveryInfo": {
+      "bn": "ডেলিভারি তথ্য",
+      "en": "Delivery details"
+    },
+    "fields": {
+      "name": {
+        "bn": "আপনার নাম",
+        "en": "Your name"
+      },
+      "phone": {
+        "bn": "মোবাইল নম্বর",
+        "en": "Mobile number"
+      },
+      "district": {
+        "bn": "জেলা",
+        "en": "District"
+      },
+      "thana": {
+        "bn": "থানা / উপজেলা",
+        "en": "Thana / Upazila"
+      },
+      "address": {
+        "bn": "পূর্ণ ঠিকানা",
+        "en": "Full address"
+      },
+      "note": {
+        "bn": "অর্ডার নোট (ঐচ্ছিক)",
+        "en": "Order note (optional)"
+      },
+      "trxid": {
+        "bn": "ট্রানজেকশন আইডি (TrxID)",
+        "en": "Transaction ID (TrxID)"
+      }
+    },
+    "zoneTitle": {
+      "bn": "ডেলিভারি এলাকা",
+      "en": "Delivery area"
+    },
+    "payTitle": {
+      "bn": "পেমেন্ট পদ্ধতি",
+      "en": "Payment method"
+    },
+    "summaryTitle": {
+      "bn": "আপনার অর্ডার",
+      "en": "Your order"
+    },
+    "freeBarMore": {
+      "bn": "আর ৳ {amount} কিনলেই ফ্রি ডেলিভারি",
+      "en": "Add ৳ {amount} more for free delivery"
+    },
+    "freeBarDone": {
+      "bn": "অভিনন্দন! আপনি ফ্রি ডেলিভারি পাচ্ছেন",
+      "en": "Congratulations! You get free delivery"
+    },
+    "subtotal": {
+      "bn": "সাবটোটাল",
+      "en": "Subtotal"
+    },
+    "delivery": {
+      "bn": "ডেলিভারি চার্জ",
+      "en": "Delivery charge"
+    },
+    "free": {
+      "bn": "ফ্রি",
+      "en": "Free"
+    },
+    "total": {
+      "bn": "মোট",
+      "en": "Total"
+    },
+    "confirm": {
+      "bn": "অর্ডার নিশ্চিত করুন",
+      "en": "Confirm order"
+    },
+    "payNote": {
+      "bn": "পেমেন্ট: {method} · নিরাপদ ও দ্রুত ডেলিভারি",
+      "en": "Payment: {method} · Safe & fast delivery"
+    },
+    "success": {
+      "title": {
+        "bn": "অর্ডার সম্পন্ন হয়েছে!",
+        "en": "Order placed!"
+      },
+      "text": {
+        "bn": "ধন্যবাদ! আমাদের প্রতিনিধি শীঘ্রই কনফার্মেশনের জন্য আপনাকে কল করবেন।",
+        "en": "Thank you! Our representative will call you shortly to confirm."
+      },
+      "orderNo": {
+        "bn": "অর্ডার নম্বর",
+        "en": "Order number"
+      },
+      "again": {
+        "bn": "আরও অর্ডার করুন",
+        "en": "Order more"
+      }
+    },
+    "_successCopyNote": "Success copy is my wording (the original prototype's success state text was placeholder) — client may edit.",
+    "validation": {
+      "required": {
+        "bn": "এই তথ্যটি আবশ্যক",
+        "en": "This field is required"
+      },
+      "phone": {
+        "bn": "সঠিক মোবাইল নম্বর দিন (যেমন ০১৭XXXXXXXX)",
+        "en": "Enter a valid mobile number (e.g. 017XXXXXXXX)"
+      }
+    }
+  },
+  "dealerCta": {
+    "title": {
+      "bn": "মুগল টি ডিলার হতে চান?",
+      "en": "Want to become a Mughal Tea dealer?"
+    },
+    "sub": {
+      "bn": "পাইকারি দাম, বিশেষ সাপোর্ট এবং দ্রুত ডেলিভারি। আজই যোগাযোগ করুন।",
+      "en": "Wholesale prices, special support and fast delivery. Contact us today."
+    },
+    "button": {
+      "bn": "ডিলার আবেদন করুন",
+      "en": "Apply as dealer"
+    },
+    "whatsappPrefill": {
+      "bn": "আমি Mughal Tea ডিলার হতে আগ্রহী।",
+      "en": "I am interested in becoming a Mughal Tea dealer."
+    }
+  },
+  "productPage": {
+    "featuresEyebrow": {
+      "bn": "প্রোডাক্ট বৈশিষ্ট্য",
+      "en": "Product features"
+    },
+    "featuresTitle": {
+      "bn": "কেন {name} অন্যান্য চায়ের থেকে আলাদা?",
+      "en": "Why is {name} different from other teas?"
+    },
+    "specEyebrow": {
+      "bn": "এক নজরে",
+      "en": "At a glance"
+    },
+    "specTitle": {
+      "bn": "প্রোডাক্ট তথ্য",
+      "en": "Product information"
+    },
+    "specLabels": {
+      "teaCategory": {
+        "bn": "Tea Category",
+        "en": "Tea Category"
+      },
+      "mainAppeal": {
+        "bn": "মূল আকর্ষণ",
+        "en": "Main appeal"
+      },
+      "suitability": {
+        "bn": "উপযোগিতা",
+        "en": "Suitability"
+      },
+      "usage": {
+        "bn": "ব্যবহার",
+        "en": "Usage"
+      },
+      "packaging": {
+        "bn": "প্যাকেজিং",
+        "en": "Packaging"
+      },
+      "packSize": {
+        "bn": "প্যাক সাইজ",
+        "en": "Pack size"
+      }
+    },
+    "packSizeValue": {
+      "bn": "১০০ / ২০০ / ৫০০ গ্রাম",
+      "en": "100 / 200 / 500 g"
+    },
+    "benefitsEyebrow": {
+      "bn": "উপকারিতা",
+      "en": "Benefits"
+    },
+    "benefitsTitle": {
+      "bn": "শরীরের জন্য সম্ভাব্য উপকারিতা",
+      "en": "Possible benefits for the body"
+    },
+    "disclaimer": {
+      "bn": "* এগুলো সম্ভাব্য উপকারিতা; ব্যক্তিভেদে ভিন্ন হতে পারে। এটি চিকিৎসা পরামর্শ নয়।",
+      "en": "* These are possible benefits and may vary from person to person. This is not medical advice."
+    },
+    "ctaBand": {
+      "title": {
+        "bn": "{name} – {headline}",
+        "en": "{name} – {headline}"
+      },
+      "order": {
+        "bn": "এখনই অর্ডার করুন",
+        "en": "Order now"
+      },
+      "whatsapp": {
+        "bn": "হোয়াটসঅ্যাপে জানুন",
+        "en": "Ask on WhatsApp"
+      }
+    }
+  },
+  "footer": {
+    "quickLinks": {
+      "bn": "দ্রুত লিংক",
+      "en": "Quick links"
+    },
+    "policies": {
+      "bn": "নীতিমালা",
+      "en": "Policies"
+    },
+    "contact": {
+      "bn": "যোগাযোগ",
+      "en": "Contact"
+    },
+    "paymentLine": {
+      "bn": "বিকাশ · নগদ · রকেট · কার্ড · ক্যাশ অন ডেলিভারি",
+      "en": "bKash · Nagad · Rocket · Card · Cash on delivery"
+    },
+    "policyLinks": [
+      {
+        "href": "/privacy",
+        "label": {
+          "bn": "প্রাইভেসি পলিসি",
+          "en": "Privacy Policy"
+        }
+      },
+      {
+        "href": "/terms",
+        "label": {
+          "bn": "শর্তাবলি",
+          "en": "Terms & Conditions"
+        }
+      },
+      {
+        "href": "/refund",
+        "label": {
+          "bn": "রিফান্ড ও রিটার্ন",
+          "en": "Refund & Return"
+        }
+      },
+      {
+        "href": "/shipping",
+        "label": {
+          "bn": "শিপিং পলিসি",
+          "en": "Shipping Policy"
+        }
+      }
+    ],
+    "_policyNote": "Policy pages are placeholders — generate sensible BD e-commerce templates in both languages and mark them 'to be reviewed by client'."
+  },
+  "seo": {
+    "home": {
+      "title": {
+        "bn": "Mughal Tea – বিশুদ্ধ প্রিমিয়াম CTC চা | সব সে শীরা চা",
+        "en": "Mughal Tea – Pure Premium CTC Tea | Shob Se Sheera Cha"
+      },
+      "description": {
+        "bn": "Mughal Gold, Diamond ও Silver – প্রিমিয়াম CTC চা। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি, ১,৫০০ টাকার উপরে ফ্রি ডেলিভারি।",
+        "en": "Mughal Gold, Diamond & Silver premium CTC tea. Cash on delivery across Bangladesh, free delivery above ৳1,500."
+      }
+    },
+    "locale": "bn_BD"
+  },
+  "icons": {
+    "leaf": "M5 19c0-8 5-13 14-14 0 9-5 14-13 14M5 19l7-7",
+    "truck": "M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z",
+    "cash": "M3 6h18v12H3zM12 15a3 3 0 100-6 3 3 0 000 6z",
+    "shield": "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4",
+    "gift": "M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0",
+    "shop": "M4 10l1-5h14l1 5M5 10v9h14v-9M9 19v-5h6v5",
+    "star": "M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z",
+    "bolt": "M13 2L4 14h7l-1 8 9-12h-7z",
+    "cup": "M5 8h12v5a5 5 0 01-5 5h-2a5 5 0 01-5-5zM17 9h2a2 2 0 010 4h-2",
+    "plant": "M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6M12 14c0-3 2-5 6-5 0 3-2 5-6 5"
+  },
+  "products": [
+    {
+      "id": "gold",
+      "slug": "mughal-gold",
+      "name": "Mughal Gold",
+      "sort": 1,
+      "subtitle": {
+        "bn": "Premium CTC Tea Blend",
+        "en": "Premium CTC Tea Blend"
+      },
+      "category": "Premium CTC",
+      "catLabel": "PREMIUM CTC",
+      "badge": {
+        "bn": "বেস্ট সেলার",
+        "en": "Best Seller"
+      },
+      "headline": {
+        "bn": "প্রতিদিনের চায়ে রাজকীয় স্বাদের ছোঁয়া।",
+        "en": "A royal touch of flavour in your everyday tea."
+      },
+      "tagline": {
+        "bn": "প্রকৃতি থেকে সরাসরি সতেজতার অনুভূতি, আপনার প্রতিটি কাপে।",
+        "en": "Straight-from-nature freshness, in every cup."
+      },
+      "intro": [
+        {
+          "bn": "Mughal Gold হলো রুচিশীল চা-প্রেমীদের জন্য তৈরি একটি প্রিমিয়াম CTC চায়ের ব্লেন্ড। এর বিশেষত্ব হলো চায়ের ঐতিহ্যবাহী স্বাদ, মন মাতানো ঘ্রাণ এবং প্রতিদিনের চায়ের মুহূর্তকে আরও উপভোগ্য করে তোলার অভিজ্ঞতা।",
+          "en": "Mughal Gold is a premium CTC tea blend made for discerning tea lovers. It is known for its traditional taste, captivating aroma and the way it makes every daily tea moment more enjoyable."
+        },
+        {
+          "bn": "যারা প্রতিদিনের চায়ে প্রিমিয়াম স্বাদ ও আভিজাত্যের ছোঁয়া খুঁজছেন, তাদের জন্য Mughal Gold হতে পারে দারুণ একটি পছন্দ।",
+          "en": "If you are looking for a premium taste and a touch of elegance in your daily tea, Mughal Gold can be a great choice."
+        }
+      ],
+      "cardFeatures": [
+        {
+          "bn": "Premium CTC Tea Blend",
+          "en": "Premium CTC Tea Blend"
+        },
+        {
+          "bn": "মনোরম ঘ্রাণ ও আকর্ষণীয় স্বাদের অভিজ্ঞতা",
+          "en": "A pleasant aroma and an appealing taste experience"
+        },
+        {
+          "bn": "দুধ চা ও রং চা তৈরিতে ব্যবহার করা যায়",
+          "en": "Suitable for both milk tea and black (red) tea"
+        }
+      ],
+      "features": [
+        {
+          "bn": "Premium CTC Tea Blend।",
+          "en": "Premium CTC Tea Blend."
+        },
+        {
+          "bn": "মনোরম চায়ের ঘ্রাণ ও আকর্ষণীয় স্বাদের অভিজ্ঞতা।",
+          "en": "A pleasant tea aroma and an appealing taste experience."
+        },
+        {
+          "bn": "প্রতিদিনের চা পানের জন্য উপযোগী।",
+          "en": "Suitable for everyday tea drinking."
+        },
+        {
+          "bn": "দুধ চা ও রং চা তৈরিতে ব্যবহার করা যায়।",
+          "en": "Can be used to make both milk tea and black tea."
+        },
+        {
+          "bn": "প্রিমিয়াম প্যাকেজিং ও মানসম্মত উপস্থাপনা।",
+          "en": "Premium packaging and quality presentation."
+        }
+      ],
+      "benefits": [
+        {
+          "title": {
+            "bn": "সতর্কতা ও মনোযোগ",
+            "en": "Alertness & focus"
+          },
+          "text": {
+            "bn": "চায়ের প্রাকৃতিক ক্যাফেইন সাময়িকভাবে সতর্কতা ও মনোযোগ বাড়াতে সাহায্য করতে পারে।",
+            "en": "The natural caffeine in tea may temporarily help improve alertness and focus."
+          }
+        },
+        {
+          "title": {
+            "bn": "অ্যান্টিঅক্সিডেন্ট",
+            "en": "Antioxidants"
+          },
+          "text": {
+            "bn": "ব্ল্যাক টিতে থাকা পলিফেনল শরীরের কোষকে অক্সিডেটিভ ক্ষতি থেকে সুরক্ষায় ভূমিকা রাখতে পারে।",
+            "en": "Polyphenols in black tea may help protect the body's cells from oxidative damage."
+          }
+        },
+        {
+          "title": {
+            "bn": "সতেজ অনুভূতি",
+            "en": "A refreshed feeling"
+          },
+          "text": {
+            "bn": "এক কাপ চা দৈনন্দিন ক্লান্তির মাঝে সতেজতার অনুভূতি দিতে পারে।",
+            "en": "A cup of tea can bring a feeling of freshness in the middle of daily tiredness."
+          }
+        },
+        {
+          "title": {
+            "bn": "রিল্যাক্সেশন",
+            "en": "Relaxation"
+          },
+          "text": {
+            "bn": "বিরতির সময়ে এক কাপ চা উপভোগ করা মানসিক প্রশান্তির একটি সুন্দর অভ্যাস হতে পারে।",
+            "en": "Enjoying a cup of tea during a break can be a lovely habit for peace of mind."
+          }
+        }
+      ],
+      "specs": {
+        "teaCategory": {
+          "bn": "Premium CTC",
+          "en": "Premium CTC"
+        },
+        "mainAppeal": {
+          "bn": "প্রিমিয়াম স্বাদ",
+          "en": "Premium taste"
+        },
+        "suitability": {
+          "bn": "দৈনন্দিন চা",
+          "en": "Everyday tea"
+        },
+        "usage": {
+          "bn": "দুধ চা ও রং চা",
+          "en": "Milk tea & black tea"
+        },
+        "packaging": {
+          "bn": "Gold & Cream",
+          "en": "Gold & Cream"
+        }
+      },
+      "compare": {
+        "teaCategory": "Premium CTC",
+        "mainAppeal": {
+          "bn": "প্রিমিয়াম স্বাদ",
+          "en": "Premium taste"
+        },
+        "suitability": {
+          "bn": "দৈনন্দিন চা",
+          "en": "Everyday tea"
+        },
+        "packaging": "Gold & Cream"
+      },
+      "image": "/assets/gold.jpg",
+      "theme": {
+        "tint": "#FBF1D4",
+        "body": "#1B1409",
+        "seal": "#2A1E0C",
+        "ink": "#F2CF63",
+        "accent": "#FFFFFF",
+        "chip": "#2A1E0C"
+      },
+      "prices": {
+        "100": 105,
+        "200": 200,
+        "500": 480
+      }
+    },
+    {
+      "id": "diamond",
+      "slug": "mughal-diamond",
+      "name": "Mughal Diamond",
+      "sort": 2,
+      "subtitle": {
+        "bn": "Premium Blend of Fresh CTC Tea",
+        "en": "Premium Blend of Fresh CTC Tea"
+      },
+      "category": "Fresh CTC Blend",
+      "catLabel": "FRESH CTC BLEND",
+      "badge": {
+        "bn": "নতুন",
+        "en": "New"
+      },
+      "headline": {
+        "bn": "প্রতিটি চুমুকে সতেজতার নতুন অনুভূতি।",
+        "en": "A new feeling of freshness in every sip."
+      },
+      "tagline": {
+        "bn": "প্রিমিয়াম স্বাদের আসল চা, যে স্বাদ আপনি ভুলতে পারবেন না।",
+        "en": "Genuine tea with a premium taste you will not forget."
+      },
+      "intro": [
+        {
+          "bn": "Mughal Diamond তৈরি করা হয়েছে তাদের কথা মাথায় রেখে, যারা চায়ের স্বাদ ও ঘ্রাণের পাশাপাশি প্রতিটি কাপে সতেজতার অভিজ্ঞতা পছন্দ করেন।",
+          "en": "Mughal Diamond is made for those who love the experience of freshness in every cup, along with the taste and aroma of tea."
+        },
+        {
+          "bn": "এটি একটি Premium Blend of Fresh CTC Tea। চায়ের পরিচিত ঐতিহ্যবাহী স্বাদের সঙ্গে প্রতিদিনের চা পানের মুহূর্তকে আরও উপভোগ্য করে তোলাই এর মূল আকর্ষণ।",
+          "en": "It is a Premium Blend of Fresh CTC Tea. Its main appeal is the familiar traditional tea taste that makes your everyday tea moment even more enjoyable."
+        }
+      ],
+      "cardFeatures": [
+        {
+          "bn": "Fresh CTC Tea Blend",
+          "en": "Fresh CTC Tea Blend"
+        },
+        {
+          "bn": "চায়ের স্বাদ ও ঘ্রাণের প্রতি বিশেষ গুরুত্ব",
+          "en": "Special focus on tea taste and aroma"
+        },
+        {
+          "bn": "দুধ চা ও রং চা, দুইভাবেই উপভোগ্য",
+          "en": "Enjoyable as both milk tea and black tea"
+        }
+      ],
+      "features": [
+        {
+          "bn": "Fresh CTC Tea Blend হিসেবে উপস্থাপিত।",
+          "en": "Presented as a Fresh CTC Tea Blend."
+        },
+        {
+          "bn": "চায়ের স্বাদ ও ঘ্রাণের প্রতি বিশেষ গুরুত্ব।",
+          "en": "Special focus on the taste and aroma of tea."
+        },
+        {
+          "bn": "প্রতিদিনের চা পানের জন্য উপযোগী।",
+          "en": "Suitable for everyday tea drinking."
+        },
+        {
+          "bn": "দুধ চা ও রং চা—দুইভাবেই উপভোগ করা যায়।",
+          "en": "Can be enjoyed as both milk tea and black tea."
+        },
+        {
+          "bn": "যারা প্রিমিয়াম চায়ের অভিজ্ঞতা চান তাদের জন্য আকর্ষণীয় পছন্দ।",
+          "en": "An attractive choice for those who want a premium tea experience."
+        }
+      ],
+      "benefits": [
+        {
+          "title": {
+            "bn": "প্রাকৃতিক অ্যান্টিঅক্সিডেন্ট",
+            "en": "Natural antioxidants"
+          },
+          "text": {
+            "bn": "ব্ল্যাক টির পলিফেনল শরীরের স্বাভাবিক অ্যান্টিঅক্সিডেন্ট প্রতিরক্ষা ব্যবস্থায় ভূমিকা রাখতে পারে।",
+            "en": "Polyphenols in black tea may support the body's natural antioxidant defences."
+          }
+        },
+        {
+          "title": {
+            "bn": "মানসিক সতর্কতা",
+            "en": "Mental alertness"
+          },
+          "text": {
+            "bn": "ক্যাফেইন সাময়িকভাবে মনোযোগ ও সজাগ থাকতে সহায়তা করতে পারে।",
+            "en": "Caffeine may temporarily help with focus and staying awake."
+          }
+        },
+        {
+          "title": {
+            "bn": "দৈনন্দিন সতেজতা",
+            "en": "Everyday freshness"
+          },
+          "text": {
+            "bn": "কাজের বিরতিতে এক কাপ চা সতেজ অনুভূতি দিতে পারে।",
+            "en": "A cup of tea during a work break can give a refreshed feeling."
+          }
+        },
+        {
+          "title": {
+            "bn": "উপভোগ্য পানীয়",
+            "en": "An enjoyable drink"
+          },
+          "text": {
+            "bn": "পর্যাপ্ত চিনি ছাড়া চা দৈনন্দিন পানীয়ের একটি ভালো বিকল্প হতে পারে।",
+            "en": "Tea without added sugar can be a good option among everyday drinks."
+          }
+        }
+      ],
+      "specs": {
+        "teaCategory": {
+          "bn": "Fresh CTC Blend",
+          "en": "Fresh CTC Blend"
+        },
+        "mainAppeal": {
+          "bn": "সতেজতার অনুভূতি",
+          "en": "A feeling of freshness"
+        },
+        "suitability": {
+          "bn": "দৈনন্দিন চা",
+          "en": "Everyday tea"
+        },
+        "usage": {
+          "bn": "দুধ চা ও রং চা",
+          "en": "Milk tea & black tea"
+        },
+        "packaging": {
+          "bn": "Blue & White",
+          "en": "Blue & White"
+        }
+      },
+      "compare": {
+        "teaCategory": "Fresh CTC Blend",
+        "mainAppeal": {
+          "bn": "সতেজতার অনুভূতি",
+          "en": "A feeling of freshness"
+        },
+        "suitability": {
+          "bn": "দৈনন্দিন চা",
+          "en": "Everyday tea"
+        },
+        "packaging": "Blue & White"
+      },
+      "image": "/assets/diamond.jpg",
+      "theme": {
+        "tint": "#E3F1F6",
+        "body": "#F1F8FA",
+        "seal": "#BFDDE8",
+        "ink": "#0B1E4A",
+        "accent": "#1E6FA8",
+        "chip": "#BFDDE8"
+      },
+      "prices": {
+        "100": 115,
+        "200": 215,
+        "500": 520
+      }
+    },
+    {
+      "id": "silver",
+      "slug": "mughal-silver",
+      "name": "Mughal Silver",
+      "sort": 3,
+      "subtitle": {
+        "bn": "High Strength & Fine CTC Tea",
+        "en": "High Strength & Fine CTC Tea"
+      },
+      "category": "High Strength CTC",
+      "catLabel": "HIGH STRENGTH CTC",
+      "badge": {
+        "bn": "হাই স্ট্রেংথ",
+        "en": "High Strength"
+      },
+      "headline": {
+        "bn": "যারা গাঢ় চা ভালোবাসেন, তাদের জন্য বিশেষ আয়োজন।",
+        "en": "A special treat for those who love a strong cup."
+      },
+      "tagline": {
+        "bn": "এক কাপ গাঢ় চা, সকালে কিংবা দিনের যেকোনো সময়ে।",
+        "en": "A cup of strong tea, in the morning or any time of the day."
+      },
+      "intro": [
+        {
+          "bn": "Mughal Silver বিশেষভাবে সেই চা-প্রেমীদের জন্য, যারা চায়ের কাপে একটু বেশি শক্তিশালী স্বাদ ও গাঢ় চায়ের অনুভূতি পছন্দ করেন।",
+          "en": "Mughal Silver is made especially for tea lovers who prefer a slightly stronger taste and the feel of a darker, bolder cup."
+        },
+        {
+          "bn": "High Strength & Fine CTC Quality Tea হিসেবে Mughal Silver আপনাকে দেবে ঐতিহ্যবাহী চায়ের স্বাদ উপভোগ করার সুযোগ। যারা সকালে কিংবা দিনের যেকোনো সময়ে এক কাপ গাঢ় চা পছন্দ করেন, তাদের জন্য এটি একটি আকর্ষণীয় নির্বাচন।",
+          "en": "As a High Strength & Fine CTC Quality Tea, Mughal Silver lets you enjoy the traditional taste of tea. It is an attractive choice for anyone who likes a strong cup in the morning or at any time of day."
+        }
+      ],
+      "cardFeatures": [
+        {
+          "bn": "High Strength CTC Tea",
+          "en": "High Strength CTC Tea"
+        },
+        {
+          "bn": "Fine CTC Quality-এর ওপর গুরুত্ব",
+          "en": "Focus on fine CTC quality"
+        },
+        {
+          "bn": "দুধ চা তৈরির জন্য আকর্ষণীয় পছন্দ",
+          "en": "An appealing choice for milk tea"
+        }
+      ],
+      "features": [
+        {
+          "bn": "High Strength CTC Tea।",
+          "en": "High Strength CTC Tea."
+        },
+        {
+          "bn": "Fine CTC Quality-এর ওপর গুরুত্ব।",
+          "en": "Focus on fine CTC quality."
+        },
+        {
+          "bn": "গাঢ় চায়ের স্বাদ পছন্দ করেন এমন ক্রেতাদের জন্য উপযোগী।",
+          "en": "Suitable for customers who prefer a strong tea taste."
+        },
+        {
+          "bn": "দুধ চা তৈরির জন্য আকর্ষণীয় পছন্দ।",
+          "en": "An appealing choice for making milk tea."
+        },
+        {
+          "bn": "প্রতিদিনের চা পানের অভিজ্ঞতায় শক্তিশালী স্বাদের অনুভূতি।",
+          "en": "A strong-flavour feel in your daily tea experience."
+        }
+      ],
+      "benefits": [
+        {
+          "title": {
+            "bn": "সজাগ থাকতে সহায়তা",
+            "en": "Helps you stay alert"
+          },
+          "text": {
+            "bn": "চায়ের ক্যাফেইন সাময়িকভাবে ঘুমঘুম ভাব কমিয়ে সতর্কতা বাড়াতে পারে।",
+            "en": "The caffeine in tea may temporarily reduce drowsiness and raise alertness."
+          }
+        },
+        {
+          "title": {
+            "bn": "অ্যান্টিঅক্সিডেন্ট উপাদান",
+            "en": "Antioxidant compounds"
+          },
+          "text": {
+            "bn": "ব্ল্যাক টিতে থাকা পলিফেনল শরীরের কোষের সুরক্ষায় ভূমিকা রাখতে পারে।",
+            "en": "Polyphenols in black tea may play a role in protecting the body's cells."
+          }
+        },
+        {
+          "title": {
+            "bn": "কর্মব্যস্ত দিনে সতেজতা",
+            "en": "Freshness on a busy day"
+          },
+          "text": {
+            "bn": "কাজের ফাঁকে এক কাপ চা সতেজ অনুভূতি দিতে পারে।",
+            "en": "A cup of tea between tasks can give a refreshed feeling."
+          }
+        },
+        {
+          "title": {
+            "bn": "চিনি নিয়ন্ত্রণের সুযোগ",
+            "en": "Chance to cut down sugar"
+          },
+          "text": {
+            "bn": "চিনি ছাড়া পান করলে অতিরিক্ত চিনি গ্রহণ এড়ানো যায়।",
+            "en": "Drinking it without sugar helps you avoid extra sugar intake."
+          }
+        }
+      ],
+      "specs": {
+        "teaCategory": {
+          "bn": "High Strength CTC",
+          "en": "High Strength CTC"
+        },
+        "mainAppeal": {
+          "bn": "গাঢ় স্বাদ",
+          "en": "Bold, strong taste"
+        },
+        "suitability": {
+          "bn": "স্ট্রং টি পছন্দকারীদের জন্য",
+          "en": "For strong-tea lovers"
+        },
+        "usage": {
+          "bn": "দুধ চা",
+          "en": "Milk tea"
+        },
+        "packaging": {
+          "bn": "Silver & White",
+          "en": "Silver & White"
+        }
+      },
+      "compare": {
+        "teaCategory": "High Strength CTC",
+        "mainAppeal": {
+          "bn": "গাঢ় স্বাদ",
+          "en": "Bold, strong taste"
+        },
+        "suitability": {
+          "bn": "স্ট্রং টি পছন্দকারীদের জন্য",
+          "en": "For strong-tea lovers"
+        },
+        "packaging": "Silver & White"
+      },
+      "image": "/assets/silver.jpg",
+      "theme": {
+        "tint": "#ECEEF2",
+        "body": "#EDEEF1",
+        "seal": "#C4C8D2",
+        "ink": "#0B1E4A",
+        "accent": "#5B6784",
+        "chip": "#C4C8D2"
+      },
+      "prices": {
+        "100": 55,
+        "200": 105,
+        "500": 250
+      }
+    }
+  ]
+}

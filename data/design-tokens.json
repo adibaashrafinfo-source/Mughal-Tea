@@ -1,0 +1,33 @@
+{
+  "_readme": "PLACEHOLDER — the real design-tokens.json from the handoff package was not provided. Values below are reconstructed from docs/SPEC.md and data/content.json (theme colours per product, SPEC §2/§10 colours) so Phase 0/1 can proceed. Replace this file with the client's real design-tokens.json as soon as it is available, then re-run the Tailwind theme check against design-reference/*.reference.html.",
+  "color": {
+    "navy": "#0B1E4A",
+    "navyDeep": "#07142F",
+    "gold": "#F2CF63",
+    "goldDeep": "#D9A520",
+    "goldText": "#8A6200",
+    "cream": "#FBF7EC",
+    "creamAlt": "#F4EEDC",
+    "creamSelected": "#FBF1D4",
+    "creamPure": "#FFFEFA",
+    "borderSand": "#D9D2BE",
+    "borderCream": "#EDE5CC",
+    "teaGreen": "#0A4D3A",
+    "white": "#FFFFFF",
+    "focusRing": "#D9A520"
+  },
+  "radius": {
+    "card": "24px",
+    "pill": "999px"
+  },
+  "font": {
+    "body": "'Hind Siliguri', sans-serif",
+    "headingBn": "'Noto Serif Bengali', serif",
+    "headingEn": "'Playfair Display', serif"
+  },
+  "motion": {
+    "reducedMotionMediaQuery": "(prefers-reduced-motion: reduce)",
+    "hoverLift": "6px",
+    "whatsappPulse": "2.2s"
+  }
+}
