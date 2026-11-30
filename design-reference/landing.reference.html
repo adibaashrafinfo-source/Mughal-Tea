@@ -1,0 +1,509 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mughal Tea — Landing Page (static design reference)</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet"><style>
+body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;color:#12203F;background:#FBF7EC}
+html{scroll-behavior:smooth}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+a.nav:hover{color:#8A6200}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid #D9A520;outline-offset:2px}
+@keyframes mtPulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+@keyframes mtBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes mtFloat{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-12px) rotate(var(--r,0deg))}}
+@keyframes mtSteam{0%{transform:translateY(0) scaleX(1);opacity:0}30%{opacity:.5}100%{transform:translateY(-60px) scaleX(1.6);opacity:0}}
+.mt-pulse{animation:mtPulse 2s ease-out infinite}
+.mt-bob{animation:mtBob 2.4s ease-in-out infinite}
+.mt-float{animation:mtFloat 5s ease-in-out infinite}
+.mt-steam{animation:mtSteam 3.5s ease-in infinite}
+.mt-card{transition:transform .25s,box-shadow .25s}.mt-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(11,30,74,.14)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<div style="width:100%;min-width:320px;background:#FBF7EC;overflow-x:hidden">
+
+
+<div style="background:#07142F;color:#F2CF63;font-size:14px;font-weight:500;padding:10px 24px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;text-align:center">
+<span>সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>১,৫০০ টাকার উপরে অর্ডারে ফ্রি ডেলিভারি</span><span>হটলাইন: ০১৩২২-৫৫১১০০</span>
+</div>
+
+
+<header style="background:#fff;border-bottom:1px solid #EDE5CC">
+<div style="max-width:1200px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px">
+<a href="#top" aria-label="Mughal Tea হোম"><img src="../assets/logo.jpg" alt="Mughal Tea" style="height:68px;width:auto;display:block;border-radius:12px"></a>
+<nav aria-label="প্রধান মেনু" style="display:flex;flex-wrap:wrap;gap:6px 30px;font-weight:600;font-size:16px">
+<a class="nav" href="#products">আমাদের চা</a><a class="nav" href="#compare">তুলনা</a><a class="nav" href="#facility">সুবিধা</a><a class="nav" href="#why">কেন মুগল টি</a><a class="nav" href="#checkout">অর্ডার</a>
+</nav>
+<a href="#checkout" style="display:flex;align-items:center;gap:10px;background:#0B1E4A;color:#F2CF63;font-weight:600;padding:0 22px;min-height:48px;border-radius:999px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2CF63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-2 9H8zM6 6L5 3H2M9 20a1 1 0 100-2 1 1 0 000 2zM18 20a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+<span>কার্ট (<span>৩</span>)</span>
+</a>
+</div>
+</header>
+
+
+<section id="top" style="position:relative;background:linear-gradient(135deg,#0B1E4A 0%,#07142F 70%);color:#fff;overflow:hidden">
+<div style="position:absolute;right:-140px;top:-120px;width:760px;height:760px;border-radius:50%;border:2px solid rgba(217,165,32,.28)" aria-hidden="true"></div>
+<div style="position:absolute;right:-60px;top:-40px;width:600px;height:600px;border-radius:50%;border:1px solid rgba(217,165,32,.2)" aria-hidden="true"></div>
+<div style="position:absolute;left:-200px;bottom:-260px;width:560px;height:560px;border-radius:50%;background:rgba(14,122,85,.18)" aria-hidden="true"></div>
+<div style="position:relative;max-width:1200px;margin:0 auto;padding:72px 24px 88px;display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div style="flex:1 1 460px;min-width:0">
+<div style="display:inline-flex;align-items:center;gap:10px;color:#F2CF63;font-weight:600;font-size:15px;letter-spacing:.08em;border:1px solid rgba(242,207,99,.45);padding:8px 18px;border-radius:999px">
+<span style="width:8px;height:8px;border-radius:50%;background:#F2CF63"></span><span>প্রকৃতির উপহার · Shob Se Sheera Cha</span>
+</div>
+<h1 style="font-family:'Noto Serif Bengali',serif;font-weight:800;font-size:60px;line-height:1.28;margin:26px 0 0;color:#fff">বিশুদ্ধ চা,<br><span style="color:#F2CF63">প্রতিটি চুমুকে প্রশান্তি</span></h1>
+<p style="font-size:20px;line-height:1.75;color:#D8DEEE;max-width:540px;margin:24px 0 0">বাছাইকৃত সেরা পাতা থেকে তৈরি মুগল চা, যা আপনার সকালকে করবে আরও সতেজ এবং প্রাণবন্ত।</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:36px">
+<a href="#products" style="display:inline-flex;align-items:center;gap:10px;background:#D9A520;color:#0B1E4A;font-weight:700;font-size:18px;padding:0 32px;min-height:56px;border-radius:999px;box-shadow:0 12px 30px rgba(217,165,32,.35)">চা কিনুন
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1E4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="https://wa.me/8801322551100" style="display:inline-flex;align-items:center;font-weight:600;font-size:18px;color:#fff;border:1.5px solid rgba(255,255,255,.55);padding:0 28px;min-height:56px;border-radius:999px">হোয়াটসঅ্যাপে অর্ডার</a>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:40px;color:#C9D2EA;font-size:15px;font-weight:500">
+<span>১০০% ফ্রেশ পাতা</span><span>ক্যাশ অন ডেলিভারি</span><span>১০০ / ২০০ / ৫০০ গ্রাম প্যাক</span>
+</div>
+</div>
+<div style="flex:1 1 440px;min-width:0;position:relative;height:540px;max-width:580px;background:radial-gradient(circle at 50% 38%,#FFFDF5 0%,#F6EBCB 100%);border-radius:44px;border:2px solid rgba(217,165,32,.65);overflow:hidden">
+
+<div class="mt-float" style="position:absolute;left:-14px;top:190px;width:230px;height:307px;z-index:2;--r:-6deg;transform:rotate(-6deg);mix-blend-mode:multiply"><img src="../assets/diamond.jpg" alt="Mughal Diamond" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+
+<div class="mt-float" style="position:absolute;left:50%;margin-left:-150px;top:70px;width:300px;height:400px;z-index:3;mix-blend-mode:multiply"><img src="../assets/gold.jpg" alt="Mughal Gold" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+
+<div class="mt-float" style="position:absolute;right:-14px;top:190px;width:230px;height:307px;z-index:2;--r:6deg;transform:rotate(6deg);mix-blend-mode:multiply"><img src="../assets/silver.jpg" alt="Mughal Silver" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+
+</div>
+</div>
+</section>
+
+
+<section style="background:#fff;border-bottom:1px solid #EDE5CC">
+<div style="max-width:1200px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;gap:20px 12px;justify-content:space-between">
+
+<div style="flex:1 1 230px;display:flex;align-items:center;gap:14px">
+<span style="flex:none;width:52px;height:52px;border-radius:50%;background:#FBF1D4;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8A6200" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14M5 19l7-7"></path></svg></span>
+<span><span style="display:block;font-weight:700;font-size:17px">ফ্রেশ পাতা</span><span style="display:block;font-size:14px;color:#5B6784">১০০% ফ্রেশ ও বিশুদ্ধ</span></span>
+</div>
+
+<div style="flex:1 1 230px;display:flex;align-items:center;gap:14px">
+<span style="flex:none;width:52px;height:52px;border-radius:50%;background:#FBF1D4;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8A6200" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"></path></svg></span>
+<span><span style="display:block;font-weight:700;font-size:17px">দ্রুত ডেলিভারি</span><span style="display:block;font-size:14px;color:#5B6784">সারা বাংলাদেশে</span></span>
+</div>
+
+<div style="flex:1 1 230px;display:flex;align-items:center;gap:14px">
+<span style="flex:none;width:52px;height:52px;border-radius:50%;background:#FBF1D4;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8A6200" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM12 15a3 3 0 100-6 3 3 0 000 6z"></path></svg></span>
+<span><span style="display:block;font-weight:700;font-size:17px">ক্যাশ অন ডেলিভারি</span><span style="display:block;font-size:14px;color:#5B6784">পণ্য হাতে পেয়ে টাকা দিন</span></span>
+</div>
+
+<div style="flex:1 1 230px;display:flex;align-items:center;gap:14px">
+<span style="flex:none;width:52px;height:52px;border-radius:50%;background:#FBF1D4;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8A6200" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"></path></svg></span>
+<span><span style="display:block;font-weight:700;font-size:17px">নিরাপদ পেমেন্ট</span><span style="display:block;font-size:14px;color:#5B6784">বিকাশ, নগদ, কার্ড</span></span>
+</div>
+
+</div>
+</section>
+
+
+<section id="products" style="padding:96px 24px 88px;background:#FBF7EC">
+<div style="max-width:1200px;margin:0 auto">
+<div style="text-align:center">
+<div style="color:#8A6200;font-weight:700;font-size:16px;letter-spacing:.1em">আমাদের কালেকশন</div>
+<h2 style="font-family:'Noto Serif Bengali',serif;font-weight:800;font-size:44px;line-height:1.3;margin:12px 0 0;color:#0B1E4A">প্রিমিয়াম চা পাতা</h2>
+<p style="font-size:18px;color:#5B6784;margin:14px auto 0;max-width:560px;line-height:1.7">আপনার পছন্দের স্বাদ অনুযায়ী বেছে নিন আমাদের বিশেষ কালেকশন থেকে। প্যাকের পরিমাণ বেছে সরাসরি অর্ডার করুন।</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:28px;margin-top:56px">
+
+<article class="mt-card" style="flex:1 1 340px;min-width:0;background:#fff;border:1px solid #EDE5CC;border-radius:28px;overflow:hidden;display:flex;flex-direction:column">
+<div style="position:relative;background:#FBF1D4;padding:36px 20px 20px;display:flex;justify-content:center">
+<span style="position:absolute;left:20px;top:20px;background:#0B1E4A;color:#F2CF63;font-weight:600;font-size:14px;padding:6px 16px;border-radius:999px">বেস্ট সেলার</span>
+<a href="#"><img src="../assets/gold.jpg" alt="Mughal Gold" style="width:270px;max-width:100%;height:auto;display:block;mix-blend-mode:multiply"></a>
+</div>
+<div style="padding:26px 28px 30px;display:flex;flex-direction:column;gap:14px;flex:1">
+<div>
+<h3 style="font-family:'Noto Serif Bengali',serif;font-weight:700;font-size:24px;line-height:1.35;margin:0;color:#0B1E4A">Mughal Gold</h3>
+
+</div>
+<div style="font-family:'Noto Serif Bengali',serif;font-weight:600;font-size:17px;line-height:1.55;color:#5B6784">প্রতিদিনের চায়ে রাজকীয় স্বাদের ছোঁয়া।</div>
+<div role="group" aria-label="প্যাকের পরিমাণ" style="display:flex;flex-wrap:wrap;gap:8px">
+
+<button type="button" aria-pressed="false" onclick="() =&gt; this.setState({ size: { ...this.state.size, [p.id]: z } })" style="min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;background:#fff;color:#0B1E4A;border:1.5px solid #D9D2BE;">১০০ গ্রাম</button>
+
+<button type="button" aria-pressed="false" onclick="() =&gt; this.setState({ size: { ...this.state.size, [p.id]: z } })" style="min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;background:#fff;color:#0B1E4A;border:1.5px solid #D9D2BE;">২০০ গ্রাম</button>
+
+<button type="button" aria-pressed="true" onclick="() =&gt; this.setState({ size: { ...this.state.size, [p.id]: z } })" style="min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;background:#0B1E4A;color:#F2CF63;border:1.5px solid #0B1E4A;">৫০০ গ্রাম</button>
+
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+<div><span style="font-family:'Noto Serif Bengali',serif;font-weight:800;font-size:34px;color:#0B1E4A">৳ ৪৮০</span> <span style="font-size:15px;color:#5B6784">/ ৫০০ গ্রাম</span></div>
+<div style="display:flex;align-items:center;border:1.5px solid #D9D2BE;border-radius:999px">
+<button type="button" aria-label="পরিমাণ কমান" onclick="() =&gt; this.setState({ qty: { ...this.state.qty, [p.id]: Math.max(1, this.state.qty[p.id] - 1) } })" style="width:44px;height:44px;border:0;background:transparent;font-size:22px;cursor:pointer;color:#0B1E4A">−</button>
+<span style="min-width:28px;text-align:center;font-weight:700;font-size:17px">১</span>
+<button type="button" aria-label="পরিমাণ বাড়ান" onclick="() =&gt; this.setState({ qty: { ...this.state.qty, [p.id]: this.state.qty[p.id] + 1 } })" style="width:44px;height:44px;border:0;background:transparent;font-size:22px;cursor:pointer;color:#0B1E4A">+</button>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px">
+<button type="button" onclick="() =&gt; this.addToCart(p.id)" style="flex:1 1 140px;min-height:50px;border-radius:14px;border:1.5px solid #0B1E4A;background:#fff;color:#0B1E4A;font-weight:600;font-size:16px;cursor:pointer">কার্টে যোগ করুন</button>
+<button type="button" onclick="() =&gt; { this.addToCart(p.id); const el = document.getElementById('checkout'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }" style="flex:1 1 140px;min-height:50px;border-radius:14px;border:0;background:#0B1E4A;color:#F2CF63;font-weight:700;font-size:16px;cursor:pointer">এখনই অর্ডার করুন</button>
+</div>
+</div>
+</article>
+
+<article class="mt-card" style="flex:1 1 340px;min-width:0;background:#fff;border:1px solid #EDE5CC;border-radius:28px;overflow:hidden;display:flex;flex-direction:column">
+<div style="position:relative;background:#E3F1F6;padding:36px 20px 20px;display:flex;justify-content:center">
+<span style="position:absolute;left:20px;top:20px;background:#0B1E4A;color:#F2CF63;font-weight:600;font-size:14px;padding:6px 16px;border-radius:999px">নতুন</span>
+<a href="#"><img src="../assets/diamond.jpg" alt="Mughal Diamond" style="width:270px;max-width:100%;height:auto;display:block;mix-blend-mode:multiply"></a>
+</div>
+<div style="padding:26px 28px 30px;display:flex;flex-direction:column;gap:14px;flex:1">
+<div>
+<h3 style="font-family:'Noto Serif Bengali',serif;font-weight:700;font-size:24px;line-height:1.35;margin:0;color:#0B1E4A">Mughal Diamond</h3>
+
+</div>
+<div style="font-family:'Noto Serif Bengali',serif;font-weight:600;font-size:17px;line-height:1.55;color:#5B6784">প্রতিটি চুমুকে সতেজতার নতুন অনুভূতি।</div>
+<div role="group" aria-label="প্যাকের পরিমাণ" style="display:flex;flex-wrap:wrap;gap:8px">
+
+<button type="button" aria-pressed="false" onclick="() =&gt; this.setState({ size: { ...this.state.size, [p.id]: z } })" style="min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;background:#fff;color:#0B1E4A;border:1.5px solid #D9D2BE;">১০০ গ্রাম</button>
+
+<button type="button" aria-pressed="false" onclick="() =&gt; this.setState({ size: { ...this.state.size, [p.id]: z } })" style="min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;background:#fff;color:#0B1E4A;border:1.5px solid #D9D2BE;">২০০ গ্রাম</button>
+
+<button type="button" aria-pressed="true" onclick="() =&gt; this.setState({ size: { ...this.state.size, [p.id]: z } })" style="min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;background:#0B1E4A;color:#F2CF63;border:1.5px solid #0B1E4A;">৫০০ গ্রাম</button>
+
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+<div><span style="font-family:'Noto Serif Bengali',serif;font-weight:800;font-size:34px;color:#0B1E4A">৳ ৫২০</span> <span style="font-size:15px;color:#5B6784">/ ৫০০ গ্রাম</span></div>
+<div style="display:flex;align-items:center;border:1.5px solid #D9D2BE;border-radius:999px">
+<button type="button" aria-label="পরিমাণ কমান" onclick="() =&gt; this.setState({ qty: { ...this.state.qty, [p.id]: Math.max(1, this.state.qty[p.id] - 1) } })" style="width:44px;height:44px;border:0;background:transparent;font-size:22px;cursor:pointer;color:#0B1E4A">−</button>
+<span style="min-width:28px;text-align:center;font-weight:700;font-size:17px">১</span>
+<button type="button" aria-label="পরিমাণ বাড়ান" onclick="() =&gt; this.setState({ qty: { ...this.state.qty, [p.id]: this.state.qty[p.id] + 1 } })" style="width:44px;height:44px;border:0;background:transparent;font-size:22px;cursor:pointer;color:#0B1E4A">+</button>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px">
+<button type="button" onclick="() =&gt; this.addToCart(p.id)" style="flex:1 1 140px;min-height:50px;border-radius:14px;border:1.5px solid #0B1E4A;background:#fff;color:#0B1E4A;font-weight:600;font-size:16px;cursor:pointer">কার্টে যোগ করুন</button>
+<button type="button" onclick="() =&gt; { this.addToCart(p.id); const el = document.getElementById('checkout'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }" style="flex:1 1 140px;min-height:50px;border-radius:14px;border:0;background:#0B1E4A;color:#F2CF63;font-weight:700;font-size:16px;cursor:pointer">এখনই অর্ডার করুন</button>
+</div>
+</div>
+</article>
+
+<article class="mt-card" style="flex:1 1 340px;min-width:0;background:#fff;border:1px solid #EDE5CC;border-radius:28px;overflow:hidden;display:flex;flex-direction:column">
+<div style="position:relative;background:#ECEEF2;padding:36px 20px 20px;display:flex;justify-content:center">
+<span style="position:absolute;left:20px;top:20px;background:#0B1E4A;color:#F2CF63;font-weight:600;font-size:14px;padding:6px 16px;border-radius:999px">হাই স্ট্রেংথ</span>
+<a href="#"><img src="../assets/silver.jpg" alt="Mughal Silver" style="width:270px;max-width:100%;height:auto;display:block;mix-blend-mode:multiply"></a>
+</div>
+<div style="padding:26px 28px 30px;display:flex;flex-direction:column;gap:14px;flex:1">
+<div>
+<h3 style="font-family:'Noto Serif Bengali',serif;font-weight:700;font-size:24px;line-height:1.35;margin:0;color:#0B1E4A">Mughal Silver</h3>
+
+</div>
+<div style="font-family:'Noto Serif Bengali',serif;font-weight:600;font-size:17px;line-height:1.55;color:#5B6784">যারা গাঢ় চা ভালোবাসেন, তাদের জন্য বিশেষ আয়োজন।</div>
+<div role="group" aria-label="প্যাকের পরিমাণ" style="display:flex;flex-wrap:wrap;gap:8px">
+
+<button type="button" aria-pressed="false" onclick="() =&gt; this.setState({ size: { ...this.state.size, [p.id]: z } })" style="min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;background:#fff;color:#0B1E4A;border:1.5px solid #D9D2BE;">১০০ গ্রাম</button>
+
+<button type="button" aria-pressed="false" onclick="() =&gt; this.setState({ size: { ...this.state.size, [p.id]: z } })" style="min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;background:#fff;color:#0B1E4A;border:1.5px solid #D9D2BE;">২০০ গ্রাম</button>
+
+<button type="button" aria-pressed="true" onclick="() =&gt; this.setState({ size: { ...this.state.size, [p.id]: z } })" style="min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;background:#0B1E4A;color:#F2CF63;border:1.5px solid #0B1E4A;">৫০০ গ্রাম</button>
+
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+<div><span style="font-family:'Noto Serif Bengali',serif;font-weight:800;font-size:34px;color:#0B1E4A">৳ ২৫০</span> <span style="font-size:15px;color:#5B6784">/ ৫০০ গ্রাম</span></div>
+<div style="display:flex;align-items:center;border:1.5px solid #D9D2BE;border-radius:999px">
+<button type="button" aria-label="পরিমাণ কমান" onclick="() =&gt; this.setState({ qty: { ...this.state.qty, [p.id]: Math.max(1, this.state.qty[p.id] - 1) } })" style="width:44px;height:44px;border:0;background:transparent;font-size:22px;cursor:pointer;color:#0B1E4A">−</button>
+<span style="min-width:28px;text-align:center;font-weight:700;font-size:17px">১</span>
+<button type="button" aria-label="পরিমাণ বাড়ান" onclick="() =&gt; this.setState({ qty: { ...this.state.qty, [p.id]: this.state.qty[p.id] + 1 } })" style="width:44px;height:44px;border:0;background:transparent;font-size:22px;cursor:pointer;color:#0B1E4A">+</button>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px">
+<button type="button" onclick="() =&gt; this.addToCart(p.id)" style="flex:1 1 140px;min-height:50px;border-radius:14px;border:1.5px solid #0B1E4A;background:#fff;color:#0B1E4A;font-weight:600;font-size:16px;cursor:pointer">কার্টে যোগ করুন</button>
+<button type="button" onclick="() =&gt; { this.addToCart(p.id); const el = document.getElementById('checkout'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }" style="flex:1 1 140px;min-height:50px;border-radius:14px;border:0;background:#0B1E4A;color:#F2CF63;font-weight:700;font-size:16px;cursor:pointer">এখনই অর্ডার করুন</button>
+</div>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+
+<section id="compare" style="padding:88px 24px;background:#fff;border-top:1px solid #EDE5CC">
+<div style="max-width:1000px;margin:0 auto">
+<div style="text-align:center">
+<div style="color:#8A6200;font-weight:700;font-size:16px;letter-spacing:.1em">সহজে বেছে নিন</div>
+<h2 style="font-family:'Noto Serif Bengali',serif;font-weight:800;font-size:42px;line-height:1.3;margin:12px 0 0;color:#0B1E4A">তিনটি প্রোডাক্টের তুলনা</h2>
+<p style="font-size:18px;color:#5B6784;margin:12px 0 0">পছন্দের স্বাদ অনুযায়ী বেছে নিতে নিচের তুলনাটি দেখুন।</p>
+</div>
+<div style="overflow-x:auto;margin-top:44px;border:1px solid #EDE5CC;border-radius:24px">
+<div role="table" aria-label="Gold, Diamond ও Silver তুলনা" style="min-width:680px">
+<div role="row" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#0B1E4A;color:#F2CF63;font-weight:700;font-size:18px">
+<div role="columnheader" style="padding:20px 22px">বৈশিষ্ট্য</div><div role="columnheader" style="padding:20px 22px">Gold</div><div role="columnheader" style="padding:20px 22px">Diamond</div><div role="columnheader" style="padding:20px 22px">Silver</div>
+</div>
+
+<div role="row" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #EDE5CC;font-size:16px;line-height:1.5">
+<div role="rowheader" style="padding:18px 22px;font-weight:700;color:#0B1E4A;background:#FBF7EC">Tea Category</div>
+<div role="cell" style="padding:18px 22px">Premium CTC</div><div role="cell" style="padding:18px 22px">Fresh CTC Blend</div><div role="cell" style="padding:18px 22px">High Strength CTC</div>
+</div>
+
+<div role="row" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #EDE5CC;font-size:16px;line-height:1.5">
+<div role="rowheader" style="padding:18px 22px;font-weight:700;color:#0B1E4A;background:#FBF7EC">মূল আকর্ষণ</div>
+<div role="cell" style="padding:18px 22px">প্রিমিয়াম স্বাদ</div><div role="cell" style="padding:18px 22px">সতেজতার অনুভূতি</div><div role="cell" style="padding:18px 22px">গাঢ় স্বাদ</div>
+</div>
+
+<div role="row" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #EDE5CC;font-size:16px;line-height:1.5">
+<div role="rowheader" style="padding:18px 22px;font-weight:700;color:#0B1E4A;background:#FBF7EC">উপযোগিতা</div>
+<div role="cell" style="padding:18px 22px">দৈনন্দিন চা</div><div role="cell" style="padding:18px 22px">দৈনন্দিন চা</div><div role="cell" style="padding:18px 22px">স্ট্রং টি পছন্দকারীদের জন্য</div>
+</div>
+
+<div role="row" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #EDE5CC;font-size:16px;line-height:1.5">
+<div role="rowheader" style="padding:18px 22px;font-weight:700;color:#0B1E4A;background:#FBF7EC">প্যাকেজিং</div>
+<div role="cell" style="padding:18px 22px">Gold &amp; Cream</div><div role="cell" style="padding:18px 22px">Blue &amp; White</div><div role="cell" style="padding:18px 22px">Silver &amp; White</div>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+
+<section id="brand" style="padding:96px 24px;background:#F4EEDC">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 460px;min-width:0">
+<div style="color:#8A6200;font-weight:700;font-size:16px;letter-spacing:.1em">Mughal Tea-এর বিশেষত্ব</div>
+<h2 style="font-family:'Noto Serif Bengali',serif;font-weight:800;font-size:44px;line-height:1.3;margin:12px 0 0;color:#0B1E4A">কেন বেছে নেবেন Mughal Tea?</h2>
+<p style="font-size:19px;line-height:1.8;color:#3A4663;margin:20px 0 0">Mughal Tea শুধু একটি চায়ের নাম নয়, এটি প্রতিদিনের চা পানের মুহূর্তকে আরও উপভোগ্য করে তোলার একটি প্রচেষ্টা।</p>
+<p style="font-size:19px;line-height:1.8;color:#3A4663;margin:12px 0 0">আমাদের প্রতিটি ব্লেন্ডে রয়েছে নিজস্ব বৈশিষ্ট্য, স্বাদ ও পছন্দের ভিন্নতা।</p>
+<div style="font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:24px;line-height:1.5;color:#8A6200;margin-top:28px;padding-top:24px;border-top:2px solid #D9A520;max-width:480px">Mughal Tea – A Sip of Tranquility in Your Daily Cup of Tea.</div>
+</div>
+<div style="flex:1 1 420px;min-width:0;background:#0B1E4A;border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:18px;border:2px solid #D9A520">
+
+<div style="display:flex;gap:14px;align-items:center;color:#fff;font-size:18px;font-weight:500;line-height:1.5"><span style="flex:none;width:34px;height:34px;border-radius:50%;background:#D9A520;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B1E4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span>Premium CTC Tea Collection</span></div>
+
+<div style="display:flex;gap:14px;align-items:center;color:#fff;font-size:18px;font-weight:500;line-height:1.5"><span style="flex:none;width:34px;height:34px;border-radius:50%;background:#D9A520;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B1E4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span>Gold, Diamond &amp; Silver – তিনটি ভিন্ন পছন্দ</span></div>
+
+<div style="display:flex;gap:14px;align-items:center;color:#fff;font-size:18px;font-weight:500;line-height:1.5"><span style="flex:none;width:34px;height:34px;border-radius:50%;background:#D9A520;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B1E4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span>দুধ চা ও রং চায়ের উপযোগী</span></div>
+
+<div style="display:flex;gap:14px;align-items:center;color:#fff;font-size:18px;font-weight:500;line-height:1.5"><span style="flex:none;width:34px;height:34px;border-radius:50%;background:#D9A520;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B1E4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span>আকর্ষণীয় প্রিমিয়াম প্যাকেজিং</span></div>
+
+<div style="display:flex;gap:14px;align-items:center;color:#fff;font-size:18px;font-weight:500;line-height:1.5"><span style="flex:none;width:34px;height:34px;border-radius:50%;background:#D9A520;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B1E4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span>প্রতিদিনের চা পানের জন্য বিশেষ আয়োজন</span></div>
+
+</div>
+</div>
+</section>
+
+
+<section id="facility" style="padding:88px 24px;background:#fff;border-top:1px solid #EDE5CC">
+<div style="max-width:1200px;margin:0 auto">
+<div style="text-align:center">
+<div style="color:#8A6200;font-weight:700;font-size:16px;letter-spacing:.1em">পণ্যের সুবিধা</div>
+<h2 style="font-family:'Noto Serif Bengali',serif;font-weight:800;font-size:42px;line-height:1.3;margin:12px 0 0;color:#0B1E4A">অর্ডার থেকে ডেলিভারি, সবই নিশ্চিন্তে</h2>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:22px;margin-top:52px">
+
+<div class="mt-card" style="flex:1 1 340px;min-width:0;background:#FBF7EC;border:1px solid #EDE5CC;border-radius:22px;padding:28px;display:flex;gap:18px">
+<span style="flex:none;width:58px;height:58px;border-radius:16px;background:#0B1E4A;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F2CF63" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM12 15a3 3 0 100-6 3 3 0 000 6z"></path></svg></span>
+<span><span style="display:block;font-weight:700;font-size:20px;color:#0B1E4A">ক্যাশ অন ডেলিভারি</span><span style="display:block;font-size:16px;line-height:1.65;color:#5B6784;margin-top:6px">পণ্য হাতে পেয়ে মূল্য পরিশোধ করুন। কোনো অগ্রিম ঝুঁকি নেই।</span></span>
+</div>
+
+<div class="mt-card" style="flex:1 1 340px;min-width:0;background:#FBF7EC;border:1px solid #EDE5CC;border-radius:22px;padding:28px;display:flex;gap:18px">
+<span style="flex:none;width:58px;height:58px;border-radius:16px;background:#0B1E4A;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F2CF63" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"></path></svg></span>
+<span><span style="display:block;font-weight:700;font-size:20px;color:#0B1E4A">সারা দেশে ডেলিভারি</span><span style="display:block;font-size:16px;line-height:1.65;color:#5B6784;margin-top:6px">কুরিয়ারের মাধ্যমে বাংলাদেশের যেকোনো প্রান্তে পৌঁছে যাবে আপনার চা।</span></span>
+</div>
+
+<div class="mt-card" style="flex:1 1 340px;min-width:0;background:#FBF7EC;border:1px solid #EDE5CC;border-radius:22px;padding:28px;display:flex;gap:18px">
+<span style="flex:none;width:58px;height:58px;border-radius:16px;background:#0B1E4A;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F2CF63" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14M5 19l7-7"></path></svg></span>
+<span><span style="display:block;font-weight:700;font-size:20px;color:#0B1E4A">১০০% ফ্রেশ ও বিশুদ্ধ</span><span style="display:block;font-size:16px;line-height:1.65;color:#5B6784;margin-top:6px">বাছাইকৃত পাতা, সতেজ প্যাকেজিং, আসল স্বাদ ও সুবাস।</span></span>
+</div>
+
+<div class="mt-card" style="flex:1 1 340px;min-width:0;background:#FBF7EC;border:1px solid #EDE5CC;border-radius:22px;padding:28px;display:flex;gap:18px">
+<span style="flex:none;width:58px;height:58px;border-radius:16px;background:#0B1E4A;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F2CF63" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"></path></svg></span>
+<span><span style="display:block;font-weight:700;font-size:20px;color:#0B1E4A">নিরাপদ পেমেন্ট</span><span style="display:block;font-size:16px;line-height:1.65;color:#5B6784;margin-top:6px">বিকাশ, নগদ, রকেট ও কার্ডে নিরাপদে পেমেন্ট করার সুযোগ।</span></span>
+</div>
+
+<div class="mt-card" style="flex:1 1 340px;min-width:0;background:#FBF7EC;border:1px solid #EDE5CC;border-radius:22px;padding:28px;display:flex;gap:18px">
+<span style="flex:none;width:58px;height:58px;border-radius:16px;background:#0B1E4A;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F2CF63" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"></path></svg></span>
+<span><span style="display:block;font-weight:700;font-size:20px;color:#0B1E4A">ফ্রি ডেলিভারি অফার</span><span style="display:block;font-size:16px;line-height:1.65;color:#5B6784;margin-top:6px">১,৫০০ টাকার উপরে অর্ডারে ডেলিভারি চার্জ সম্পূর্ণ ফ্রি।</span></span>
+</div>
+
+<div class="mt-card" style="flex:1 1 340px;min-width:0;background:#FBF7EC;border:1px solid #EDE5CC;border-radius:22px;padding:28px;display:flex;gap:18px">
+<span style="flex:none;width:58px;height:58px;border-radius:16px;background:#0B1E4A;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F2CF63" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l1-5h14l1 5M5 10v9h14v-9M9 19v-5h6v5"></path></svg></span>
+<span><span style="display:block;font-weight:700;font-size:20px;color:#0B1E4A">ডিলার ও পাইকারি</span><span style="display:block;font-size:16px;line-height:1.65;color:#5B6784;margin-top:6px">রিটেইলারদের জন্য পাইকারি দাম এবং বিশেষ সাপোর্ট।</span></span>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<section id="why" style="position:relative;background:#0A4D3A;color:#fff;overflow:hidden;padding:96px 24px">
+<div style="position:absolute;right:-180px;top:-180px;width:560px;height:560px;border-radius:50%;border:1px solid rgba(242,207,99,.25)" aria-hidden="true"></div>
+<div style="position:relative;max-width:1200px;margin:0 auto">
+<div style="max-width:640px">
+<div style="color:#F2CF63;font-weight:700;font-size:16px;letter-spacing:.1em">কেন মুগল টি</div>
+<h2 style="font-family:'Noto Serif Bengali',serif;font-weight:800;font-size:44px;line-height:1.3;margin:12px 0 0">সরাসরি বাগান থেকে, আপনার কাপে</h2>
+<p style="font-size:18px;line-height:1.75;color:#CFE6DC;margin:16px 0 0">আমরা নিশ্চিত করি সর্বোচ্চ গুণমান এবং আসল স্বাদ, যা আপনার প্রতিদিনের ক্লান্তি দূর করবে।</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:52px">
+
+<div style="flex:1 1 320px;min-width:0;background:rgba(255,255,255,.07);border:1px solid rgba(242,207,99,.3);border-radius:24px;padding:32px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<span style="width:60px;height:60px;border-radius:50%;background:#F2CF63;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0A4D3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6M12 14c0-3 2-5 6-5 0 3-2 5-6 5"></path></svg></span>
+<span style="font-family:'Playfair Display',serif;font-weight:700;font-size:48px;color:rgba(242,207,99,.4)">০১</span>
+</div>
+<h3 style="font-family:'Noto Serif Bengali',serif;font-weight:700;font-size:26px;margin:22px 0 0">সরাসরি বাগান থেকে</h3>
+<p style="font-size:17px;line-height:1.75;color:#CFE6DC;margin:10px 0 0">সরাসরি চা বাগান থেকে সংগৃহীত সেরা মানের পাতা, মাঝখানে কোনো আপস নেই।</p>
+</div>
+
+<div style="flex:1 1 320px;min-width:0;background:rgba(255,255,255,.07);border:1px solid rgba(242,207,99,.3);border-radius:24px;padding:32px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<span style="width:60px;height:60px;border-radius:50%;background:#F2CF63;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0A4D3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14M5 19l7-7"></path></svg></span>
+<span style="font-family:'Playfair Display',serif;font-weight:700;font-size:48px;color:rgba(242,207,99,.4)">০২</span>
+</div>
+<h3 style="font-family:'Noto Serif Bengali',serif;font-weight:700;font-size:26px;margin:22px 0 0">পরিবেশবান্ধব চাষাবাদ</h3>
+<p style="font-size:17px;line-height:1.75;color:#CFE6DC;margin:10px 0 0">প্রকৃতির যত্ন নিয়ে উৎপাদিত আমাদের প্রতিটি পাতা, সম্পূর্ণ রাসায়নিক মুক্ত।</p>
+</div>
+
+<div style="flex:1 1 320px;min-width:0;background:rgba(255,255,255,.07);border:1px solid rgba(242,207,99,.3);border-radius:24px;padding:32px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<span style="width:60px;height:60px;border-radius:50%;background:#F2CF63;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0A4D3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"></path></svg></span>
+<span style="font-family:'Playfair Display',serif;font-weight:700;font-size:48px;color:rgba(242,207,99,.4)">০৩</span>
+</div>
+<h3 style="font-family:'Noto Serif Bengali',serif;font-weight:700;font-size:26px;margin:22px 0 0">বাছাইকৃত সেরা পাতা</h3>
+<p style="font-size:17px;line-height:1.75;color:#CFE6DC;margin:10px 0 0">শুধু সেরা পাতা বেছে নিয়ে তৈরি, যা আপনার প্রতিদিনের প্রতিটি কাপকে করে তোলে প্রাণবন্ত।</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<section id="checkout" style="padding:96px 24px;background:#F4EEDC">
+<div style="max-width:1200px;margin:0 auto">
+<div style="text-align:center">
+<div style="color:#8A6200;font-weight:700;font-size:16px;letter-spacing:.1em">অর্ডার করুন</div>
+<h2 style="font-family:'Noto Serif Bengali',serif;font-weight:800;font-size:42px;line-height:1.3;margin:12px 0 0;color:#0B1E4A">চেকআউট</h2>
+<p style="font-size:18px;color:#5B6784;margin:12px 0 0">তথ্য দিন, বাকিটা আমরা সামলাব। ডেলিভারির সময় টাকা দিন।</p>
+</div>
+
+
+
+
+<div style="display:flex;flex-wrap:wrap;gap:28px;margin-top:48px;align-items:flex-start">
+<form onsubmit="(e) =&gt; { if (e &amp;&amp; e.preventDefault) e.preventDefault(); if (this.state.cart.length) this.setState({ ordered: true }); }" style="flex:1 1 560px;min-width:0;background:#fff;border-radius:28px;padding:36px;border:1px solid #EDE5CC;display:flex;flex-direction:column;gap:20px">
+<h3 style="font-family:'Noto Serif Bengali',serif;font-weight:700;font-size:24px;margin:0;color:#0B1E4A">ডেলিভারি তথ্য</h3>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<div style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px"><label for="f-name" style="font-weight:600;font-size:15px">আপনার নাম</label><input id="f-name" type="text" placeholder="পূর্ণ নাম লিখুন" style="min-height:52px;padding:0 16px;border:1.5px solid #D9D2BE;border-radius:12px;font:500 16px 'Hind Siliguri',sans-serif;background:#FFFEFA"></div>
+<div style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px"><label for="f-phone" style="font-weight:600;font-size:15px">মোবাইল নম্বর</label><input id="f-phone" type="tel" placeholder="০১XXXXXXXXX" style="min-height:52px;padding:0 16px;border:1.5px solid #D9D2BE;border-radius:12px;font:500 16px 'Hind Siliguri',sans-serif;background:#FFFEFA"></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<div style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px"><label for="f-div" style="font-weight:600;font-size:15px">জেলা</label><select id="f-div" style="min-height:52px;padding:0 12px;border:1.5px solid #D9D2BE;border-radius:12px;font:500 16px 'Hind Siliguri',sans-serif;background:#FFFEFA"><option>চট্টগ্রাম</option><option>ঢাকা</option><option>সিলেট</option><option>রাজশাহী</option><option>খুলনা</option><option>বরিশাল</option><option>রংপুর</option><option>ময়মনসিংহ</option><option>অন্যান্য</option></select></div>
+<div style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px"><label for="f-up" style="font-weight:600;font-size:15px">থানা / উপজেলা</label><input id="f-up" type="text" placeholder="যেমন: পাঁচলাইশ" style="min-height:52px;padding:0 16px;border:1.5px solid #D9D2BE;border-radius:12px;font:500 16px 'Hind Siliguri',sans-serif;background:#FFFEFA"></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="f-addr" style="font-weight:600;font-size:15px">পূর্ণ ঠিকানা</label><textarea id="f-addr" rows="2" placeholder="বাসা/রোড/এলাকা" style="padding:14px 16px;border:1.5px solid #D9D2BE;border-radius:12px;font:500 16px 'Hind Siliguri',sans-serif;background:#FFFEFA;resize:vertical"></textarea></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="f-note" style="font-weight:600;font-size:15px">অর্ডার নোট (ঐচ্ছিক)</label><input id="f-note" type="text" placeholder="কোনো বিশেষ নির্দেশনা থাকলে লিখুন" style="min-height:52px;padding:0 16px;border:1.5px solid #D9D2BE;border-radius:12px;font:500 16px 'Hind Siliguri',sans-serif;background:#FFFEFA"></div>
+
+<div>
+<div style="font-weight:700;font-size:17px;margin-bottom:10px;color:#0B1E4A">ডেলিভারি এলাকা</div>
+<div role="group" aria-label="ডেলিভারি এলাকা" style="display:flex;flex-wrap:wrap;gap:10px">
+
+<button type="button" aria-pressed="true" onclick="() =&gt; this.setState({ zone: z.id })" style="flex:1 1 170px;min-height:64px;border-radius:14px;padding:8px 14px;text-align:left;cursor:pointer;background:#FBF1D4;color:#0B1E4A;border:2px solid #D9A520;"><span style="display:block;font-weight:600;font-size:15px">চট্টগ্রাম শহর</span><span style="display:block;font-size:14px">৳ ৬০</span></button>
+
+<button type="button" aria-pressed="false" onclick="() =&gt; this.setState({ zone: z.id })" style="flex:1 1 170px;min-height:64px;border-radius:14px;padding:8px 14px;text-align:left;cursor:pointer;background:#FFFEFA;color:#0B1E4A;border:1.5px solid #D9D2BE;"><span style="display:block;font-weight:600;font-size:15px">ঢাকা</span><span style="display:block;font-size:14px">৳ ১০০</span></button>
+
+<button type="button" aria-pressed="false" onclick="() =&gt; this.setState({ zone: z.id })" style="flex:1 1 170px;min-height:64px;border-radius:14px;padding:8px 14px;text-align:left;cursor:pointer;background:#FFFEFA;color:#0B1E4A;border:1.5px solid #D9D2BE;"><span style="display:block;font-weight:600;font-size:15px">সারা দেশ (অন্যান্য)</span><span style="display:block;font-size:14px">৳ ১৩০</span></button>
+
+</div>
+</div>
+<div>
+<div style="font-weight:700;font-size:17px;margin-bottom:10px;color:#0B1E4A">পেমেন্ট পদ্ধতি</div>
+<div role="group" aria-label="পেমেন্ট পদ্ধতি" style="display:flex;flex-wrap:wrap;gap:10px">
+
+<button type="button" aria-pressed="true" onclick="() =&gt; this.setState({ pay: m.id })" style="flex:1 1 130px;min-height:52px;border-radius:14px;font-weight:600;font-size:15px;cursor:pointer;background:#FBF1D4;color:#0B1E4A;border:2px solid #D9A520;">ক্যাশ অন ডেলিভারি</button>
+
+<button type="button" aria-pressed="false" onclick="() =&gt; this.setState({ pay: m.id })" style="flex:1 1 130px;min-height:52px;border-radius:14px;font-weight:600;font-size:15px;cursor:pointer;background:#FFFEFA;color:#0B1E4A;border:1.5px solid #D9D2BE;">বিকাশ</button>
+
+<button type="button" aria-pressed="false" onclick="() =&gt; this.setState({ pay: m.id })" style="flex:1 1 130px;min-height:52px;border-radius:14px;font-weight:600;font-size:15px;cursor:pointer;background:#FFFEFA;color:#0B1E4A;border:1.5px solid #D9D2BE;">নগদ</button>
+
+<button type="button" aria-pressed="false" onclick="() =&gt; this.setState({ pay: m.id })" style="flex:1 1 130px;min-height:52px;border-radius:14px;font-weight:600;font-size:15px;cursor:pointer;background:#FFFEFA;color:#0B1E4A;border:1.5px solid #D9D2BE;">কার্ড</button>
+
+</div>
+</div>
+</form>
+
+<aside aria-label="অর্ডার সামারি" style="flex:1 1 380px;min-width:0;background:#0B1E4A;color:#fff;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:18px">
+<h3 style="font-family:'Noto Serif Bengali',serif;font-weight:700;font-size:24px;margin:0;color:#F2CF63">আপনার অর্ডার</h3>
+
+<div style="display:flex;flex-direction:column;gap:14px">
+
+<div style="display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:14px">
+<img src="../assets/gold.jpg" alt="" style="flex:none;width:44px;height:58px;object-fit:cover;border-radius:8px;background:#fff">
+<span style="flex:1;min-width:0"><span style="display:block;font-weight:600;font-size:16px">Mughal Gold</span><span style="display:block;font-size:14px;color:#C9D2EA">৫০০ গ্রাম · ৳ ৪৮০</span>
+<span style="display:inline-flex;align-items:center;margin-top:6px;border:1px solid rgba(255,255,255,.35);border-radius:999px"><button type="button" aria-label="কমান" onclick="() =&gt; this.changeLine(i, -1)" style="width:36px;height:36px;border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer">−</button><span style="min-width:22px;text-align:center;font-weight:600">১</span><button type="button" aria-label="বাড়ান" onclick="() =&gt; this.changeLine(i, 1)" style="width:36px;height:36px;border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer">+</button></span></span>
+<span style="font-weight:700;font-size:17px;color:#F2CF63">৳ ৪৮০</span>
+<button type="button" aria-label="মুছুন" onclick="() =&gt; this.setState({ cart: this.state.cart.filter((_, j) =&gt; j !== i) })" style="width:36px;height:36px;border:0;background:transparent;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9D2EA" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+
+<div style="display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:14px">
+<img src="../assets/diamond.jpg" alt="" style="flex:none;width:44px;height:58px;object-fit:cover;border-radius:8px;background:#fff">
+<span style="flex:1;min-width:0"><span style="display:block;font-weight:600;font-size:16px">Mughal Diamond</span><span style="display:block;font-size:14px;color:#C9D2EA">২০০ গ্রাম · ৳ ২১৫</span>
+<span style="display:inline-flex;align-items:center;margin-top:6px;border:1px solid rgba(255,255,255,.35);border-radius:999px"><button type="button" aria-label="কমান" onclick="() =&gt; this.changeLine(i, -1)" style="width:36px;height:36px;border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer">−</button><span style="min-width:22px;text-align:center;font-weight:600">২</span><button type="button" aria-label="বাড়ান" onclick="() =&gt; this.changeLine(i, 1)" style="width:36px;height:36px;border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer">+</button></span></span>
+<span style="font-weight:700;font-size:17px;color:#F2CF63">৳ ৪৩০</span>
+<button type="button" aria-label="মুছুন" onclick="() =&gt; this.setState({ cart: this.state.cart.filter((_, j) =&gt; j !== i) })" style="width:36px;height:36px;border:0;background:transparent;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9D2EA" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+
+</div>
+<div style="background:rgba(255,255,255,.08);border-radius:14px;padding:14px 16px">
+<div style="font-size:14px;color:#E6EBF8">আর ৳ ৫৯০ কিনলেই ফ্রি ডেলিভারি</div>
+<div style="height:8px;border-radius:99px;background:rgba(255,255,255,.18);margin-top:8px;overflow:hidden"><div style="height:100%;border-radius:99px;background:#F2CF63;width:61%"></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:16px">
+<div style="display:flex;justify-content:space-between"><span style="color:#C9D2EA">সাবটোটাল</span><span>৳ ৯১০</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#C9D2EA">ডেলিভারি চার্জ</span><span>৳ ৬০</span></div>
+<div style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;font-weight:700;font-size:22px"><span>মোট</span><span style="color:#F2CF63">৳ ৯৭০</span></div>
+</div>
+<button type="button" onclick="(e) =&gt; { if (e &amp;&amp; e.preventDefault) e.preventDefault(); if (this.state.cart.length) this.setState({ ordered: true }); }" style="min-height:58px;border-radius:14px;border:0;background:#D9A520;color:#0B1E4A;font-weight:700;font-size:19px;cursor:pointer;box-shadow:0 12px 28px rgba(217,165,32,.3)">অর্ডার নিশ্চিত করুন</button>
+<div style="font-size:14px;color:#C9D2EA;text-align:center">পেমেন্ট: ক্যাশ অন ডেলিভারি · নিরাপদ ও দ্রুত ডেলিভারি</div>
+</aside>
+</div>
+
+</div>
+</section>
+
+
+<section style="padding:72px 24px;background:#fff">
+<div style="max-width:1200px;margin:0 auto;background:linear-gradient(120deg,#0B1E4A,#12306E);border-radius:32px;padding:48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;border:2px solid #D9A520">
+<div style="flex:1 1 420px;min-width:0">
+<h2 style="font-family:'Noto Serif Bengali',serif;font-weight:800;font-size:34px;line-height:1.35;margin:0;color:#fff">মুগল টি ডিলার হতে চান?</h2>
+<p style="font-size:17px;line-height:1.7;color:#D8DEEE;margin:10px 0 0">পাইকারি দাম, বিশেষ সাপোর্ট এবং দ্রুত ডেলিভারি। আজই যোগাযোগ করুন।</p>
+</div>
+<a href="https://wa.me/8801322551100" style="display:inline-flex;align-items:center;background:#D9A520;color:#0B1E4A;font-weight:700;font-size:18px;padding:0 34px;min-height:56px;border-radius:999px">ডিলার আবেদন করুন</a>
+</div>
+</section>
+
+
+<footer style="background:#07142F;color:#C9D2EA;padding:72px 24px 28px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px">
+<div style="flex:1 1 300px;min-width:0">
+<img src="../assets/logo.jpg" alt="Mughal Tea" style="height:110px;width:auto;display:block;border-radius:16px">
+<p style="font-size:16px;line-height:1.75;margin:18px 0 0;max-width:340px">বাছাইকৃত সেরা পাতা, প্রকৃতির আসল স্বাদ। সব সে শীরা চা।</p>
+</div>
+<div style="flex:1 1 180px;min-width:0">
+<h4 style="color:#F2CF63;font-size:17px;margin:0 0 16px">দ্রুত লিংক</h4>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:16px"><a href="#products">আমাদের চা</a><a href="#facility">সুবিধা</a><a href="#why">কেন মুগল টি</a><a href="#checkout">অর্ডার করুন</a></div>
+</div>
+<div style="flex:1 1 180px;min-width:0">
+<h4 style="color:#F2CF63;font-size:17px;margin:0 0 16px">নীতিমালা</h4>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:16px"><span>প্রাইভেসি পলিসি</span><span>শর্তাবলি</span><span>রিফান্ড ও রিটার্ন</span><span>শিপিং পলিসি</span></div>
+</div>
+<div style="flex:1 1 280px;min-width:0">
+<h4 style="color:#F2CF63;font-size:17px;margin:0 0 16px">যোগাযোগ</h4>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.6"><span>কাউছার মোল্লা কলোনি, ইস্পাহানি গোডাউন, পাহাড়তলী, চট্টগ্রাম</span><a href="tel:+8801322551100" style="color:#fff;font-weight:600">+৮৮ ০১৩২২-৫৫১১০০</a><span>বিকাশ · নগদ · রকেট · কার্ড · ক্যাশ অন ডেলিভারি</span></div>
+</div>
+</div>
+<div style="max-width:1200px;margin:48px auto 0;border-top:1px solid rgba(255,255,255,.14);padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px"><span>© ২০২৬ Mughal Tea. সর্বস্বত্ব সংরক্ষিত।</span><span>Design: Abrar IT</span></div>
+</footer>
+
+
+<a href="https://wa.me/8801322551100" aria-label="হোয়াটসঅ্যাপে মেসেজ করুন" style="position:fixed;right:24px;bottom:24px;z-index:50;display:flex;align-items:center;gap:12px">
+<span class="mt-bob" style="background:#fff;color:#0B1E4A;font-weight:600;font-size:15px;padding:10px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(7,20,47,.25)">অর্ডার করতে মেসেজ দিন</span>
+<span style="position:relative;width:64px;height:64px;display:block">
+<span class="mt-pulse" style="position:absolute;inset:0;border-radius:50%;background:#25D366"></span>
+<span class="mt-pulse" style="position:absolute;inset:0;border-radius:50%;background:#25D366;animation-delay:1s"></span>
+<span style="position:absolute;inset:0;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(37,211,102,.5)">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2.5a9.4 9.4 0 00-8.1 14.2L2.5 21.5l4.9-1.3A9.4 9.4 0 1012 2.5zm0 1.8a7.6 7.6 0 11-3.9 14.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.6 7.6 0 0112 4.3zM9 7.6c-.2 0-.5.1-.7.4-.3.4-.9 1-.9 2.2s.9 2.5 1 2.6c.1.2 1.8 2.9 4.4 4 2.2.9 2.6.7 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.5l.4-.5c.1-.1.2-.3.3-.4.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.5-.6-.5z"></path></svg>
+</span></span>
+</a>
+
+</div>
+</body></html>

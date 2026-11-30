@@ -33,6 +33,74 @@ body {
   outline-offset: 2px;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+a.nav:hover {
+  color: #8a6200;
+}
+
+@keyframes mtPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes mtBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes mtFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-12px) rotate(var(--r, 0deg));
+  }
+}
+
+.mt-pulse {
+  animation: mtPulse 2s ease-out infinite;
+}
+
+.mt-bob {
+  animation: mtBob 2.4s ease-in-out infinite;
+}
+
+.mt-float {
+  animation: mtFloat 5s ease-in-out infinite;
+}
+
+.mt-card {
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+.mt-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 50px rgba(11, 30, 74, 0.14);
+}
+
+@media (max-width: 480px) {
+  .hidden-under-480 {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
