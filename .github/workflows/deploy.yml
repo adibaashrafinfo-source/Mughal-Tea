@@ -1,0 +1,50 @@
+name: Deploy to cPanel (optional)
+
+# Disabled by default — this workflow only runs when manually triggered from
+# the Actions tab ("Run workflow"), never on push, so it can sit in the repo
+# without accidentally deploying. Enable automatic deploys by uncommenting
+# the `push` trigger below once FTP_SERVER/FTP_USERNAME/FTP_PASSWORD are set
+# as repository secrets (Settings → Secrets and variables → Actions).
+on:
+  workflow_dispatch: {}
+  # push:
+  #   branches: [main]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: Install frontend dependencies
+        run: npm ci
+        working-directory: web
+
+      - name: Install Playwright's Chromium (for prerendering)
+        run: npx playwright install chromium
+        working-directory: web
+
+      - name: Build release
+        run: ./scripts/build-release.sh
+
+      - name: FTP deploy
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: release/public_html/
+          server-dir: public_html/
+          # Never let this workflow touch the server's env/secrets or uploaded images.
+          exclude: |
+            **/.env
+            **/private/**
+            uploads/**
