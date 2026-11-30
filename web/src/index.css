@@ -205,6 +205,12 @@ a.nav:hover {
   }
 }
 
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
