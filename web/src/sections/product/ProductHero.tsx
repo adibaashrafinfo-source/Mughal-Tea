@@ -4,6 +4,7 @@ import { useLocale } from '@/i18n/LocaleContext'
 import { formatNumber } from '@/lib/digits'
 import { formatMoney } from '@/lib/money'
 import { WhatsAppGlyph } from '@/components/WhatsAppIcon'
+import { useCart } from '@/cart/CartContext'
 
 interface ProductHeroProps {
   product: Product
@@ -19,10 +20,18 @@ const BADGES: { bn: string; en: string }[] = [
 
 export default function ProductHero({ product }: ProductHeroProps) {
   const { t, locale } = useLocale()
+  const { addItem } = useCart()
   const [size, setSize] = useState<100 | 200 | 500>(500)
   const [qty, setQty] = useState(1)
+  const [added, setAdded] = useState(false)
 
   const price = product.prices[String(size) as '100' | '200' | '500']
+
+  const handleAddToCart = () => {
+    addItem(product.id, size, qty)
+    setAdded(true)
+    window.setTimeout(() => setAdded(false), 1500)
+  }
 
   return (
     <section style={{ maxWidth: 1200, margin: '0 auto', padding: '28px 24px 72px', display: 'flex', flexWrap: 'wrap', gap: 40, alignItems: 'flex-start' }}>
@@ -150,12 +159,14 @@ export default function ProductHero({ product }: ProductHeroProps) {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
           <button
             type="button"
+            onClick={handleAddToCart}
             style={{ flex: '1 1 180px', minHeight: 58, borderRadius: 16, border: '1.5px solid #0B1E4A', background: '#fff', color: '#0B1E4A', fontWeight: 700, fontSize: 18, cursor: 'pointer' }}
           >
-            {t(content.ui.addToCart)}
+            {added ? t(content.ui.added) : t(content.ui.addToCart)}
           </button>
           <a
             href="/#checkout"
+            onClick={handleAddToCart}
             style={{
               flex: '1 1 180px',
               minHeight: 58,

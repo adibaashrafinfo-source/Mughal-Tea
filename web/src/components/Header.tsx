@@ -1,18 +1,33 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { content, type NavLink } from '@/lib/content'
 import { useLocale } from '@/i18n/LocaleContext'
 import { formatNumber } from '@/lib/digits'
+import { useCart } from '@/cart/CartContext'
 import { CartIcon } from '@/components/WhatsAppIcon'
 
 interface HeaderProps {
   navItems: NavLink[]
   logoHref: string
   cartHref?: string
-  cartCount?: number
 }
 
-export default function Header({ navItems, logoHref, cartHref = '#checkout', cartCount = 0 }: HeaderProps) {
+export default function Header({ navItems, logoHref, cartHref = '#checkout' }: HeaderProps) {
   const { t, locale, toggleLocale } = useLocale()
+  const { totalCount } = useCart()
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  const navLinks = navItems.map((item) =>
+    item.href.startsWith('#') ? (
+      <a key={item.href} className="nav" href={item.href} style={{ color: 'inherit', textDecoration: 'none' }} onClick={() => setMenuOpen(false)}>
+        {t(item.label)}
+      </a>
+    ) : (
+      <Link key={item.href} className="nav" to={item.href} style={{ color: 'inherit', textDecoration: 'none' }} onClick={() => setMenuOpen(false)}>
+        {t(item.label)}
+      </Link>
+    ),
+  )
 
   return (
     <header style={{ background: '#fff', borderBottom: '1px solid #EDE5CC' }}>
@@ -35,21 +50,8 @@ export default function Header({ navItems, logoHref, cartHref = '#checkout', car
             style={{ height: 68, width: 'auto', display: 'block', borderRadius: 12 }}
           />
         </Link>
-        <nav
-          aria-label="প্রধান মেনু"
-          style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 30px', fontWeight: 600, fontSize: 16 }}
-        >
-          {navItems.map((item) =>
-            item.href.startsWith('#') ? (
-              <a key={item.href} className="nav" href={item.href} style={{ color: 'inherit', textDecoration: 'none' }}>
-                {t(item.label)}
-              </a>
-            ) : (
-              <Link key={item.href} className="nav" to={item.href} style={{ color: 'inherit', textDecoration: 'none' }}>
-                {t(item.label)}
-              </Link>
-            ),
-          )}
+        <nav aria-label="প্রধান মেনু" className={`mt-header-nav${menuOpen ? ' open' : ''}`}>
+          {navLinks}
         </nav>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <button
@@ -93,9 +95,21 @@ export default function Header({ navItems, logoHref, cartHref = '#checkout', car
           >
             <CartIcon />
             <span>
-              {t(content.nav.cart)} (<span aria-live="polite">{formatNumber(cartCount, locale)}</span>)
+              {t(content.nav.cart)} (<span aria-live="polite">{formatNumber(totalCount, locale)}</span>)
             </span>
           </a>
+          <button
+            type="button"
+            className="mt-hamburger"
+            aria-label={menuOpen ? 'মেনু বন্ধ করুন' : 'মেনু খুলুন'}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+            style={{ width: 44, height: 44, border: '1.5px solid #D9D2BE', borderRadius: 12, background: '#fff', cursor: 'pointer', alignItems: 'center', justifyContent: 'center' }}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1E4A" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
+              {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
         </div>
       </div>
     </header>

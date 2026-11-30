@@ -4,6 +4,7 @@ import { content, type Product } from '@/lib/content'
 import { useLocale } from '@/i18n/LocaleContext'
 import { formatNumber } from '@/lib/digits'
 import { formatMoney } from '@/lib/money'
+import { useCart } from '@/cart/CartContext'
 
 interface ProductCardProps {
   product: Product
@@ -11,6 +12,7 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   const { t, locale } = useLocale()
+  const { addItem } = useCart()
   const [size, setSize] = useState<100 | 200 | 500>(500)
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
@@ -18,6 +20,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   const price = product.prices[String(size) as '100' | '200' | '500']
 
   const handleAddToCart = () => {
+    addItem(product.id, size, qty)
     setAdded(true)
     window.setTimeout(() => setAdded(false), 1500)
   }

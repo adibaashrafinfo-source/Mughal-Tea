@@ -70,7 +70,7 @@ export default function HeroSection() {
             <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#F2CF63' }} />
             <span>{t(hero.eyebrow)}</span>
           </div>
-          <h1 style={{ fontFamily: "'Noto Serif Bengali',serif", fontWeight: 800, fontSize: 60, lineHeight: 1.28, margin: '26px 0 0', color: '#fff' }}>
+          <h1 className="mt-hero-h1" style={{ fontFamily: "'Noto Serif Bengali',serif", fontWeight: 800, lineHeight: 1.28, margin: '26px 0 0', color: '#fff' }}>
             {t(hero.titleLine1)}
             <br />
             <span style={{ color: '#F2CF63' }}>{t(hero.titleLine2)}</span>
@@ -120,12 +120,11 @@ export default function HeroSection() {
           </div>
         </div>
         <div
+          className="mt-hero-panel"
           style={{
             flex: '1 1 440px',
             minWidth: 0,
             position: 'relative',
-            height: 540,
-            maxWidth: 580,
             background: 'radial-gradient(circle at 50% 38%,#FFFDF5 0%,#F6EBCB 100%)',
             borderRadius: 44,
             border: '2px solid rgba(217,165,32,.65)',
@@ -133,20 +132,17 @@ export default function HeroSection() {
           }}
         >
           <div
-            className="mt-float"
-            style={{ position: 'absolute', left: -14, top: 190, width: 230, height: 307, zIndex: 2, ['--r' as string]: '-6deg', transform: 'rotate(-6deg)', mixBlendMode: 'multiply' }}
+            className="mt-float mt-hero-pack mt-hero-pack--diamond"
+            style={{ ['--r' as string]: '-6deg', mixBlendMode: 'multiply' }}
           >
             <img src={packImage('diamond')} alt="Mughal Diamond" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
           </div>
-          <div
-            className="mt-float"
-            style={{ position: 'absolute', left: '50%', marginLeft: -150, top: 70, width: 300, height: 400, zIndex: 3, mixBlendMode: 'multiply' }}
-          >
+          <div className="mt-float mt-hero-pack mt-hero-pack--gold" style={{ mixBlendMode: 'multiply' }}>
             <img src={packImage('gold')} alt="Mughal Gold" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
           </div>
           <div
-            className="mt-float"
-            style={{ position: 'absolute', right: -14, top: 190, width: 230, height: 307, zIndex: 2, ['--r' as string]: '6deg', transform: 'rotate(6deg)', mixBlendMode: 'multiply' }}
+            className="mt-float mt-hero-pack mt-hero-pack--silver"
+            style={{ ['--r' as string]: '6deg', mixBlendMode: 'multiply' }}
           >
             <img src={packImage('silver')} alt="Mughal Silver" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
           </div>
