@@ -7,6 +7,8 @@ import { isValidBdPhone } from '@/lib/phone'
 import { useCart } from '@/cart/CartContext'
 import { resolveLines, cartSubtotal } from '@/cart/selectors'
 import { calcDelivery } from '@/lib/money'
+import { usePricing } from '@/data/PricingContext'
+import { USE_MOCK, submitOrder } from '@/lib/api'
 import { CloseIcon } from '@/components/WhatsAppIcon'
 
 type CheckoutCopy = {
@@ -50,11 +52,12 @@ interface FormState {
   address: string
   note: string
   trxId: string
+  website: string // honeypot — real users never see or fill this
 }
 
-const EMPTY_FORM: FormState = { name: '', phone: '', thana: '', address: '', note: '', trxId: '' }
+const EMPTY_FORM: FormState = { name: '', phone: '', thana: '', address: '', note: '', trxId: '', website: '' }
 
-function generateOrderNo(): string {
+function generateMockOrderNo(): string {
   const yy = new Date().getFullYear().toString().slice(-2)
   const n = Math.floor(100000 + Math.random() * 900000)
   return `MT-${yy}-${n}`
@@ -63,7 +66,7 @@ function generateOrderNo(): string {
 export default function CheckoutSection() {
   const { t, locale } = useLocale()
   const copy = content.checkout as unknown as CheckoutCopy
-  const zones = content.commerce.zones
+  const { zones, freeDeliveryThreshold, payments: merchantNumbers, getVariant } = usePricing()
   const payments = content.commerce.payments
   const { lines, setQty, removeItem, clear } = useCart()
 
@@ -72,6 +75,7 @@ export default function CheckoutSection() {
   const [payment, setPayment] = useState<string>('cod')
   const [form, setForm] = useState<FormState>(EMPTY_FORM)
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({})
+  const [serverError, setServerError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [orderNo, setOrderNo] = useState<string | null>(null)
 
@@ -81,12 +85,13 @@ export default function CheckoutSection() {
   const addressRef = useRef<HTMLTextAreaElement>(null)
   const trxIdRef = useRef<HTMLInputElement>(null)
 
-  const resolved = resolveLines(lines)
-  const subtotal = cartSubtotal(lines)
+  const resolved = resolveLines(lines, getVariant)
+  const subtotal = cartSubtotal(lines, getVariant)
   const selectedZoneFee = zones.find((z) => z.id === zone)?.fee ?? 0
-  const totals = calcDelivery(subtotal, selectedZoneFee)
+  const totals = calcDelivery(subtotal, selectedZoneFee, freeDeliveryThreshold)
   const selectedPayment = payments.find((p) => p.id === payment)
   const needsTrxId = selectedPayment?.mode === 'manual-trxid'
+  const merchantNumber = payment === 'bkash' ? merchantNumbers.bkash : payment === 'nagad' ? merchantNumbers.nagad : null
 
   const handleDistrictChange = (value: string) => {
     setDistrict(value)
@@ -118,20 +123,59 @@ export default function CheckoutSection() {
     return Object.keys(next).length === 0
   }
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     if (submitting || lines.length === 0) return
     if (!validate()) return
 
     setSubmitting(true)
-    // NOTE: client-only mock — Phase 4 wires this to POST /api/orders.php,
-    // where the server recomputes prices/totals and returns the real order number.
-    window.setTimeout(() => {
-      setOrderNo(generateOrderNo())
-      clear()
-      setForm(EMPTY_FORM)
+    setServerError(null)
+
+    if (USE_MOCK) {
+      // No backend configured (VITE_USE_MOCK=1) — simulate the round trip locally.
+      window.setTimeout(() => {
+        setOrderNo(generateMockOrderNo())
+        clear()
+        setForm(EMPTY_FORM)
+        setSubmitting(false)
+      }, 600)
+      return
+    }
+
+    try {
+      const result = await submitOrder({
+        name: form.name,
+        phone: form.phone,
+        district,
+        thana: form.thana,
+        address: form.address,
+        note: form.note || undefined,
+        zoneId: zone,
+        paymentMethod: payment,
+        trxId: needsTrxId ? form.trxId : undefined,
+        locale,
+        items: resolved
+          .filter((l) => l.variantId !== null)
+          .map((l) => ({ variantId: l.variantId as number, qty: l.qty })),
+        website: form.website,
+      })
+
+      if (result.ok) {
+        setOrderNo(result.orderNo)
+        clear()
+        setForm(EMPTY_FORM)
+      } else if ('errors' in result) {
+        const { zoneId, paymentMethod, items, district: districtErr, ...fieldErrors } = result.errors
+        setErrors(fieldErrors as Partial<Record<keyof FormState, string>>)
+        setServerError(zoneId || paymentMethod || items || districtErr || null)
+      } else {
+        setServerError(result.error)
+      }
+    } catch {
+      setServerError(locale === 'bn' ? 'সার্ভারে সংযোগ করা যায়নি, আবার চেষ্টা করুন' : 'Could not reach the server, please try again')
+    } finally {
       setSubmitting(false)
-    }, 600)
+    }
   }
 
   const handleOrderMore = () => {
@@ -300,19 +344,44 @@ export default function CheckoutSection() {
               </div>
 
               {needsTrxId && (
-                <Field label={t(copy.fields.trxid)} error={errors.trxId} id="f-trxid">
-                  <input
-                    ref={trxIdRef}
-                    id="f-trxid"
-                    name="trxid"
-                    type="text"
-                    value={form.trxId}
-                    onChange={updateField('trxId')}
-                    aria-invalid={Boolean(errors.trxId)}
-                    aria-describedby={errors.trxId ? 'f-trxid-err' : undefined}
-                    style={fieldStyle}
-                  />
-                </Field>
+                <>
+                  {merchantNumber && (
+                    <div style={{ fontSize: 15, color: '#0B1E4A', background: '#FBF1D4', borderRadius: 12, padding: '12px 16px' }}>
+                      {t(selectedPayment!.label)} {locale === 'bn' ? 'নম্বর' : 'number'}: <strong>{merchantNumber}</strong>
+                    </div>
+                  )}
+                  <Field label={t(copy.fields.trxid)} error={errors.trxId} id="f-trxid">
+                    <input
+                      ref={trxIdRef}
+                      id="f-trxid"
+                      name="trxid"
+                      type="text"
+                      value={form.trxId}
+                      onChange={updateField('trxId')}
+                      aria-invalid={Boolean(errors.trxId)}
+                      aria-describedby={errors.trxId ? 'f-trxid-err' : undefined}
+                      style={fieldStyle}
+                    />
+                  </Field>
+                </>
+              )}
+
+              {/* Honeypot: hidden from real visitors, naive bots fill every field. */}
+              <input
+                type="text"
+                name="website"
+                value={form.website}
+                onChange={updateField('website')}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
+              />
+
+              {serverError && (
+                <div role="alert" style={{ color: '#B3261E', fontWeight: 600, fontSize: 15, background: '#FDEDEC', borderRadius: 12, padding: '12px 16px' }}>
+                  {serverError}
+                </div>
               )}
             </form>
 

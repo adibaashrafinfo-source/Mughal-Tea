@@ -5,6 +5,7 @@ import { formatNumber } from '@/lib/digits'
 import { formatMoney } from '@/lib/money'
 import { WhatsAppGlyph } from '@/components/WhatsAppIcon'
 import { useCart } from '@/cart/CartContext'
+import { usePricing } from '@/data/PricingContext'
 
 interface ProductHeroProps {
   product: Product
@@ -21,11 +22,12 @@ const BADGES: { bn: string; en: string }[] = [
 export default function ProductHero({ product }: ProductHeroProps) {
   const { t, locale } = useLocale()
   const { addItem } = useCart()
+  const { getVariant } = usePricing()
   const [size, setSize] = useState<100 | 200 | 500>(500)
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
 
-  const price = product.prices[String(size) as '100' | '200' | '500']
+  const price = getVariant(product.id, size).price
 
   const handleAddToCart = () => {
     addItem(product.id, size, qty)

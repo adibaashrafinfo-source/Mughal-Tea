@@ -15,8 +15,11 @@ export interface DeliveryCalc {
   isFree: boolean
 }
 
-export function calcDelivery(subtotal: number, zoneFee: number): DeliveryCalc {
-  const threshold = content.commerce.freeDeliveryThreshold
+export function calcDelivery(
+  subtotal: number,
+  zoneFee: number,
+  threshold: number = content.commerce.freeDeliveryThreshold,
+): DeliveryCalc {
   const isFree = subtotal === 0 || subtotal >= threshold
   const delivery = isFree ? 0 : zoneFee
   const total = subtotal + delivery

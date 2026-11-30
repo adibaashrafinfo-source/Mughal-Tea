@@ -9,7 +9,8 @@ web/dist-ssr/
 web/.env
 web/.env.local
 server/.env
-server/private/.env
+server/private/
+private/
 
 # Build output
 release/

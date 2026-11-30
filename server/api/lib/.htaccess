@@ -1,0 +1,2 @@
+# Internal helper library — included by endpoints, never requested directly.
+Require all denied

@@ -1,0 +1,2 @@
+# CLI-only scripts (seed.php, create-admin.php) — never reachable from the web.
+Require all denied
