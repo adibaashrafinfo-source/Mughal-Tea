@@ -37,5 +37,6 @@ require_once __DIR__ . '/lib/validate.php';
 require_once __DIR__ . '/lib/money.php';
 require_once __DIR__ . '/lib/ratelimit.php';
 require_once __DIR__ . '/lib/auth.php';
+require_once __DIR__ . '/lib/useragent.php';
 
 mt_cors();

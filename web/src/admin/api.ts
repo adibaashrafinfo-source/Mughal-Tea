@@ -315,3 +315,85 @@ export interface AdminStockMovement {
 export function adminListStockMovements(variantId: number) {
   return adminFetch<{ movements: AdminStockMovement[] }>(`/admin/stock-movements.php?variantId=${variantId}`)
 }
+
+export type ReportPeriod = '7d' | '30d' | 'year'
+
+export interface AdminReport {
+  period: ReportPeriod
+  kpis: {
+    revenue: number
+    revenueChangePct: number | null
+    orders: number
+    deliveredOrders: number
+    aov: number
+    deliverySuccessPct: number | null
+  }
+  bars: Array<{ label: string; value: number }>
+  topProducts: Array<{ productName: string; revenue: number; packs: number }>
+  zoneBreakdown: Array<{ label: string; pct: number }>
+  paymentBreakdown: Array<{ method: string; pct: number }>
+  dailySummary: Array<{ date: string; orders: number; sales: number; delivered: number }>
+}
+
+export function adminGetReport(period: ReportPeriod) {
+  return adminFetch<AdminReport>(`/admin/reports.php?period=${period}`)
+}
+
+export function exportReportCsvUrl(period: ReportPeriod): string {
+  return `${API_BASE}/admin/export.php?report=1&period=${period}`
+}
+
+export interface AdminUserRow {
+  id: number
+  email: string
+  name: string
+  role: 'owner' | 'staff'
+  last_login_at: string | null
+  created_at: string
+}
+
+export function adminListUsers() {
+  return adminFetch<{ users: AdminUserRow[] }>('/admin/users.php')
+}
+
+export interface AdminProfile {
+  id: number
+  email: string
+  name: string
+  phone: string | null
+  role: 'owner' | 'staff'
+  twoFactorEnabled: boolean
+  createdAt: string
+}
+
+export function adminGetProfile() {
+  return adminFetch<{ profile: AdminProfile; processedOrders: number }>('/admin/profile.php')
+}
+
+export function adminUpdateProfile(patch: { name?: string; phone?: string | null; twoFactorEnabled?: boolean }) {
+  return adminFetch<Record<string, never>>('/admin/profile.php', { method: 'POST', body: JSON.stringify(patch) })
+}
+
+export function adminChangePassword(currentPassword: string, newPassword: string) {
+  return adminFetch<Record<string, never>>('/admin/password.php', {
+    method: 'POST',
+    body: JSON.stringify({ currentPassword, newPassword }),
+  })
+}
+
+export interface AdminSession {
+  id: number
+  deviceLabel: string
+  ipAddress: string | null
+  createdAt: string
+  revoked: boolean
+  isCurrent: boolean
+}
+
+export function adminListSessions() {
+  return adminFetch<{ sessions: AdminSession[] }>('/admin/sessions.php')
+}
+
+export function adminRevokeSession(id: number) {
+  return adminFetch<Record<string, never>>('/admin/sessions.php', { method: 'POST', body: JSON.stringify({ id }) })
+}

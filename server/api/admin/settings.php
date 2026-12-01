@@ -8,7 +8,13 @@ mt_require_admin();
 $pdo = mt_db();
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
-$editableKeys = ['free_delivery_threshold', 'whatsapp_number', 'hotline', 'bkash_number', 'nagad_number', 'order_prefix'];
+$editableKeys = [
+    'free_delivery_threshold', 'whatsapp_number', 'hotline', 'bkash_number', 'nagad_number', 'order_prefix',
+    'default_min_stock', 'notify_low_stock_sms',
+    'brand_name', 'store_address',
+    'cod_enabled', 'bkash_enabled', 'nagad_enabled', 'card_enabled',
+    'notify_new_order', 'notify_daily_summary',
+];
 
 if ($method === 'GET') {
     $stmt = $pdo->query('SELECT `key`, `value` FROM settings');
@@ -23,7 +29,9 @@ if ($method === 'PATCH' || $method === 'POST') {
     mt_require_csrf();
     $body = mt_body();
 
-    $stmt = $pdo->prepare('UPDATE settings SET `value` = :value WHERE `key` = :key');
+    $stmt = $pdo->prepare(
+        'INSERT INTO settings (`key`, `value`) VALUES (:key, :value) ON DUPLICATE KEY UPDATE `value` = VALUES(`value`)'
+    );
     foreach ($body as $key => $value) {
         if (!in_array($key, $editableKeys, true)) {
             continue;

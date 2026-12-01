@@ -35,6 +35,14 @@ mt_login_admin($user);
 $updateStmt = $pdo->prepare('UPDATE admin_users SET last_login_at = NOW() WHERE id = :id');
 $updateStmt->execute(['id' => $user['id']]);
 
+$deviceLabel = mt_parse_device_label($_SERVER['HTTP_USER_AGENT'] ?? '');
+$sessionStmt = $pdo->prepare(
+    'INSERT INTO admin_sessions (admin_id, device_label, ip_address) VALUES (:admin_id, :device_label, :ip)'
+);
+$sessionStmt->execute(['admin_id' => $user['id'], 'device_label' => $deviceLabel, 'ip' => $ip]);
+mt_start_session();
+$_SESSION['admin_session_id'] = (int) $pdo->lastInsertId();
+
 mt_json([
     'ok' => true,
     'admin' => ['id' => (int) $user['id'], 'email' => $user['email'], 'name' => $user['name'], 'role' => $user['role']],

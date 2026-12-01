@@ -123,15 +123,29 @@ CREATE TABLE IF NOT EXISTS order_status_log (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS admin_users (
-  id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  email         VARCHAR(160) NOT NULL,
-  password_hash VARCHAR(255) NOT NULL,                -- PHP password_hash(PASSWORD_DEFAULT)
-  name          VARCHAR(100) NOT NULL,
-  role          ENUM('owner','staff') NOT NULL DEFAULT 'staff',
-  last_login_at TIMESTAMP NULL,
-  created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  id                  INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  email               VARCHAR(160) NOT NULL,
+  password_hash       VARCHAR(255) NOT NULL,          -- PHP password_hash(PASSWORD_DEFAULT)
+  name                VARCHAR(100) NOT NULL,
+  phone               VARCHAR(20) NULL,
+  role                ENUM('owner','staff') NOT NULL DEFAULT 'staff',
+  two_factor_enabled  TINYINT(1) NOT NULL DEFAULT 0,  -- toggle only; SMS OTP delivery is not wired (no SMS gateway configured)
+  last_login_at       TIMESTAMP NULL,
+  created_at          TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   UNIQUE KEY uq_admin_email (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS admin_sessions (
+  id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  admin_id     INT UNSIGNED NOT NULL,
+  device_label VARCHAR(120) NOT NULL,                 -- parsed from User-Agent, e.g. "Chrome · Windows"
+  ip_address   VARCHAR(45) NULL,
+  created_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  revoked_at   TIMESTAMP NULL,                        -- "sign out" from the Profile screen; a soft audit flag,
+  PRIMARY KEY (id),                                    -- not a live kill-switch for that device's PHP session
+  KEY idx_sessions_admin (admin_id, created_at),
+  CONSTRAINT fk_sessions_admin FOREIGN KEY (admin_id) REFERENCES admin_users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS login_attempts (
@@ -217,7 +231,15 @@ INSERT INTO settings (`key`, `value`) VALUES
   ('nagad_number',            ''),
   ('order_prefix',            'MT'),
   ('default_min_stock',       '30'),
-  ('notify_low_stock_sms',    '1')
+  ('notify_low_stock_sms',    '1'),
+  ('brand_name',              'Mughal Tea'),
+  ('store_address',           ''),
+  ('cod_enabled',             '1'),
+  ('bkash_enabled',           '1'),
+  ('nagad_enabled',           '1'),
+  ('card_enabled',            '0'),
+  ('notify_new_order',        '1'),
+  ('notify_daily_summary',    '0')
 ON DUPLICATE KEY UPDATE `value` = VALUES(`value`);
 
 -- Admin user is created with:  php api/tools/create-admin.php you@example.com "Name"   (never commit a password)
