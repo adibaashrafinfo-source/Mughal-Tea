@@ -1,50 +1,113 @@
-import { useEffect, useState } from 'react'
-import { adminListProducts, adminListVariants, adminUpdateProduct, adminUpdateVariant, type AdminProduct, type AdminVariant } from '@/admin/api'
+import { useEffect, useMemo, useState } from 'react'
+import {
+  adminListProducts,
+  adminListVariants,
+  adminUpdateProduct,
+  adminUpdateVariant,
+  type AdminProduct,
+  type AdminVariant,
+} from '@/admin/api'
+import { useAdminLocale } from '@/admin/i18n/AdminLocaleContext'
+import { useToast } from '@/admin/components/Toast'
+import Toggle from '@/admin/components/Toggle'
+import { stockStatus } from '@/admin/lib/status'
+
+const STATUS_CHIP: Record<string, string> = { ok: 'c-ok', low: 'c-low', out: 'c-out' }
+const STATUS_LABEL_KEY: Record<string, 'statusAdequate' | 'statusLow' | 'statusOut'> = {
+  ok: 'statusAdequate',
+  low: 'statusLow',
+  out: 'statusOut',
+}
+
+function themeTint(themeJson: string | null): string {
+  if (!themeJson) return '#FBF7EC'
+  try {
+    const parsed = JSON.parse(themeJson) as { tint?: string }
+    return parsed.tint ?? '#FBF7EC'
+  } catch {
+    return '#FBF7EC'
+  }
+}
 
 export default function Products() {
+  const { t, fmt } = useAdminLocale()
+  const { flash } = useToast()
   const [products, setProducts] = useState<AdminProduct[]>([])
   const [variants, setVariants] = useState<AdminVariant[]>([])
-  const [savingId, setSavingId] = useState<number | null>(null)
+  const [selectedId, setSelectedId] = useState<number | null>(null)
+  const [draft, setDraft] = useState<{ name: string; headlineBn: string; badgeBn: string; category: string } | null>(null)
   const [error, setError] = useState<string | null>(null)
 
-  const load = () => {
+  function load() {
     Promise.all([adminListProducts(), adminListVariants()])
       .then(([p, v]) => {
         setProducts(p.products)
         setVariants(v.variants)
+        setSelectedId((prev) => prev ?? p.products[0]?.id ?? null)
       })
       .catch((err) => setError(err instanceof Error ? err.message : 'Failed to load products'))
   }
 
   useEffect(load, [])
 
-  const toggleActive = async (product: AdminProduct) => {
-    setSavingId(product.id)
+  const selected = products.find((p) => p.id === selectedId) ?? null
+
+  useEffect(() => {
+    if (selected) {
+      setDraft({
+        name: selected.name,
+        headlineBn: selected.headline_bn,
+        badgeBn: selected.badge_bn ?? '',
+        category: selected.category,
+      })
+    }
+  }, [selected])
+
+  const selectedVariants = useMemo(
+    () => variants.filter((v) => v.product_id === selectedId).sort((a, b) => a.size_grams - b.size_grams),
+    [variants, selectedId],
+  )
+
+  function priceRange(productId: number): { min: number; max: number } {
+    const prices = variants.filter((v) => v.product_id === productId).map((v) => Number(v.price))
+    return { min: Math.min(...prices), max: Math.max(...prices) }
+  }
+
+  function totalStock(productId: number): number {
+    return variants
+      .filter((v) => v.product_id === productId)
+      .reduce((sum, v) => sum + (v.stock_qty ?? 0), 0)
+  }
+
+  async function toggleActive(product: AdminProduct) {
     try {
       await adminUpdateProduct(product.id, { isActive: product.is_active ? 0 : 1 })
       load()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Update failed')
-    } finally {
-      setSavingId(null)
     }
   }
 
-  const saveSortOrder = async (product: AdminProduct, sortOrder: number) => {
-    setSavingId(product.id)
+  async function saveProduct() {
+    if (!selected || !draft) return
     try {
-      await adminUpdateProduct(product.id, { sortOrder })
+      await adminUpdateProduct(selected.id, {
+        name: draft.name,
+        headlineBn: draft.headlineBn,
+        badgeBn: draft.badgeBn || null,
+        category: draft.category,
+      })
+      flash(`${draft.name} ${t('saved')}`)
       load()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Update failed')
-    } finally {
-      setSavingId(null)
     }
   }
 
-  const saveVariantField = async (variant: AdminVariant, patch: { price?: number; stockQty?: number | null }) => {
+  async function adjustPrice(variant: AdminVariant, delta: number) {
+    const next = Math.max(5, Number(variant.price) + delta)
     try {
-      await adminUpdateVariant(variant.id, patch)
+      await adminUpdateVariant(variant.id, { price: next })
       load()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Update failed')
@@ -52,71 +115,148 @@ export default function Products() {
   }
 
   return (
-    <div>
-      <h1 style={{ fontSize: 24, color: '#0B1E4A', margin: '0 0 20px' }}>Products</h1>
-      {error && <p style={{ color: '#B3261E' }}>{error}</p>}
+    <>
+      <div className="tb">
+        <div>
+          <h1>{t('productsTitle')}</h1>
+          <p className="desk">{t('productsSubtitle')}</p>
+        </div>
+      </div>
 
-      {products.map((product) => {
-        const productVariants = variants.filter((v) => v.product_id === product.id).sort((a, b) => a.size_grams - b.size_grams)
-        return (
-          <div key={product.id} style={{ background: '#fff', border: '1px solid #EDE5CC', borderRadius: 16, padding: 20, marginBottom: 16, display: 'flex', gap: 20, flexWrap: 'wrap' }}>
-            <img src={product.image_url} alt="" style={{ width: 80, height: 80, objectFit: 'contain', background: '#FBF7EC', borderRadius: 12 }} />
-            <div style={{ flex: '1 1 260px' }}>
-              <h2 style={{ fontSize: 17, color: '#0B1E4A', margin: 0 }}>{product.name}</h2>
-              <p style={{ fontSize: 14, color: '#5B6784', margin: '4px 0' }}>{product.headline_bn}</p>
-              <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 8 }}>
-                <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <input type="checkbox" checked={Boolean(product.is_active)} disabled={savingId === product.id} onChange={() => toggleActive(product)} />
-                  Active
-                </label>
-                <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}>
-                  Sort order
-                  <input
-                    type="number"
-                    defaultValue={product.sort_order}
-                    onBlur={(e) => saveSortOrder(product, Number(e.target.value))}
-                    style={{ width: 60, minHeight: 32, padding: '0 8px', border: '1.5px solid #D9D2BE', borderRadius: 8 }}
-                  />
-                </label>
+      {error && (
+        <div className="alert" role="alert" style={{ background: '#FDE8E6', borderColor: '#B42318' }}>
+          <div className="t">{error}</div>
+        </div>
+      )}
+
+      <div className="g12" style={{ gridTemplateColumns: 'minmax(0,1.25fr) minmax(0,1fr)' }}>
+        <div className="card" style={{ padding: '16px 12px' }}>
+          <div className="card-h" style={{ padding: '0 6px' }}>
+            <h3>{t('allProducts')}</h3>
+            <div className="sp" />
+            <button type="button" className="btn pri sm" onClick={() => flash(t('newProductToast'))}>
+              {t('newProduct')}
+            </button>
+          </div>
+          <div className="row hd r-prod">
+            <span>{t('colProduct')}</span>
+            <span>{t('colCategory')}</span>
+            <span>{t('colPrice')}</span>
+            <span>{t('stockLabel')}</span>
+          </div>
+          {products.map((p) => {
+            const range = priceRange(p.id)
+            return (
+              <div
+                key={p.id}
+                className={`row r-prod sel${selectedId === p.id ? ' on' : ''}`}
+                onClick={() => setSelectedId(p.id)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setSelectedId(p.id)}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+                  <span className="pimg" style={{ background: themeTint(p.theme_json), padding: 6, borderRadius: 12, flex: 'none' }}>
+                    <img src={p.image_url} alt="" style={{ width: 44, height: 'auto' }} />
+                  </span>
+                  <div style={{ minWidth: 0 }}>
+                    <b>{p.name}</b>
+                    <small>
+                      <span className={`chip ${p.is_active ? 'c-ok' : 'c-mute'}`} style={{ padding: '1px 8px', fontSize: 12 }}>
+                        {p.is_active ? t('active') : t('inactive')}
+                      </span>
+                    </small>
+                  </div>
+                </div>
+                <span className="hm">{p.category}</span>
+                <span className="rt">
+                  ৳ {fmt(range.min)} – ৳ {fmt(range.max)}
+                </span>
+                <span className="hm">
+                  <b>{fmt(totalStock(p.id))}</b>
+                </span>
+              </div>
+            )
+          })}
+        </div>
+
+        {selected && draft && (
+          <div className="card">
+            <div className="card-h">
+              <h3>
+                {selected.name} — {t('editingSuffix')}
+              </h3>
+              <div className="sp" />
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontSize: 14, fontWeight: 600 }}>
+                <span>{selected.is_active ? t('active') : t('inactive')}</span>
+                <Toggle on={Boolean(selected.is_active)} onChange={() => void toggleActive(selected)} label={t('activeToggleLabel')} />
+              </span>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '150px minmax(0,1fr)', gap: 18 }} className="stk-prod">
+              <div className="pimg" style={{ background: themeTint(selected.theme_json), alignSelf: 'start' }}>
+                <img src={selected.image_url} alt={selected.name} style={{ width: 118, height: 'auto' }} />
+              </div>
+              <div className="stack" style={{ gap: 12 }}>
+                <div className="fld">
+                  <label>{t('productName')}</label>
+                  <input className="inp" type="text" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
+                </div>
+                <div className="fld">
+                  <label>{t('headlineLabel')}</label>
+                  <textarea className="inp" rows={2} value={draft.headlineBn} onChange={(e) => setDraft({ ...draft, headlineBn: e.target.value })} />
+                </div>
+                <div className="g2" style={{ gap: 12 }}>
+                  <div className="fld">
+                    <label>{t('badgeLabel')}</label>
+                    <input className="inp" type="text" value={draft.badgeBn} onChange={(e) => setDraft({ ...draft, badgeBn: e.target.value })} />
+                  </div>
+                  <div className="fld">
+                    <label>{t('categoryLabel')}</label>
+                    <input className="inp" type="text" value={draft.category} onChange={(e) => setDraft({ ...draft, category: e.target.value })} />
+                  </div>
+                </div>
               </div>
             </div>
-            <table style={{ flex: '1 1 320px', borderCollapse: 'collapse', fontSize: 13 }}>
-              <thead>
-                <tr style={{ textAlign: 'left', color: '#5B6784' }}>
-                  <th style={{ padding: '4px 8px' }}>Size</th>
-                  <th style={{ padding: '4px 8px' }}>Price (৳)</th>
-                  <th style={{ padding: '4px 8px' }}>Stock</th>
-                </tr>
-              </thead>
-              <tbody>
-                {productVariants.map((variant) => (
-                  <tr key={variant.id}>
-                    <td style={{ padding: '4px 8px' }}>{variant.size_grams}g</td>
-                    <td style={{ padding: '4px 8px' }}>
-                      <input
-                        type="number"
-                        step="0.01"
-                        defaultValue={variant.price}
-                        onBlur={(e) => saveVariantField(variant, { price: Number(e.target.value) })}
-                        style={{ width: 90, minHeight: 32, padding: '0 8px', border: '1.5px solid #D9D2BE', borderRadius: 8 }}
-                      />
-                    </td>
-                    <td style={{ padding: '4px 8px' }}>
-                      <input
-                        type="number"
-                        defaultValue={variant.stock_qty ?? ''}
-                        placeholder="∞"
-                        onBlur={(e) => saveVariantField(variant, { stockQty: e.target.value === '' ? null : Number(e.target.value) })}
-                        style={{ width: 70, minHeight: 32, padding: '0 8px', border: '1.5px solid #D9D2BE', borderRadius: 8 }}
-                      />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <h4 style={{ font: "700 16px 'Noto Serif Bengali',serif", margin: '22px 0 6px', color: '#0B1E4A' }}>{t('packSizesTitle')}</h4>
+            {selectedVariants.map((v) => {
+              const status = stockStatus(v.stock_qty ?? 0, 30)
+              return (
+                <div className="srow stk" style={{ flexWrap: 'wrap' }} key={v.id}>
+                  <div className="tx">
+                    <b>
+                      {fmt(v.size_grams)} {t('gram')}
+                    </b>
+                    <small>
+                      {t('stockLabel')} {fmt(v.stock_qty ?? 0)}{' '}
+                      <span className={`chip ${STATUS_CHIP[status]}`} style={{ padding: '1px 8px', fontSize: 12, marginLeft: 6 }}>
+                        {t(STATUS_LABEL_KEY[status])}
+                      </span>
+                    </small>
+                  </div>
+                  <div className="step" role="group" aria-label={t('adjustStock')}>
+                    <button type="button" aria-label={t('decreaseBy5')} onClick={() => void adjustPrice(v, -5)}>
+                      −
+                    </button>
+                    <span>৳ {fmt(Number(v.price))}</span>
+                    <button type="button" aria-label={t('increaseBy5')} onClick={() => void adjustPrice(v, 5)}>
+                      +
+                    </button>
+                  </div>
+                </div>
+              )
+            })}
+            <p style={{ fontSize: 13, color: '#6B7494', marginTop: 8 }}>{t('samplePriceNote')}</p>
+            <div style={{ display: 'flex', gap: 10, marginTop: 18, flexWrap: 'wrap' }}>
+              <button type="button" className="btn pri" onClick={() => void saveProduct()}>
+                {t('save')}
+              </button>
+              <a className="btn" href={`/product/${selected.slug}`} target="_blank" rel="noreferrer">
+                {t('viewOnSite')}
+              </a>
+            </div>
           </div>
-        )
-      })}
-    </div>
+        )}
+      </div>
+    </>
   )
 }

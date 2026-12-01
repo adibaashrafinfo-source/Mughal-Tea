@@ -1,142 +1,177 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { adminListOrders, exportOrdersUrl, type AdminOrderRow } from '@/admin/api'
+import { useSearchParams } from 'react-router-dom'
+import {
+  adminGetOrderStatusCounts,
+  adminListOrders,
+  adminUpdateOrder,
+  exportOrdersUrl,
+  type AdminOrderRow,
+} from '@/admin/api'
+import { useAdminLocale } from '@/admin/i18n/AdminLocaleContext'
+import { useToast } from '@/admin/components/Toast'
+import { orderStatusChipClass } from '@/admin/lib/status'
+import { formatRelativeDay } from '@/admin/lib/date'
 
-const STATUSES = ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled', 'returned']
+type Filter = 'all' | 'pending' | 'confirmed' | 'shipped' | 'delivered' | 'cancelled'
+
+const FILTER_LABEL_KEY: Record<Filter, 'filterAll' | 'filterPending' | 'filterConfirmed' | 'filterShipped' | 'filterDelivered' | 'filterCancelled'> = {
+  all: 'filterAll',
+  pending: 'filterPending',
+  confirmed: 'filterConfirmed',
+  shipped: 'filterShipped',
+  delivered: 'filterDelivered',
+  cancelled: 'filterCancelled',
+}
+
+const STATUS_LABEL_KEY: Record<string, 'statusPending' | 'statusConfirmed' | 'statusShipped' | 'statusDelivered' | 'statusCancelled' | 'statusReturned'> = {
+  pending: 'statusPending',
+  confirmed: 'statusConfirmed',
+  shipped: 'statusShipped',
+  delivered: 'statusDelivered',
+  cancelled: 'statusCancelled',
+  returned: 'statusReturned',
+}
+
+function paymentChipClass(method: string): string {
+  if (method === 'bkash' || method === 'nagad') return 'c-out'
+  if (method === 'card') return 'c-info'
+  return 'c-mute'
+}
 
 export default function Orders() {
+  const { locale, t, fmt } = useAdminLocale()
+  const { flash } = useToast()
+  const [searchParams] = useSearchParams()
   const [orders, setOrders] = useState<AdminOrderRow[]>([])
-  const [status, setStatus] = useState('')
-  const [search, setSearch] = useState('')
-  const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(false)
+  const [filter, setFilter] = useState<Filter>('all')
+  const [counts, setCounts] = useState<Record<string, number>>({})
+  const [total, setTotal] = useState(0)
+  const [search] = useState(searchParams.get('q') ?? '')
+  const [busyId, setBusyId] = useState<number | null>(null)
 
-  const load = () => {
-    setLoading(true)
+  function load() {
     const params: Record<string, string> = {}
-    if (status) params.status = status
+    if (filter !== 'all') params.status = filter
     if (search) params.search = search
-    adminListOrders(params)
-      .then((res) => {
-        setOrders(res.orders)
-        setTotal(res.total)
-      })
-      .finally(() => setLoading(false))
+    adminListOrders(params).then((res) => {
+      setOrders(res.orders)
+      setTotal(res.total)
+    })
+    adminGetOrderStatusCounts().then((res) => setCounts(res.counts))
   }
 
-  useEffect(() => {
-    load()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [status])
+  useEffect(load, [filter, search])
+
+  async function confirmOrder(order: AdminOrderRow) {
+    setBusyId(order.id)
+    try {
+      await adminUpdateOrder(order.id, { status: 'confirmed' })
+      flash(`${order.order_no} ${t('orderConfirmedToast')}`)
+      load()
+    } catch (err) {
+      flash(err instanceof Error ? err.message : 'Failed to update order')
+    } finally {
+      setBusyId(null)
+    }
+  }
+
+  async function sendToCourier(order: AdminOrderRow) {
+    setBusyId(order.id)
+    try {
+      const tracking = `SF-8${470_0000 + Math.floor(Math.random() * 99999)}`
+      await adminUpdateOrder(order.id, { status: 'shipped', courierRef: tracking })
+      flash(`${order.order_no} ${t('orderSentToCourierToast')}`)
+      load()
+    } catch (err) {
+      flash(err instanceof Error ? err.message : 'Failed to update order')
+    } finally {
+      setBusyId(null)
+    }
+  }
+
+  const filters: Filter[] = ['all', 'pending', 'confirmed', 'shipped', 'delivered', 'cancelled']
 
   return (
-    <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-        <h1 style={{ fontSize: 24, color: '#0B1E4A', margin: 0 }}>Orders ({total})</h1>
-        <a
-          href={exportOrdersUrl(status ? { status } : {})}
-          style={{ background: '#0B1E4A', color: '#F2CF63', fontWeight: 600, fontSize: 14, padding: '10px 18px', borderRadius: 10, textDecoration: 'none' }}
-        >
-          Export CSV
+    <>
+      <div className="tb">
+        <div>
+          <h1>{t('ordersTitle')}</h1>
+          <p className="desk">{t('ordersSubtitle')}</p>
+        </div>
+        <div className="sp" />
+        <a href={exportOrdersUrl(filter !== 'all' ? { status: filter } : {})} className="btn sm">
+          {t('exportCsv')}
         </a>
       </div>
 
-      <div style={{ display: 'flex', gap: 12, marginBottom: 16, flexWrap: 'wrap' }}>
-        <select value={status} onChange={(e) => setStatus(e.target.value)} style={filterStyle}>
-          <option value="">All statuses</option>
-          {STATUSES.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
+      <div className="stack">
+        <div className="tabs" role="tablist">
+          {filters.map((f) => (
+            <button key={f} type="button" className={`pill${filter === f ? ' on' : ''}`} onClick={() => setFilter(f)}>
+              {t(FILTER_LABEL_KEY[f])} <span style={{ opacity: 0.7 }}>{fmt(f === 'all' ? total : counts[f] ?? 0)}</span>
+            </button>
           ))}
-        </select>
-        <input
-          type="text"
-          placeholder="Search phone / order no / name"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && load()}
-          style={{ ...filterStyle, flex: '1 1 240px' }}
-        />
-        <button type="button" onClick={load} style={{ ...filterStyle, cursor: 'pointer', fontWeight: 600 }}>
-          Search
-        </button>
-      </div>
+        </div>
 
-      <div style={{ background: '#fff', border: '1px solid #EDE5CC', borderRadius: 16, overflow: 'hidden' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
-          <thead>
-            <tr style={{ background: '#FBF7EC', textAlign: 'left' }}>
-              <th style={th}>Order No</th>
-              <th style={th}>Customer</th>
-              <th style={th}>Phone</th>
-              <th style={th}>Total</th>
-              <th style={th}>Payment</th>
-              <th style={th}>Status</th>
-              <th style={th}>Date</th>
-            </tr>
-          </thead>
-          <tbody>
-            {loading ? (
-              <tr>
-                <td colSpan={7} style={{ ...td, textAlign: 'center' }}>
-                  Loading…
-                </td>
-              </tr>
-            ) : orders.length === 0 ? (
-              <tr>
-                <td colSpan={7} style={{ ...td, textAlign: 'center' }}>
-                  No orders found.
-                </td>
-              </tr>
-            ) : (
-              orders.map((o) => (
-                <tr key={o.id} style={{ borderTop: '1px solid #EDE5CC' }}>
-                  <td style={td}>
-                    <Link to={`/admin/orders/${o.id}`} style={{ color: '#0B1E4A', fontWeight: 700, textDecoration: 'none' }}>
-                      {o.order_no}
-                    </Link>
-                  </td>
-                  <td style={td}>{o.customer_name}</td>
-                  <td style={td}>{o.phone}</td>
-                  <td style={td}>৳ {o.total}</td>
-                  <td style={td}>
-                    {o.payment_method} · {o.payment_status}
-                  </td>
-                  <td style={td}>
-                    <span style={statusBadge(o.status)}>{o.status}</span>
-                  </td>
-                  <td style={td}>{new Date(o.created_at).toLocaleString()}</td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+        <div className="card" style={{ padding: '14px 12px' }}>
+          <div className="row hd r-ord">
+            <span>{t('colOrder')}</span>
+            <span>{t('colCustomer')}</span>
+            <span>{t('colItems')}</span>
+            <span>{t('colTotal')}</span>
+            <span>{t('colPayment')}</span>
+            <span>{t('colStatus')}</span>
+            <span>{t('colAction')}</span>
+          </div>
+
+          {orders.length === 0 ? (
+            <p style={{ color: '#6B7494', padding: '14px 4px' }}>{t('noOrdersFound')}</p>
+          ) : (
+            orders.map((o) => (
+              <div className="row r-ord" key={o.id}>
+                <div>
+                  <b>{o.order_no}</b>
+                  <small>{formatRelativeDay(o.created_at, locale, t('today'), t('yesterday'))}</small>
+                </div>
+                <div className="hm">
+                  <b>{o.customer_name}</b>
+                  <small>
+                    {o.district} · {o.phone}
+                  </small>
+                </div>
+                <div className="hm fw" style={{ fontSize: 14 }}>
+                  {o.items_summary}
+                </div>
+                <b className="rt">৳ {fmt(Number(o.total))}</b>
+                <span className={`hm chip ${paymentChipClass(o.payment_method)}`} style={{ justifySelf: 'start' }}>
+                  {o.payment_method.toUpperCase()}
+                </span>
+                <span className={`chip ${orderStatusChipClass(o.status)}`} style={{ justifySelf: 'start' }}>
+                  {t(STATUS_LABEL_KEY[o.status] ?? 'statusPending')}
+                </span>
+                <div className="fw" style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+                  {o.status === 'pending' && (
+                    <button type="button" className="btn pri sm" disabled={busyId === o.id} onClick={() => void confirmOrder(o)}>
+                      {t('confirmOrder')}
+                    </button>
+                  )}
+                  {o.status === 'confirmed' && (
+                    <button type="button" className="btn gold sm" disabled={busyId === o.id} onClick={() => void sendToCourier(o)}>
+                      {t('sendToCourier')}
+                    </button>
+                  )}
+                  {(o.status === 'shipped' || o.status === 'delivered') && o.courier_ref && (
+                    <span style={{ fontSize: 13 }}>
+                      <b>Steadfast</b>
+                      <small>{o.courier_ref}</small>
+                    </span>
+                  )}
+                </div>
+              </div>
+            ))
+          )}
+        </div>
       </div>
-    </div>
+    </>
   )
-}
-
-const filterStyle = { minHeight: 44, padding: '0 14px', border: '1.5px solid #D9D2BE', borderRadius: 10, font: '500 14px inherit', background: '#fff' }
-const th = { padding: '12px 16px', fontWeight: 700, color: '#0B1E4A' }
-const td = { padding: '12px 16px', color: '#1B2436' }
-
-function statusBadge(status: string) {
-  const colors: Record<string, string> = {
-    pending: '#8A6200',
-    confirmed: '#0E6B4A',
-    shipped: '#1E6FA8',
-    delivered: '#0A4D3A',
-    cancelled: '#B3261E',
-    returned: '#5B6784',
-  }
-  return {
-    display: 'inline-block',
-    padding: '4px 10px',
-    borderRadius: 999,
-    fontSize: 12,
-    fontWeight: 700,
-    color: '#fff',
-    background: colors[status] ?? '#5B6784',
-  }
 }

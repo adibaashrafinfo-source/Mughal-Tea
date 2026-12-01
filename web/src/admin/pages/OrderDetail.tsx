@@ -1,12 +1,33 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { adminGetOrder, adminUpdateOrder, type AdminOrderDetail, type AdminOrderItem, type AdminOrderStatusLog } from '@/admin/api'
+import { useAdminLocale } from '@/admin/i18n/AdminLocaleContext'
+import { useToast } from '@/admin/components/Toast'
+import { formatRelativeDay } from '@/admin/lib/date'
 
-const STATUSES = ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled', 'returned']
-const PAYMENT_STATUSES = ['unpaid', 'pending_verification', 'paid', 'failed']
+const STATUSES = ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled', 'returned'] as const
+const PAYMENT_STATUSES = ['unpaid', 'pending_verification', 'paid', 'failed'] as const
+
+const STATUS_LABEL_KEY: Record<string, 'statusPending' | 'statusConfirmed' | 'statusShipped' | 'statusDelivered' | 'statusCancelled' | 'statusReturned'> = {
+  pending: 'statusPending',
+  confirmed: 'statusConfirmed',
+  shipped: 'statusShipped',
+  delivered: 'statusDelivered',
+  cancelled: 'statusCancelled',
+  returned: 'statusReturned',
+}
+
+const PAYMENT_STATUS_LABEL_KEY: Record<string, 'paymentUnpaid' | 'paymentPendingVerification' | 'paymentPaid' | 'paymentFailed'> = {
+  unpaid: 'paymentUnpaid',
+  pending_verification: 'paymentPendingVerification',
+  paid: 'paymentPaid',
+  failed: 'paymentFailed',
+}
 
 export default function OrderDetail() {
   const { id } = useParams<{ id: string }>()
+  const { locale, t, fmt } = useAdminLocale()
+  const { flash } = useToast()
   const [order, setOrder] = useState<AdminOrderDetail | null>(null)
   const [items, setItems] = useState<AdminOrderItem[]>([])
   const [statusLog, setStatusLog] = useState<AdminOrderStatusLog[]>([])
@@ -28,11 +49,12 @@ export default function OrderDetail() {
 
   useEffect(load, [id])
 
-  const updateStatus = async (status: string) => {
+  async function updateStatus(status: string) {
     if (!order) return
     setSaving(true)
     try {
       await adminUpdateOrder(order.id, { status })
+      flash(`${order.order_no}: ${t(STATUS_LABEL_KEY[status] ?? 'statusPending')}`)
       load()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Update failed')
@@ -41,7 +63,7 @@ export default function OrderDetail() {
     }
   }
 
-  const updatePaymentStatus = async (paymentStatus: string) => {
+  async function updatePaymentStatus(paymentStatus: string) {
     if (!order) return
     setSaving(true)
     try {
@@ -54,11 +76,12 @@ export default function OrderDetail() {
     }
   }
 
-  const saveCourierRef = async () => {
+  async function saveCourierRef() {
     if (!order) return
     setSaving(true)
     try {
       await adminUpdateOrder(order.id, { courierRef })
+      flash(t('saved'))
       load()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Update failed')
@@ -69,161 +92,165 @@ export default function OrderDetail() {
 
   if (!order) {
     return (
-      <div>
-        <Link to="/admin/orders">&larr; Back to orders</Link>
-        {error && <p style={{ color: '#B3261E' }}>{error}</p>}
-      </div>
+      <>
+        <Link to="/admin/orders" className="btn sm">
+          &larr; {t('backToOrders')}
+        </Link>
+        {error && (
+          <div className="alert" role="alert" style={{ background: '#FDE8E6', borderColor: '#B42318', marginTop: 16 }}>
+            <div className="t">{error}</div>
+          </div>
+        )}
+      </>
     )
   }
 
   return (
-    <div>
-      <div className="no-print" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+    <>
+      <div className="tb no-print">
         <div>
-          <Link to="/admin/orders" style={{ color: '#5B6784', fontSize: 14 }}>
-            &larr; Back to orders
+          <Link to="/admin/orders" style={{ color: '#6B7494', fontSize: 14 }}>
+            &larr; {t('backToOrders')}
           </Link>
-          <h1 style={{ fontSize: 24, color: '#0B1E4A', margin: '4px 0 0' }}>{order.order_no}</h1>
+          <h1 style={{ marginTop: 4 }}>{order.order_no}</h1>
         </div>
-        <button type="button" onClick={() => window.print()} style={{ border: '1.5px solid #D9D2BE', background: '#fff', borderRadius: 10, padding: '10px 18px', fontWeight: 600, cursor: 'pointer' }}>
-          Print invoice
+        <div className="sp" />
+        <button type="button" className="btn" onClick={() => window.print()}>
+          {t('printInvoice')}
         </button>
       </div>
 
       {error && (
-        <p className="no-print" style={{ color: '#B3261E' }}>
-          {error}
-        </p>
+        <div className="alert no-print" role="alert" style={{ background: '#FDE8E6', borderColor: '#B42318' }}>
+          <div className="t">{error}</div>
+        </div>
       )}
 
-      <div id="invoice" style={{ display: 'flex', flexWrap: 'wrap', gap: 20 }}>
-        <div style={{ flex: '2 1 420px', background: '#fff', border: '1px solid #EDE5CC', borderRadius: 16, padding: 24 }}>
-          <h2 style={{ fontSize: 18, color: '#0B1E4A', margin: '0 0 12px' }}>Mughal Tea — Invoice {order.order_no}</h2>
+      <div id="invoice" className="g21">
+        <div className="card">
+          <h3 style={{ marginBottom: 12 }}>
+            {t('invoiceTitle')} {order.order_no}
+          </h3>
           <p style={{ margin: '4px 0' }}>
             <strong>{order.customer_name}</strong> · {order.phone}
           </p>
-          <p style={{ margin: '4px 0', color: '#5B6784' }}>
+          <p style={{ margin: '4px 0', color: '#6B7494' }}>
             {order.thana}, {order.district}
           </p>
-          <p style={{ margin: '4px 0', color: '#5B6784' }}>{order.address}</p>
-          {order.note && <p style={{ margin: '4px 0', color: '#5B6784' }}>Note: {order.note}</p>}
+          <p style={{ margin: '4px 0', color: '#6B7494' }}>{order.address}</p>
+          {order.note && (
+            <p style={{ margin: '4px 0', color: '#6B7494' }}>
+              {t('note')}: {order.note}
+            </p>
+          )}
 
-          <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 16, fontSize: 14 }}>
-            <thead>
-              <tr style={{ textAlign: 'left', borderBottom: '2px solid #EDE5CC' }}>
-                <th style={{ padding: '8px 0' }}>Item</th>
-                <th style={{ padding: '8px 0' }}>Size</th>
-                <th style={{ padding: '8px 0' }}>Qty</th>
-                <th style={{ padding: '8px 0' }}>Unit</th>
-                <th style={{ padding: '8px 0' }}>Total</th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((item) => (
-                <tr key={item.id} style={{ borderBottom: '1px solid #EDE5CC' }}>
-                  <td style={{ padding: '8px 0' }}>{item.product_name}</td>
-                  <td style={{ padding: '8px 0' }}>{item.size_grams}g</td>
-                  <td style={{ padding: '8px 0' }}>{item.qty}</td>
-                  <td style={{ padding: '8px 0' }}>৳ {item.unit_price}</td>
-                  <td style={{ padding: '8px 0' }}>৳ {item.line_total}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="row hd" style={{ gridTemplateColumns: '2fr 1fr 1fr 1fr 1fr', marginTop: 16 }}>
+            <span>{t('colItem')}</span>
+            <span>{t('colSize')}</span>
+            <span>{t('colQty')}</span>
+            <span>{t('colUnit')}</span>
+            <span>{t('colTotal')}</span>
+          </div>
+          {items.map((item) => (
+            <div className="row" style={{ gridTemplateColumns: '2fr 1fr 1fr 1fr 1fr' }} key={item.id}>
+              <span>{item.product_name}</span>
+              <span>
+                {fmt(item.size_grams)} {t('gram')}
+              </span>
+              <span>{fmt(item.qty)}</span>
+              <span>৳ {fmt(Number(item.unit_price))}</span>
+              <span>৳ {fmt(Number(item.line_total))}</span>
+            </div>
+          ))}
 
           <div style={{ marginTop: 16, textAlign: 'right' }}>
-            <p style={{ margin: '4px 0' }}>Subtotal: ৳ {order.subtotal}</p>
-            <p style={{ margin: '4px 0' }}>Delivery: ৳ {order.delivery_fee}</p>
-            <p style={{ margin: '4px 0', fontWeight: 800, fontSize: 18 }}>Total: ৳ {order.total}</p>
+            <p style={{ margin: '4px 0' }}>
+              {t('subtotalLabel')}: ৳ {fmt(Number(order.subtotal))}
+            </p>
+            <p style={{ margin: '4px 0' }}>
+              {t('deliveryLabel')}: ৳ {fmt(Number(order.delivery_fee))}
+            </p>
+            <p style={{ margin: '4px 0', fontWeight: 800, fontSize: 18, color: '#0B1E4A' }}>
+              {t('totalLabel')}: ৳ {fmt(Number(order.total))}
+            </p>
           </div>
 
-          <p style={{ marginTop: 16, color: '#5B6784' }}>
-            Payment: {order.payment_method} ({order.payment_status})
-            {order.payment_trx_id && ` · TrxID: ${order.payment_trx_id}`}
+          <p style={{ marginTop: 16, color: '#6B7494' }}>
+            {t('paymentLabel')}: {order.payment_method.toUpperCase()} ({t(PAYMENT_STATUS_LABEL_KEY[order.payment_status] ?? 'paymentUnpaid')})
+            {order.payment_trx_id && ` · ${t('trxIdLabel')}: ${order.payment_trx_id}`}
           </p>
         </div>
 
-        <div className="no-print" style={{ flex: '1 1 280px', display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <div style={{ background: '#fff', border: '1px solid #EDE5CC', borderRadius: 16, padding: 20 }}>
-            <h3 style={{ fontSize: 15, color: '#0B1E4A', margin: '0 0 10px' }}>Status</h3>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        <div className="no-print stack">
+          <div className="card">
+            <div className="card-h">
+              <h3>{t('statusHeading')}</h3>
+            </div>
+            <div className="tabs">
               {STATUSES.map((s) => (
                 <button
                   key={s}
                   type="button"
+                  className={`pill${order.status === s ? ' on' : ''}`}
                   disabled={saving}
-                  onClick={() => updateStatus(s)}
-                  style={{
-                    padding: '8px 12px',
-                    borderRadius: 10,
-                    fontSize: 13,
-                    fontWeight: 700,
-                    cursor: saving ? 'default' : 'pointer',
-                    background: order.status === s ? '#0B1E4A' : '#FBF7EC',
-                    color: order.status === s ? '#F2CF63' : '#0B1E4A',
-                    border: '1px solid #EDE5CC',
-                  }}
+                  onClick={() => void updateStatus(s)}
                 >
-                  {s}
+                  {t(STATUS_LABEL_KEY[s])}
                 </button>
               ))}
             </div>
           </div>
 
-          <div style={{ background: '#fff', border: '1px solid #EDE5CC', borderRadius: 16, padding: 20 }}>
-            <h3 style={{ fontSize: 15, color: '#0B1E4A', margin: '0 0 10px' }}>Payment status</h3>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          <div className="card">
+            <div className="card-h">
+              <h3>{t('paymentStatusHeading')}</h3>
+            </div>
+            <div className="tabs">
               {PAYMENT_STATUSES.map((s) => (
                 <button
                   key={s}
                   type="button"
+                  className={`pill${order.payment_status === s ? ' on' : ''}`}
                   disabled={saving}
-                  onClick={() => updatePaymentStatus(s)}
-                  style={{
-                    padding: '8px 12px',
-                    borderRadius: 10,
-                    fontSize: 13,
-                    fontWeight: 700,
-                    cursor: saving ? 'default' : 'pointer',
-                    background: order.payment_status === s ? '#0B1E4A' : '#FBF7EC',
-                    color: order.payment_status === s ? '#F2CF63' : '#0B1E4A',
-                    border: '1px solid #EDE5CC',
-                  }}
+                  onClick={() => void updatePaymentStatus(s)}
                 >
-                  {s}
+                  {t(PAYMENT_STATUS_LABEL_KEY[s])}
                 </button>
               ))}
             </div>
           </div>
 
-          <div style={{ background: '#fff', border: '1px solid #EDE5CC', borderRadius: 16, padding: 20 }}>
-            <h3 style={{ fontSize: 15, color: '#0B1E4A', margin: '0 0 10px' }}>Courier reference</h3>
+          <div className="card">
+            <div className="card-h">
+              <h3>{t('courierRefHeading')}</h3>
+            </div>
             <div style={{ display: 'flex', gap: 8 }}>
-              <input
-                type="text"
-                value={courierRef}
-                onChange={(e) => setCourierRef(e.target.value)}
-                style={{ flex: 1, minHeight: 40, padding: '0 10px', border: '1.5px solid #D9D2BE', borderRadius: 8 }}
-              />
-              <button type="button" onClick={saveCourierRef} disabled={saving} style={{ border: 0, background: '#D9A520', color: '#0B1E4A', fontWeight: 700, borderRadius: 8, padding: '0 14px', cursor: 'pointer' }}>
-                Save
+              <input className="inp" type="text" value={courierRef} onChange={(e) => setCourierRef(e.target.value)} />
+              <button type="button" className="btn gold" disabled={saving} onClick={() => void saveCourierRef()}>
+                {t('save')}
               </button>
             </div>
           </div>
 
-          <div style={{ background: '#fff', border: '1px solid #EDE5CC', borderRadius: 16, padding: 20 }}>
-            <h3 style={{ fontSize: 15, color: '#0B1E4A', margin: '0 0 10px' }}>History</h3>
-            <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <div className="card">
+            <div className="card-h">
+              <h3>{t('historyHeading')}</h3>
+            </div>
+            <div className="timeline">
               {statusLog.map((log) => (
-                <li key={log.id} style={{ fontSize: 13, color: '#5B6784' }}>
-                  <strong style={{ color: '#0B1E4A' }}>{log.status}</strong> — {new Date(log.created_at).toLocaleString()}
-                  {log.note && ` (${log.note})`}
-                </li>
+                <div key={log.id}>
+                  <i />
+                  <span>
+                    <b>{t(STATUS_LABEL_KEY[log.status] ?? 'statusPending')}</b>
+                    {log.note && ` — ${log.note}`}
+                    <small>{formatRelativeDay(log.created_at, locale, t('today'), t('yesterday'))}</small>
+                  </span>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </>
   )
 }

@@ -43,7 +43,7 @@ $total = (int) $countStmt->fetchColumn();
 
 $offset = ($page - 1) * $perPage;
 $listStmt = $pdo->prepare(
-    "SELECT id, order_no, customer_name, phone, total, payment_method, payment_status, status, created_at
+    "SELECT id, order_no, customer_name, phone, district, total, payment_method, payment_status, status, courier_ref, created_at
      FROM orders {$whereSql} ORDER BY created_at DESC LIMIT :limit OFFSET :offset"
 );
 foreach ($params as $key => $value) {
@@ -52,10 +52,29 @@ foreach ($params as $key => $value) {
 $listStmt->bindValue(':limit', $perPage, PDO::PARAM_INT);
 $listStmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $listStmt->execute();
+$orders = $listStmt->fetchAll();
+
+$orderIds = array_column($orders, 'id');
+$itemsByOrder = [];
+if (count($orderIds) > 0) {
+    $placeholders = implode(',', array_fill(0, count($orderIds), '?'));
+    $itemsStmt = $pdo->prepare(
+        "SELECT order_id, product_name, size_grams, qty FROM order_items WHERE order_id IN ({$placeholders}) ORDER BY id ASC"
+    );
+    $itemsStmt->execute($orderIds);
+    foreach ($itemsStmt->fetchAll() as $item) {
+        $itemsByOrder[$item['order_id']][] = "{$item['product_name']} {$item['size_grams']}g ×{$item['qty']}";
+    }
+}
+
+foreach ($orders as &$order) {
+    $order['items_summary'] = implode(' · ', $itemsByOrder[$order['id']] ?? []);
+}
+unset($order);
 
 mt_json([
     'ok' => true,
-    'orders' => $listStmt->fetchAll(),
+    'orders' => $orders,
     'page' => $page,
     'perPage' => $perPage,
     'total' => $total,

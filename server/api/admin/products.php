@@ -29,6 +29,7 @@ if ($method === 'PATCH' || $method === 'POST') {
 
     $map = [
         'name' => 'name',
+        'category' => 'category',
         'headlineBn' => 'headline_bn',
         'headlineEn' => 'headline_en',
         'badgeBn' => 'badge_bn',

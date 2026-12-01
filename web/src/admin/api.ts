@@ -57,10 +57,13 @@ export interface AdminOrderRow {
   order_no: string
   customer_name: string
   phone: string
+  district: string
   total: string
   payment_method: string
   payment_status: string
   status: string
+  courier_ref: string | null
+  items_summary: string
   created_at: string
 }
 
@@ -69,6 +72,10 @@ export function adminListOrders(params: Record<string, string>) {
   return adminFetch<{ orders: AdminOrderRow[]; page: number; perPage: number; total: number }>(
     `/admin/orders.php${qs ? `?${qs}` : ''}`,
   )
+}
+
+export function adminGetOrderStatusCounts() {
+  return adminFetch<{ total: number; counts: Record<string, number> }>('/admin/order-status-counts.php')
 }
 
 export interface AdminOrderItem {
@@ -133,11 +140,13 @@ export interface AdminProduct {
   id: number
   slug: string
   name: string
+  category: string
   headline_bn: string
   headline_en: string
   badge_bn: string | null
   badge_en: string | null
   image_url: string
+  theme_json: string | null
   sort_order: number
   is_active: number
 }
