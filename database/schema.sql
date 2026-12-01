@@ -216,7 +216,12 @@ CREATE TABLE IF NOT EXISTS courier_consignments (
 
 SET FOREIGN_KEY_CHECKS = 1;
 
--- ---------- Seed (zones + settings). Products are seeded from data/content.json by `php api/tools/seed.php` ----------
+-- ---------- Seed (zones + settings + courier providers). Products are seeded from data/content.json by `php api/tools/seed.php` ----------
+INSERT INTO courier_providers (code, name, is_enabled, config_json) VALUES
+  ('steadfast', 'Steadfast (Packzy)', 0, '{"autoSend":true,"collectCod":true,"trackingSms":true,"webhookUrl":"","pickupAddress":""}'),
+  ('pathao',    'Pathao Courier',     0, NULL),
+  ('redx',      'RedX',               0, NULL)
+ON DUPLICATE KEY UPDATE name = VALUES(name);
 INSERT INTO delivery_zones (id, label_bn, label_en, fee, sort_order) VALUES
   ('ctg',   'চট্টগ্রাম শহর',       'Chattogram city',   60.00, 1),
   ('dhaka', 'ঢাকা',               'Dhaka',            100.00, 2),

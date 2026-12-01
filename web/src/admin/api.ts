@@ -397,3 +397,75 @@ export function adminListSessions() {
 export function adminRevokeSession(id: number) {
   return adminFetch<Record<string, never>>('/admin/sessions.php', { method: 'POST', body: JSON.stringify({ id }) })
 }
+
+export interface AdminCourierProvider {
+  code: 'steadfast' | 'pathao' | 'redx'
+  name: string
+  isEnabled: boolean
+  hasCredentials: boolean
+}
+
+export function adminListCourierProviders() {
+  return adminFetch<{ providers: AdminCourierProvider[] }>('/admin/courier/providers.php')
+}
+
+export function adminSetCourierProviderEnabled(code: string, isEnabled: boolean) {
+  return adminFetch<Record<string, never>>('/admin/courier/providers.php', {
+    method: 'POST',
+    body: JSON.stringify({ code, isEnabled }),
+  })
+}
+
+export interface AdminCourierConfig {
+  apiKeyMasked: string | null
+  apiSecretMasked: string | null
+  webhookPath: string
+  pickupAddress: string
+  autoSend: boolean
+  collectCod: boolean
+  trackingSms: boolean
+}
+
+export function adminGetCourierConfig() {
+  return adminFetch<{ config: AdminCourierConfig }>('/admin/courier/config.php')
+}
+
+export function adminUpdateCourierConfig(patch: {
+  apiKey?: string
+  apiSecret?: string
+  pickupAddress?: string
+  autoSend?: boolean
+  collectCod?: boolean
+  trackingSms?: boolean
+}) {
+  return adminFetch<Record<string, never>>('/admin/courier/config.php', { method: 'POST', body: JSON.stringify(patch) })
+}
+
+export function adminTestCourierConnection() {
+  return adminFetch<{ message: string }>('/admin/courier/test.php', { method: 'POST' })
+}
+
+export function adminSendOrderToCourier(orderId: number) {
+  return adminFetch<{ trackingCode: string }>('/admin/courier/send.php', {
+    method: 'POST',
+    body: JSON.stringify({ orderId }),
+  })
+}
+
+export interface AdminConsignment {
+  id: number
+  trackingCode: string
+  orderNo: string
+  status: 'pending' | 'in_transit' | 'delivered' | 'returned' | 'cancelled'
+  codAmount: number
+  paymentMethod: string
+  paymentStatus: string
+  createdAt: string
+}
+
+export function adminListConsignments(limit = 10) {
+  return adminFetch<{
+    consignments: AdminConsignment[]
+    summary: { inTransit: number; delivered: number; returned: number; pending: number; deliverySuccessPct: number | null }
+  }>(`/admin/courier/consignments.php?limit=${limit}`)
+}

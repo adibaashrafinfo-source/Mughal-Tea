@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import {
   adminGetOrderStatusCounts,
   adminListOrders,
+  adminSendOrderToCourier,
   adminUpdateOrder,
   exportOrdersUrl,
   type AdminOrderRow,
@@ -78,12 +79,11 @@ export default function Orders() {
   async function sendToCourier(order: AdminOrderRow) {
     setBusyId(order.id)
     try {
-      const tracking = `SF-8${470_0000 + Math.floor(Math.random() * 99999)}`
-      await adminUpdateOrder(order.id, { status: 'shipped', courierRef: tracking })
+      await adminSendOrderToCourier(order.id)
       flash(`${order.order_no} ${t('orderSentToCourierToast')}`)
       load()
     } catch (err) {
-      flash(err instanceof Error ? err.message : 'Failed to update order')
+      flash(err instanceof Error ? err.message : 'Failed to send to courier')
     } finally {
       setBusyId(null)
     }
