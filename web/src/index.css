@@ -239,6 +239,43 @@ a.nav:hover {
   }
 }
 
+@media (max-width: 480px) {
+  .mt-header-row {
+    gap: 8px 10px;
+  }
+
+  .mt-header-logo {
+    height: 40px !important;
+  }
+
+  .mt-header-actions {
+    gap: 6px !important;
+  }
+
+  .mt-header-lang-pill {
+    padding: 0 9px !important;
+    font-size: 12.5px !important;
+    gap: 4px !important;
+  }
+
+  .mt-header-cart-pill {
+    padding: 0 9px !important;
+    gap: 5px !important;
+  }
+
+  .mt-header-lang-pill,
+  .mt-header-cart-pill {
+    min-height: 34px !important;
+    height: 34px !important;
+  }
+
+  .mt-hamburger {
+    width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+  }
+}
+
 @keyframes mtToastIn {
   from {
     transform: translateX(-50%) translateY(16px);

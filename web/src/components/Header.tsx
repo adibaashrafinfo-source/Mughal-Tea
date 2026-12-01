@@ -32,6 +32,7 @@ export default function Header({ navItems, logoHref, cartHref = '#checkout' }: H
   return (
     <header style={{ background: '#fff', borderBottom: '1px solid #EDE5CC' }}>
       <div
+        className="mt-header-row"
         style={{
           maxWidth: 1200,
           margin: '0 auto',
@@ -47,13 +48,14 @@ export default function Header({ navItems, logoHref, cartHref = '#checkout' }: H
           <img
             src={content.brand.logo as string}
             alt="Mughal Tea"
+            className="mt-header-logo"
             style={{ height: 68, width: 'auto', display: 'block', borderRadius: 12 }}
           />
         </Link>
         <nav aria-label="প্রধান মেনু" className={`mt-header-nav${menuOpen ? ' open' : ''}`}>
           {navLinks}
         </nav>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div className="mt-header-actions" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <button
             type="button"
             onClick={toggleLocale}
