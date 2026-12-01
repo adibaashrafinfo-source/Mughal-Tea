@@ -1,9 +1,11 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
   useReducer,
+  useState,
   type ReactNode,
 } from 'react'
 import { type CartLine, type PackSize, lineKey } from '@/cart/types'
@@ -65,19 +67,27 @@ function readInitialCart(): CartLine[] {
   }
 }
 
+export interface CartToast {
+  key: number
+  label: string
+}
+
 interface CartContextValue {
   lines: CartLine[]
   totalCount: number
-  addItem: (productId: string, sizeGrams: PackSize, qty: number) => void
+  toast: CartToast | null
+  addItem: (productId: string, sizeGrams: PackSize, qty: number, label?: string) => void
   setQty: (productId: string, sizeGrams: PackSize, qty: number) => void
   removeItem: (productId: string, sizeGrams: PackSize) => void
   clear: () => void
+  dismissToast: () => void
 }
 
 const CartContext = createContext<CartContextValue | null>(null)
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, dispatch] = useReducer(reducer, undefined, readInitialCart)
+  const [toast, setToast] = useState<CartToast | null>(null)
 
   useEffect(() => {
     try {
@@ -87,16 +97,23 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [lines])
 
+  const dismissToast = useCallback(() => setToast(null), [])
+
   const value = useMemo<CartContextValue>(
     () => ({
       lines,
       totalCount: lines.reduce((sum, l) => sum + l.qty, 0),
-      addItem: (productId, sizeGrams, qty) => dispatch({ type: 'ADD', productId, sizeGrams, qty }),
+      toast,
+      addItem: (productId, sizeGrams, qty, label) => {
+        dispatch({ type: 'ADD', productId, sizeGrams, qty })
+        if (label) setToast({ key: Date.now(), label })
+      },
       setQty: (productId, sizeGrams, qty) => dispatch({ type: 'SET_QTY', productId, sizeGrams, qty }),
       removeItem: (productId, sizeGrams) => dispatch({ type: 'REMOVE', productId, sizeGrams }),
       clear: () => dispatch({ type: 'CLEAR' }),
+      dismissToast,
     }),
-    [lines],
+    [lines, toast, dismissToast],
   )
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>

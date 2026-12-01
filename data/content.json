@@ -384,6 +384,14 @@
       "bn": "এখনই অর্ডার করুন",
       "en": "Order now"
     },
+    "cartToastAdded": {
+      "bn": "{name} কার্টে যোগ হয়েছে",
+      "en": "{name} added to cart"
+    },
+    "viewCart": {
+      "bn": "কার্ট দেখুন",
+      "en": "View cart"
+    },
     "packSize": {
       "bn": "প্যাকের পরিমাণ",
       "en": "Pack size"
@@ -437,6 +445,10 @@
     "sub": {
       "bn": "পছন্দের স্বাদ অনুযায়ী বেছে নিতে নিচের তুলনাটি দেখুন।",
       "en": "See the comparison below to pick the taste you like."
+    },
+    "swipeHint": {
+      "bn": "আরও দেখতে পাশে সোয়াইপ করুন →",
+      "en": "Swipe to see more →"
     },
     "rows": {
       "teaCategory": {

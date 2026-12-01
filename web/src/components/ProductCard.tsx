@@ -22,7 +22,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   const price = getVariant(product.id, size).price
 
   const handleAddToCart = () => {
-    addItem(product.id, size, qty)
+    addItem(product.id, size, qty, t(content.ui.cartToastAdded, { name: product.name }))
     setAdded(true)
     window.setTimeout(() => setAdded(false), 1500)
   }

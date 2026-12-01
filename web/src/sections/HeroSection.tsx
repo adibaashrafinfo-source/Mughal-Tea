@@ -41,21 +41,13 @@ const LEAVES = [
 const LEAF_SVG =
   '<svg viewBox="0 0 24 24" fill="#2c7a5b"><path d="M12 2C6 4 3 9 3 14c0 4 4 7 9 7s9-3 9-7c0-5-3-10-9-12z"/></svg>'
 
-const COVER_T = [0, 0.031, 0.134, 0.206, 0.278, 0.34, 0.412, 0.485, 0.546, 0.583, 0.62, 0.69, 0.79, 0.85, 0.93, 1]
-const COVER_C = [0, 0.006, 0.012, 0.023, 0.047, 0.07, 0.105, 0.158, 0.246, 0.55, 0.825, 0.9, 0.94, 0.956, 0.975, 1]
 function smoothstep(k: number) {
   return 3 * k * k - 2 * k * k * k
 }
 function cover(t: number) {
   if (t <= 0) return 0
   if (t >= 1) return 1
-  for (let i = 0; i < COVER_T.length - 1; i++) {
-    if (t >= COVER_T[i] && t <= COVER_T[i + 1]) {
-      const k = (t - COVER_T[i]) / (COVER_T[i + 1] - COVER_T[i])
-      return COVER_C[i] + (COVER_C[i + 1] - COVER_C[i]) * smoothstep(k)
-    }
-  }
-  return 1
+  return smoothstep(smoothstep(t))
 }
 function easeOutQuad(x: number) {
   x = Math.max(0, Math.min(1, x))
@@ -222,6 +214,7 @@ export default function HeroSection() {
         B.classList.add('mt-cur')
         clearLayerX(fA)
         clearLayerX(fB)
+        A.style.clipPath = ''
         fA.style.clipPath = ''
         fB.style.clipPath = ''
         cur = target
@@ -239,7 +232,7 @@ export default function HeroSection() {
       function frame(now: number) {
         const t = (now - start) / DUR
         const c = cover(Math.min(t, 1))
-        fA.style.clipPath = dir > 0 ? `inset(0 ${c * 100}% 0 0)` : `inset(0 0 0 ${c * 100}%)`
+        A.style.clipPath = dir > 0 ? `inset(0 ${c * 100}% 0 0)` : `inset(0 0 0 ${c * 100}%)`
         setLayerX(fA, -dir * c * 0.14 * frameW)
 
         const k = easeOutQuad((t - 0.5) / 0.42)
@@ -252,7 +245,7 @@ export default function HeroSection() {
           requestAnimationFrame(frame)
         } else {
           A.classList.remove('mt-cur', 'mt-under')
-          fA.style.clipPath = ''
+          A.style.clipPath = ''
           clearLayerX(fA)
           B.classList.remove('mt-under')
           B.classList.add('mt-cur')

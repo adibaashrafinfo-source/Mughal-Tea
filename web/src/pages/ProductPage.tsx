@@ -8,6 +8,7 @@ import AnnouncementBar from '@/components/AnnouncementBar'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import WhatsAppFloat from '@/components/WhatsAppFloat'
+import CartToast from '@/components/CartToast'
 import ProductBreadcrumbTabs from '@/sections/product/ProductBreadcrumbTabs'
 import ProductHero from '@/sections/product/ProductHero'
 import ProductDetailsCards from '@/sections/product/ProductDetailsCards'
@@ -59,6 +60,7 @@ export default function ProductPage() {
       </main>
       <Footer compact />
       <WhatsAppFloat />
+      <CartToast cartHref="/#checkout" />
     </div>
   )
 }

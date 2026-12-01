@@ -58,6 +58,7 @@ export default function Header({ navItems, logoHref, cartHref = '#checkout' }: H
             type="button"
             onClick={toggleLocale}
             aria-pressed={locale === 'en'}
+            className="mt-header-lang-pill"
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -81,6 +82,7 @@ export default function Header({ navItems, logoHref, cartHref = '#checkout' }: H
           </button>
           <a
             href={cartHref}
+            className="mt-header-cart-pill"
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -91,11 +93,16 @@ export default function Header({ navItems, logoHref, cartHref = '#checkout' }: H
               padding: '0 22px',
               minHeight: 48,
               borderRadius: 999,
+              whiteSpace: 'nowrap',
             }}
           >
             <CartIcon />
             <span>
-              {t(content.nav.cart)} (<span aria-live="polite">{formatNumber(totalCount, locale)}</span>)
+              <span className="mt-header-pill-label">{t(content.nav.cart)} </span>(
+              <span key={totalCount} className="mt-cart-bump" aria-live="polite">
+                {formatNumber(totalCount, locale)}
+              </span>
+              )
             </span>
           </a>
           <button

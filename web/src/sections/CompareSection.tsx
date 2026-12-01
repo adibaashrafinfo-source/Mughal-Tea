@@ -3,7 +3,7 @@ import { useLocale } from '@/i18n/LocaleContext'
 
 export default function CompareSection() {
   const { t } = useLocale()
-  const section = content.compareSection as { eyebrow: Localized; title: Localized; sub: Localized; rows: Record<string, Localized> }
+  const section = content.compareSection as { eyebrow: Localized; title: Localized; sub: Localized; swipeHint: Localized; rows: Record<string, Localized> }
   const products = getProductsSorted()
 
   const rowKeys: Array<keyof typeof section.rows> = ['teaCategory', 'mainAppeal', 'suitability', 'packaging']
@@ -18,7 +18,11 @@ export default function CompareSection() {
           </h2>
           <p style={{ fontSize: 18, color: '#5B6784', margin: '12px 0 0' }}>{t(section.sub)}</p>
         </div>
-        <div style={{ overflowX: 'auto', marginTop: 44, border: '1px solid #EDE5CC', borderRadius: 24 }}>
+        <div className="mt-compare-hint" style={{ textAlign: 'right', fontSize: 14, fontWeight: 600, color: '#8A6200', margin: '16px 2px 0' }}>
+          {t(section.swipeHint)}
+        </div>
+        <div className="mt-compare-scroll" style={{ position: 'relative', marginTop: 10, border: '1px solid #EDE5CC', borderRadius: 24, overflow: 'hidden' }}>
+          <div style={{ overflowX: 'auto', borderRadius: 24 }}>
           <div role="table" aria-label="Gold, Diamond ও Silver তুলনা" style={{ minWidth: 680 }}>
             <div role="row" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,minmax(0,1fr))', background: '#0B1E4A', color: '#F2CF63', fontWeight: 700, fontSize: 18 }}>
               <div role="columnheader" style={{ padding: '20px 22px' }}>
@@ -50,6 +54,8 @@ export default function CompareSection() {
               </div>
             ))}
           </div>
+          </div>
+          <div className="mt-compare-fade" aria-hidden="true" />
         </div>
       </div>
     </section>

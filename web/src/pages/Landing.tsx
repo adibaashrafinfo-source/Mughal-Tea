@@ -6,6 +6,7 @@ import AnnouncementBar from '@/components/AnnouncementBar'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import WhatsAppFloat from '@/components/WhatsAppFloat'
+import CartToast from '@/components/CartToast'
 import HeroSection from '@/sections/HeroSection'
 import TrustStrip from '@/sections/TrustStrip'
 import ProductsSection from '@/sections/ProductsSection'
@@ -48,6 +49,7 @@ export default function Landing() {
       </main>
       <Footer />
       <WhatsAppFloat />
+      <CartToast />
     </div>
   )
 }
