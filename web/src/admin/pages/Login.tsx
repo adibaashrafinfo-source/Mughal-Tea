@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useAdminAuth } from '@/admin/AdminAuthContext'
+import { USE_MOCK } from '@/lib/api'
 
 export default function Login() {
   const { login } = useAdminAuth()
@@ -7,6 +8,11 @@ export default function Login() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
+
+  const fillDemo = () => {
+    setEmail('demo@mughaltea.com')
+    setPassword('demo')
+  }
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
@@ -28,6 +34,18 @@ export default function Login() {
         style={{ background: '#fff', borderRadius: 24, padding: 40, width: 360, display: 'flex', flexDirection: 'column', gap: 16 }}
       >
         <h1 style={{ margin: 0, fontSize: 22, color: '#0B1E4A', fontFamily: "'Noto Serif Bengali', serif" }}>Mughal Tea Admin</h1>
+        {USE_MOCK && (
+          <div style={{ background: '#FBF1D4', border: '1.5px solid #D9A520', borderRadius: 12, padding: '10px 14px', fontSize: 13, color: '#6B5200', lineHeight: 1.5 }}>
+            <b style={{ color: '#0B1E4A' }}>ডেমো মোড:</b> কোনো আসল ডাটাবেজ নেই — যেকোনো ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন। সব তথ্য নমুনা, পরিবর্তন সংরক্ষিত হবে না।
+            <button
+              type="button"
+              onClick={fillDemo}
+              style={{ display: 'block', marginTop: 8, border: 0, background: 'transparent', color: '#0B1E4A', fontWeight: 700, textDecoration: 'underline', cursor: 'pointer', padding: 0, fontSize: 13 }}
+            >
+              ডেমো তথ্য দিয়ে পূরণ করুন
+            </button>
+          </div>
+        )}
         <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 14, fontWeight: 600, color: '#0B1E4A' }}>
           Email
           <input

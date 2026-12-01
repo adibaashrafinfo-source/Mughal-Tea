@@ -4,6 +4,7 @@ import { useAdminAuth } from '@/admin/AdminAuthContext'
 import { useAdminLocale } from '@/admin/i18n/AdminLocaleContext'
 import AdminIcon from '@/admin/icons'
 import { adminGetBadges } from '@/admin/api'
+import { USE_MOCK } from '@/lib/api'
 
 interface NavItem {
   key: string
@@ -111,6 +112,11 @@ export default function AdminShell({ children }: { children: ReactNode }) {
             <span>{t('brandTag')}</span>
           </div>
         </div>
+        {USE_MOCK && (
+          <div style={{ margin: '10px 6px 0', padding: '6px 10px', borderRadius: 10, background: 'rgba(242,207,99,.14)', color: '#F2CF63', fontSize: 11.5, fontWeight: 700, letterSpacing: '.04em', textAlign: 'center' }}>
+            DEMO MODE — sample data
+          </div>
+        )}
         <nav style={{ paddingTop: 14 }} aria-label={t('mainMenu')}>
           {SIDEBAR_NAV.map((item) => {
             const active = isActive(item.href)
@@ -150,8 +156,11 @@ export default function AdminShell({ children }: { children: ReactNode }) {
 
       <main className="mn">
         <div className="tb">
-          <div className="mob-only" style={{ alignItems: 'center' }}>
+          <div className="mob-only" style={{ alignItems: 'center', gap: 10 }}>
             <img src="/assets/logo.jpg" alt="Mughal Tea" style={{ height: 42, width: 'auto', borderRadius: 10, display: 'block' }} />
+            {USE_MOCK && (
+              <span style={{ padding: '4px 8px', borderRadius: 8, background: '#FBF1D4', color: '#6B5200', fontSize: 10.5, fontWeight: 700 }}>DEMO</span>
+            )}
           </div>
           <div className="sp mob-only" />
           <form onSubmit={submitSearch} className="srch desk" aria-label={t('searchLabel')}>
