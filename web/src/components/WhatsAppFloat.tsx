@@ -8,6 +8,7 @@ export default function WhatsAppFloat() {
     <a
       href={content.contact.whatsapp as string}
       aria-label="হোয়াটসঅ্যাপে মেসেজ করুন"
+      className="mt-whatsapp-float"
       style={{
         position: 'fixed',
         right: 24,

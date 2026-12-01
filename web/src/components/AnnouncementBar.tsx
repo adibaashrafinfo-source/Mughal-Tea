@@ -1,8 +1,19 @@
+import { useEffect, useState } from 'react'
 import { content } from '@/lib/content'
 import { useLocale } from '@/i18n/LocaleContext'
 
 export default function AnnouncementBar() {
   const { t } = useLocale()
+  const [active, setActive] = useState(0)
+  const count = content.announcement.length
+
+  useEffect(() => {
+    if (count <= 1) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = window.setInterval(() => setActive((i) => (i + 1) % count), 3400)
+    return () => window.clearInterval(id)
+  }, [count])
+
   return (
     <div
       style={{
@@ -19,7 +30,9 @@ export default function AnnouncementBar() {
       }}
     >
       {content.announcement.map((item, i) => (
-        <span key={i}>{t(item)}</span>
+        <span key={i} className={`mt-announce-item${i === active ? ' active' : ''}`}>
+          {t(item)}
+        </span>
       ))}
     </div>
   )

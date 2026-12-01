@@ -9,6 +9,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import WhatsAppFloat from '@/components/WhatsAppFloat'
 import CartToast from '@/components/CartToast'
+import MobileBottomNav from '@/components/MobileBottomNav'
 import ProductBreadcrumbTabs from '@/sections/product/ProductBreadcrumbTabs'
 import ProductHero from '@/sections/product/ProductHero'
 import ProductDetailsCards from '@/sections/product/ProductDetailsCards'
@@ -61,6 +62,7 @@ export default function ProductPage() {
       <Footer compact />
       <WhatsAppFloat />
       <CartToast cartHref="/#checkout" />
+      <MobileBottomNav />
     </div>
   )
 }

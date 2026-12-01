@@ -315,6 +315,101 @@ a.nav:hover {
   }
 }
 
+.mt-bottom-nav {
+  display: none;
+}
+
+@keyframes mtAnnounceIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .mt-announce-item {
+    display: none;
+  }
+
+  .mt-announce-item.active {
+    display: block;
+    animation: mtAnnounceIn 0.3s ease-out;
+  }
+}
+
+@media (max-width: 899px) {
+  body {
+    padding-bottom: 64px;
+  }
+
+  .mt-bottom-nav {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 55;
+    background: #0b1e4a;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 -8px 24px rgba(7, 20, 47, 0.25);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    justify-content: space-around;
+    align-items: center;
+  }
+
+  .mt-bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    color: #c9d2ea;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    flex: 1;
+    padding: 4px 2px;
+    border-radius: 10px;
+  }
+
+  .mt-bottom-nav-item:active {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .mt-bottom-nav-cart-icon {
+    position: relative;
+    display: flex;
+  }
+
+  .mt-bottom-nav-badge {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background: #d9a520;
+    color: #0b1e4a;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+  }
+
+  .mt-whatsapp-float {
+    bottom: calc(70px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .mt-cart-toast {
+    bottom: calc(70px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
 @media print {
   .no-print {
     display: none !important;

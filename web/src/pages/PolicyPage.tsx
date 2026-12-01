@@ -7,6 +7,7 @@ import AnnouncementBar from '@/components/AnnouncementBar'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import WhatsAppFloat from '@/components/WhatsAppFloat'
+import MobileBottomNav from '@/components/MobileBottomNav'
 
 interface PolicyPageProps {
   slug: PolicyPageContent['slug']
@@ -55,6 +56,7 @@ export default function PolicyPage({ slug }: PolicyPageProps) {
       </main>
       <Footer />
       <WhatsAppFloat />
+      <MobileBottomNav />
     </div>
   )
 }
