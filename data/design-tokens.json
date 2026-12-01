@@ -1,33 +1,74 @@
 {
-  "_readme": "PLACEHOLDER — the real design-tokens.json from the handoff package was not provided. Values below are reconstructed from docs/SPEC.md and data/content.json (theme colours per product, SPEC §2/§10 colours) so Phase 0/1 can proceed. Replace this file with the client's real design-tokens.json as soon as it is available, then re-run the Tailwind theme check against design-reference/*.reference.html.",
-  "color": {
+  "_readme": "Extracted from the approved design. Use as Tailwind theme.extend values / CSS variables. Do not invent new colours.",
+  "colors": {
     "navy": "#0B1E4A",
     "navyDeep": "#07142F",
-    "gold": "#F2CF63",
-    "goldDeep": "#D9A520",
-    "goldText": "#8A6200",
+    "gold": "#D9A520",
+    "goldLight": "#F2CF63",
+    "goldTextOnLight": "#8A6200",
     "cream": "#FBF7EC",
     "creamAlt": "#F4EEDC",
-    "creamSelected": "#FBF1D4",
-    "creamPure": "#FFFEFA",
-    "borderSand": "#D9D2BE",
-    "borderCream": "#EDE5CC",
     "teaGreen": "#0A4D3A",
-    "white": "#FFFFFF",
-    "focusRing": "#D9A520"
+    "ink": "#12203F",
+    "whatsapp": "#25D366",
+    "border": "#D9D2BE",
+    "borderSoft": "#EDE5CC",
+    "white": "#FFFFFF"
+  },
+  "productThemes": {
+    "gold": {
+      "tint": "#FBF1D4",
+      "body": "#1B1409",
+      "seal": "#2A1E0C",
+      "ink": "#F2CF63",
+      "accent": "#FFFFFF",
+      "chip": "#2A1E0C"
+    },
+    "diamond": {
+      "tint": "#E3F1F6",
+      "body": "#F1F8FA",
+      "seal": "#BFDDE8",
+      "ink": "#0B1E4A",
+      "accent": "#1E6FA8",
+      "chip": "#BFDDE8"
+    },
+    "silver": {
+      "tint": "#ECEEF2",
+      "body": "#EDEEF1",
+      "seal": "#C4C8D2",
+      "ink": "#0B1E4A",
+      "accent": "#5B6784",
+      "chip": "#C4C8D2"
+    }
+  },
+  "fonts": {
+    "heading": "'Noto Serif Bengali', serif (wght 600/700/800)",
+    "body": "'Hind Siliguri', system-ui, sans-serif (wght 400-700)",
+    "latinBrand": "'Playfair Display', serif (wght 600/700, italic 600)",
+    "source": "Google Fonts; self-host via @fontsource for production on cPanel"
+  },
+  "layout": {
+    "designWidth": 1360,
+    "container": "max-width ~1200px, 80px side padding at 1360",
+    "note": "Approved design is desktop (1360px). Mobile/tablet must be derived — see docs/SPEC.md §6."
   },
   "radius": {
-    "card": "24px",
-    "pill": "999px"
+    "card": "24-28px",
+    "pill": "999px",
+    "input": "12px"
   },
-  "font": {
-    "body": "'Hind Siliguri', sans-serif",
-    "headingBn": "'Noto Serif Bengali', serif",
-    "headingEn": "'Playfair Display', serif"
+  "shadows": {
+    "cardHover": "0 24px 50px rgba(11,30,74,.14)",
+    "goldGlow": "0 18px 40px rgba(217,165,32,.25)"
   },
   "motion": {
-    "reducedMotionMediaQuery": "(prefers-reduced-motion: reduce)",
-    "hoverLift": "6px",
-    "whatsappPulse": "2.2s"
-  }
+    "pulse": "@keyframes mtPulse — WhatsApp ring: scale 1→1.9, opacity .55→0, 2s ease-out infinite",
+    "bob": "mtBob — translateY 0↔-8px, 2.4s",
+    "float": "mtFloat — translateY 0↔-12px keeping --r rotation, 5s",
+    "steam": "mtSteam — 3.5s",
+    "cardHover": "translateY(-6px) + shadow, .25s",
+    "reducedMotion": "@media (prefers-reduced-motion: reduce) disables all animation/transition"
+  },
+  "focus": "outline: 2px solid #D9A520; outline-offset: 2px",
+  "multiplyTrick": "Product JPEGs have a white background. On tinted panels use mix-blend-mode:multiply on the image (or its wrapper) so white disappears. On navy backgrounds do NOT multiply — the hero uses a light cream panel for that reason."
 }

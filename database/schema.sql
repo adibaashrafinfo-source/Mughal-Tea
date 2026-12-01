@@ -38,6 +38,8 @@ CREATE TABLE IF NOT EXISTS product_variants (
   size_grams  SMALLINT UNSIGNED NOT NULL,             -- 100 / 200 / 500
   price       DECIMAL(10,2) NOT NULL,                 -- BDT
   stock_qty   INT NULL,                               -- NULL = not tracked
+  min_stock   INT NOT NULL DEFAULT 30,                -- low-stock alert level (admin Inventory screen)
+  sku         VARCHAR(30) NULL,                       -- e.g. MT-G500
   is_active   TINYINT(1) NOT NULL DEFAULT 1,
   PRIMARY KEY (id),
   UNIQUE KEY uq_variant (product_id, size_grams),
@@ -156,6 +158,48 @@ CREATE TABLE IF NOT EXISTS order_rate_limit (
   KEY idx_rl_ip (ip_address, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS stock_movements (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  variant_id  INT UNSIGNED NOT NULL,
+  change_qty  INT NOT NULL,                           -- +50 stock in, -2 order, -10 manual out
+  reason      ENUM('stock_in','order','manual_out','return','correction') NOT NULL,
+  order_id    INT UNSIGNED NULL,
+  note        VARCHAR(255) NULL,
+  admin_id    INT UNSIGNED NULL,
+  balance_after INT NOT NULL,
+  created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_sm_variant (variant_id, created_at),
+  CONSTRAINT fk_sm_variant FOREIGN KEY (variant_id) REFERENCES product_variants(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS courier_providers (
+  code        VARCHAR(20) NOT NULL,                   -- steadfast | pathao | redx
+  name        VARCHAR(60) NOT NULL,
+  is_enabled  TINYINT(1) NOT NULL DEFAULT 0,
+  api_key_enc   VARCHAR(500) NULL,                    -- encrypted with APP_KEY (openssl), never plain text
+  api_secret_enc VARCHAR(500) NULL,
+  config_json VARCHAR(1000) NULL,                     -- {autoSend, collectCod, trackingSms, pickupAddress}
+  PRIMARY KEY (code)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS courier_consignments (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  order_id      INT UNSIGNED NOT NULL,
+  provider_code VARCHAR(20) NOT NULL,
+  consignment_id VARCHAR(60) NULL,
+  tracking_code VARCHAR(60) NULL,                     -- e.g. SF-84721936
+  cod_amount    DECIMAL(10,2) NOT NULL DEFAULT 0,
+  status        ENUM('pending','in_transit','delivered','returned','cancelled') NOT NULL DEFAULT 'pending',
+  raw_response  TEXT NULL,
+  created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_cons_order (order_id, provider_code),
+  KEY idx_cons_track (tracking_code),
+  CONSTRAINT fk_cons_order FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- ---------- Seed (zones + settings). Products are seeded from data/content.json by `php api/tools/seed.php` ----------
@@ -171,7 +215,9 @@ INSERT INTO settings (`key`, `value`) VALUES
   ('hotline',                 '+8801322551100'),
   ('bkash_number',            ''),
   ('nagad_number',            ''),
-  ('order_prefix',            'MT')
+  ('order_prefix',            'MT'),
+  ('default_min_stock',       '30'),
+  ('notify_low_stock_sms',    '1')
 ON DUPLICATE KEY UPDATE `value` = VALUES(`value`);
 
 -- Admin user is created with:  php api/tools/create-admin.php you@example.com "Name"   (never commit a password)
