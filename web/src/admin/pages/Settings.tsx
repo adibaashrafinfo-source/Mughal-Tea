@@ -1,10 +1,14 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import {
+  adminBlockPhone,
   adminGetSettings,
+  adminListBlockedPhones,
   adminListUsers,
   adminListZones,
+  adminUnblockPhone,
   adminUpdateSettings,
   adminUpdateZone,
+  type AdminBlockedPhone,
   type AdminUserRow,
   type AdminZone,
 } from '@/admin/api'
@@ -27,12 +31,16 @@ export default function Settings() {
   const [settings, setSettings] = useState<Record<string, string>>({})
   const [zones, setZones] = useState<AdminZone[]>([])
   const [users, setUsers] = useState<AdminUserRow[]>([])
+  const [blockedPhones, setBlockedPhones] = useState<AdminBlockedPhone[]>([])
+  const [newBlockedPhone, setNewBlockedPhone] = useState('')
+  const [newBlockedReason, setNewBlockedReason] = useState('')
   const [saving, setSaving] = useState(false)
 
   function load() {
     adminGetSettings().then((res) => setSettings(res.settings))
     adminListZones().then((res) => setZones(res.zones))
     adminListUsers().then((res) => setUsers(res.users))
+    adminListBlockedPhones().then((res) => setBlockedPhones(res.phones))
   }
 
   useEffect(load, [])
@@ -59,6 +67,27 @@ export default function Settings() {
     const next = !flag(key, fallback)
     set(key, next ? '1' : '0')
     await adminUpdateSettings({ [key]: next ? '1' : '0' }).catch(() => {})
+  }
+
+  async function addBlockedPhone(e: FormEvent) {
+    e.preventDefault()
+    try {
+      await adminBlockPhone(newBlockedPhone, newBlockedReason || undefined)
+      setNewBlockedPhone('')
+      setNewBlockedReason('')
+      load()
+    } catch (err) {
+      flash(err instanceof Error ? err.message : 'Failed to block phone')
+    }
+  }
+
+  async function removeBlockedPhone(phone: string) {
+    try {
+      await adminUnblockPhone(phone)
+      load()
+    } catch (err) {
+      flash(err instanceof Error ? err.message : 'Failed to unblock phone')
+    }
   }
 
   async function saveAll() {
@@ -189,6 +218,14 @@ export default function Settings() {
               </div>
               <Toggle on={flag('bkash_enabled')} onChange={() => void toggleFlag('bkash_enabled')} label={t('bkashManualLabel')} />
             </div>
+            {flag('bkash_enabled') && (
+              <div className="fld" style={{ marginBottom: 14 }}>
+                <label>
+                  {t('bkashMerchantNumberLabel')}
+                  <input className="inp" type="text" value={settings.bkash_number ?? ''} onChange={(e) => set('bkash_number', e.target.value)} />
+                </label>
+              </div>
+            )}
             <div className="srow">
               <div className="tx">
                 <b>{t('nagadManualLabel')}</b>
@@ -196,6 +233,14 @@ export default function Settings() {
               </div>
               <Toggle on={flag('nagad_enabled')} onChange={() => void toggleFlag('nagad_enabled')} label={t('nagadManualLabel')} />
             </div>
+            {flag('nagad_enabled') && (
+              <div className="fld" style={{ marginBottom: 14 }}>
+                <label>
+                  {t('nagadMerchantNumberLabel')}
+                  <input className="inp" type="text" value={settings.nagad_number ?? ''} onChange={(e) => set('nagad_number', e.target.value)} />
+                </label>
+              </div>
+            )}
             <div className="srow">
               <div className="tx">
                 <b>{t('cardPaymentLabel')}</b>
@@ -261,6 +306,50 @@ export default function Settings() {
                 <span className={`chip ${u.role === 'owner' ? 'c-gold' : 'c-info'}`}>{u.role === 'owner' ? t('roleOwner') : t('roleStaff')}</span>
               </div>
             ))}
+          </div>
+
+          <div className="card">
+            <div className="card-h">
+              <h3>{t('blockedPhonesTitle')}</h3>
+            </div>
+            <small style={{ color: '#6B7494', display: 'block', marginBottom: 12 }}>{t('blockedPhonesSubtitle')}</small>
+            <form onSubmit={(e) => void addBlockedPhone(e)} style={{ display: 'flex', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
+              <input
+                className="inp"
+                type="text"
+                placeholder="01XXXXXXXXX"
+                value={newBlockedPhone}
+                onChange={(e) => setNewBlockedPhone(e.target.value)}
+                required
+                style={{ flex: '1 1 160px' }}
+              />
+              <input
+                className="inp"
+                type="text"
+                placeholder={t('reasonOptional')}
+                value={newBlockedReason}
+                onChange={(e) => setNewBlockedReason(e.target.value)}
+                style={{ flex: '2 1 200px' }}
+              />
+              <button type="submit" className="btn pri sm">
+                {t('blockButton')}
+              </button>
+            </form>
+            {blockedPhones.length === 0 ? (
+              <p style={{ color: '#6B7494', fontSize: 14 }}>{t('noBlockedPhones')}</p>
+            ) : (
+              blockedPhones.map((p) => (
+                <div className="srow" key={p.phone}>
+                  <div className="tx">
+                    <b>{p.phone}</b>
+                    <small>{p.reason ?? t('noReasonGiven')}</small>
+                  </div>
+                  <button type="button" className="btn danger sm" onClick={() => void removeBlockedPhone(p.phone)}>
+                    {t('unblockButton')}
+                  </button>
+                </div>
+              ))
+            )}
           </div>
 
           <button type="button" className="btn pri" style={{ alignSelf: 'flex-start' }} disabled={saving} onClick={() => void saveAll()}>

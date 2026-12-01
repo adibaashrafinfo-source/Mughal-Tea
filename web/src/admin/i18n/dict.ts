@@ -308,6 +308,18 @@ export const dict = {
   inviteSentToast: { bn: 'আমন্ত্রণ লিংক ইমেইলে পাঠানো হয়েছে', en: 'Invite link emailed' },
   saveSettingsButton: { bn: 'সেটিংস সংরক্ষণ করুন', en: 'Save settings' },
   settingsSavedToast: { bn: 'সেটিংস সংরক্ষিত হয়েছে', en: 'Settings saved' },
+  bkashMerchantNumberLabel: { bn: 'বিকাশ মার্চেন্ট নম্বর', en: 'bKash merchant number' },
+  nagadMerchantNumberLabel: { bn: 'নগদ মার্চেন্ট নম্বর', en: 'Nagad merchant number' },
+  blockedPhonesTitle: { bn: 'ব্লক করা ফোন নম্বর', en: 'Blocked phone numbers' },
+  blockedPhonesSubtitle: {
+    bn: 'এই নম্বরগুলো থেকে নতুন অর্ডার করা যাবে না',
+    en: 'These numbers cannot place new orders',
+  },
+  reasonOptional: { bn: 'কারণ (ঐচ্ছিক)', en: 'Reason (optional)' },
+  blockButton: { bn: 'ব্লক করুন', en: 'Block' },
+  unblockButton: { bn: 'আনব্লক করুন', en: 'Unblock' },
+  noBlockedPhones: { bn: 'কোনো নম্বর ব্লক করা নেই', en: 'No numbers blocked' },
+  noReasonGiven: { bn: 'কোনো কারণ উল্লেখ করা হয়নি', en: 'No reason given' },
 
   // Profile
   profileTitle: { bn: 'প্রোফাইল', en: 'Profile' },
