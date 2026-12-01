@@ -104,22 +104,30 @@ export default function Settings() {
             </div>
             <div className="stack" style={{ gap: 12 }}>
               <div className="fld">
-                <label>{t('brandNameLabel')}</label>
-                <input className="inp" type="text" value={settings.brand_name ?? ''} onChange={(e) => set('brand_name', e.target.value)} />
+                <label>
+                  {t('brandNameLabel')}
+                  <input className="inp" type="text" value={settings.brand_name ?? ''} onChange={(e) => set('brand_name', e.target.value)} />
+                </label>
               </div>
               <div className="g2" style={{ gap: 12 }}>
                 <div className="fld">
-                  <label>{t('hotline')}</label>
-                  <input className="inp" type="text" value={settings.hotline ?? ''} onChange={(e) => set('hotline', e.target.value)} />
+                  <label>
+                    {t('hotline')}
+                    <input className="inp" type="text" value={settings.hotline ?? ''} onChange={(e) => set('hotline', e.target.value)} />
+                  </label>
                 </div>
                 <div className="fld">
-                  <label>{t('whatsappLabel')}</label>
-                  <input className="inp" type="text" value={settings.whatsapp_number ?? ''} onChange={(e) => set('whatsapp_number', e.target.value)} />
+                  <label>
+                    {t('whatsappLabel')}
+                    <input className="inp" type="text" value={settings.whatsapp_number ?? ''} onChange={(e) => set('whatsapp_number', e.target.value)} />
+                  </label>
                 </div>
               </div>
               <div className="fld">
-                <label>{t('addressLabel')}</label>
-                <textarea className="inp" rows={2} value={settings.store_address ?? ''} onChange={(e) => set('store_address', e.target.value)} />
+                <label>
+                  {t('addressLabel')}
+                  <textarea className="inp" rows={2} value={settings.store_address ?? ''} onChange={(e) => set('store_address', e.target.value)} />
+                </label>
               </div>
             </div>
           </div>

@@ -198,21 +198,29 @@ export default function Products() {
               </div>
               <div className="stack" style={{ gap: 12 }}>
                 <div className="fld">
-                  <label>{t('productName')}</label>
-                  <input className="inp" type="text" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
+                  <label>
+                    {t('productName')}
+                    <input className="inp" type="text" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
+                  </label>
                 </div>
                 <div className="fld">
-                  <label>{t('headlineLabel')}</label>
-                  <textarea className="inp" rows={2} value={draft.headlineBn} onChange={(e) => setDraft({ ...draft, headlineBn: e.target.value })} />
+                  <label>
+                    {t('headlineLabel')}
+                    <textarea className="inp" rows={2} value={draft.headlineBn} onChange={(e) => setDraft({ ...draft, headlineBn: e.target.value })} />
+                  </label>
                 </div>
                 <div className="g2" style={{ gap: 12 }}>
                   <div className="fld">
-                    <label>{t('badgeLabel')}</label>
-                    <input className="inp" type="text" value={draft.badgeBn} onChange={(e) => setDraft({ ...draft, badgeBn: e.target.value })} />
+                    <label>
+                      {t('badgeLabel')}
+                      <input className="inp" type="text" value={draft.badgeBn} onChange={(e) => setDraft({ ...draft, badgeBn: e.target.value })} />
+                    </label>
                   </div>
                   <div className="fld">
-                    <label>{t('categoryLabel')}</label>
-                    <input className="inp" type="text" value={draft.category} onChange={(e) => setDraft({ ...draft, category: e.target.value })} />
+                    <label>
+                      {t('categoryLabel')}
+                      <input className="inp" type="text" value={draft.category} onChange={(e) => setDraft({ ...draft, category: e.target.value })} />
+                    </label>
                   </div>
                 </div>
               </div>

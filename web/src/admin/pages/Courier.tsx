@@ -158,32 +158,40 @@ export default function Courier() {
                 <>
                   <div className="stack" style={{ gap: 12 }}>
                     <div className="fld">
-                      <label>{t('apiKeyLabel')}</label>
-                      <input
-                        className="inp"
-                        type="text"
-                        placeholder={config.apiKeyMasked ?? ''}
-                        value={apiKey}
-                        onChange={(e) => setApiKey(e.target.value)}
-                      />
+                      <label>
+                        {t('apiKeyLabel')}
+                        <input
+                          className="inp"
+                          type="text"
+                          placeholder={config.apiKeyMasked ?? ''}
+                          value={apiKey}
+                          onChange={(e) => setApiKey(e.target.value)}
+                        />
+                      </label>
                     </div>
                     <div className="fld">
-                      <label>{t('secretKeyLabel')}</label>
-                      <input
-                        className="inp"
-                        type="text"
-                        placeholder={config.apiSecretMasked ?? ''}
-                        value={apiSecret}
-                        onChange={(e) => setApiSecret(e.target.value)}
-                      />
+                      <label>
+                        {t('secretKeyLabel')}
+                        <input
+                          className="inp"
+                          type="text"
+                          placeholder={config.apiSecretMasked ?? ''}
+                          value={apiSecret}
+                          onChange={(e) => setApiSecret(e.target.value)}
+                        />
+                      </label>
                     </div>
                     <div className="fld">
-                      <label>{t('webhookUrlLabel')}</label>
-                      <input className="inp" type="text" value={config.webhookPath} readOnly style={{ opacity: 0.7 }} />
+                      <label>
+                        {t('webhookUrlLabel')}
+                        <input className="inp" type="text" value={config.webhookPath} readOnly style={{ opacity: 0.7 }} />
+                      </label>
                     </div>
                     <div className="fld">
-                      <label>{t('defaultPickupAddressLabel')}</label>
-                      <input className="inp" type="text" value={pickupAddress} onChange={(e) => setPickupAddress(e.target.value)} />
+                      <label>
+                        {t('defaultPickupAddressLabel')}
+                        <input className="inp" type="text" value={pickupAddress} onChange={(e) => setPickupAddress(e.target.value)} />
+                      </label>
                     </div>
                   </div>
                   <div className="srow" style={{ marginTop: 8 }}>

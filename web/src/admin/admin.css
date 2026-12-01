@@ -98,7 +98,7 @@
 .step button:hover{background:#FBF1D4}
 .step span{min-width:62px;text-align:center;font:700 15px 'Hind Siliguri',sans-serif;padding:0 6px}
 .fld{display:flex;flex-direction:column;gap:6px}
-.fld label{font:600 14px 'Hind Siliguri',sans-serif;color:#4A5578}
+.fld label{display:flex;flex-direction:column;gap:6px;font:600 14px 'Hind Siliguri',sans-serif;color:#4A5578}
 .inp{min-height:46px;padding:0 14px;border:1.5px solid #D9D2BE;border-radius:12px;background:#FFFEFA;font:500 15px 'Hind Siliguri',sans-serif;color:#12203F;width:100%}
 textarea.inp{padding:12px 14px;min-height:78px;resize:vertical}
 .srow{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid #F0EAD5}

@@ -105,7 +105,7 @@ export default function Orders() {
       </div>
 
       <div className="stack">
-        <div className="tabs" role="tablist">
+        <div className="tabs">
           {filters.map((f) => (
             <button key={f} type="button" className={`pill${filter === f ? ' on' : ''}`} onClick={() => setFilter(f)}>
               {t(FILTER_LABEL_KEY[f])} <span style={{ opacity: 0.7 }}>{fmt(f === 'all' ? total : counts[f] ?? 0)}</span>

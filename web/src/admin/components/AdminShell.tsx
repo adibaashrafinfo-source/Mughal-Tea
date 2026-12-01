@@ -68,6 +68,19 @@ export default function AdminShell({ children }: { children: ReactNode }) {
     }
   }, [location.pathname])
 
+  useEffect(() => {
+    setMoreOpen(false)
+  }, [location.pathname])
+
+  useEffect(() => {
+    if (!moreOpen) return
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') setMoreOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [moreOpen])
+
   function isActive(href: string): boolean {
     if (href === '/admin') return location.pathname === '/admin' || location.pathname === '/admin/'
     return location.pathname.startsWith(href)

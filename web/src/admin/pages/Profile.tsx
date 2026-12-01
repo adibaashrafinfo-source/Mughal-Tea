@@ -168,17 +168,23 @@ export default function Profile() {
             </div>
             <div className="g2" style={{ gap: 12 }}>
               <div className="fld">
-                <label>{t('fullNameLabel')}</label>
-                <input className="inp" type="text" value={name} onChange={(e) => setName(e.target.value)} />
+                <label>
+                  {t('fullNameLabel')}
+                  <input className="inp" type="text" value={name} onChange={(e) => setName(e.target.value)} />
+                </label>
               </div>
               <div className="fld">
-                <label>{t('mobileLabel')}</label>
-                <input className="inp" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+                <label>
+                  {t('mobileLabel')}
+                  <input className="inp" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+                </label>
               </div>
             </div>
             <div className="fld" style={{ marginTop: 12 }}>
-              <label>{t('emailLabel')}</label>
-              <input className="inp" type="text" value={profile.email} readOnly title={t('emailReadonlyNote')} style={{ opacity: 0.7 }} />
+              <label>
+                {t('emailLabel')}
+                <input className="inp" type="text" value={profile.email} readOnly title={t('emailReadonlyNote')} style={{ opacity: 0.7 }} />
+              </label>
             </div>
             <button type="button" className="btn pri" style={{ marginTop: 16 }} onClick={() => void saveInfo()}>
               {t('saveInfoButton')}
@@ -191,17 +197,23 @@ export default function Profile() {
             </div>
             <div className="stack" style={{ gap: 12 }}>
               <div className="fld">
-                <label>{t('currentPassword')}</label>
-                <input className="inp" type="password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} />
+                <label>
+                  {t('currentPassword')}
+                  <input className="inp" type="password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} />
+                </label>
               </div>
               <div className="g2" style={{ gap: 12 }}>
                 <div className="fld">
-                  <label>{t('newPassword')}</label>
-                  <input className="inp" type="password" placeholder={t('minEightChars')} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
+                  <label>
+                    {t('newPassword')}
+                    <input className="inp" type="password" placeholder={t('minEightChars')} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
+                  </label>
                 </div>
                 <div className="fld">
-                  <label>{t('confirmPasswordLabel')}</label>
-                  <input className="inp" type="password" placeholder={t('retypeLabel')} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
+                  <label>
+                    {t('confirmPasswordLabel')}
+                    <input className="inp" type="password" placeholder={t('retypeLabel')} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
+                  </label>
                 </div>
               </div>
             </div>
