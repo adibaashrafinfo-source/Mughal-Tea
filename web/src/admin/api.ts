@@ -228,13 +228,81 @@ export function adminUnblockPhone(phone: string) {
   })
 }
 
+export interface AdminLowStockItem {
+  variantId: number
+  productName: string
+  sizeGrams: number
+  stockQty: number
+  minStock: number
+}
+
+export interface AdminRecentOrder {
+  order_no: string
+  customer_name: string
+  district: string
+  total: string
+  status: string
+  created_at: string
+}
+
+export interface AdminProductShare {
+  productName: string
+  revenue: number
+}
+
 export interface AdminStats {
-  todayOrders: number
-  weekOrders: number
+  today: { orders: number; sales: number; ordersChangePct: number | null; salesChangePct: number | null }
   pendingOrders: number
-  weekRevenue: number
+  lowStockCount: number
+  lowStockItems: AdminLowStockItem[]
+  trend: Array<{ date: string; value: number }>
+  recentOrders: AdminRecentOrder[]
+  productShare: AdminProductShare[]
+  courier: { inTransit: number; delivered: number; returned: number }
 }
 
 export function adminGetStats() {
   return adminFetch<AdminStats>('/admin/stats.php')
+}
+
+export function adminGetBadges() {
+  return adminFetch<{ pendingOrders: number; lowStock: number }>('/admin/badges.php')
+}
+
+export interface AdminInventoryRow {
+  id: number
+  product_id: number
+  product_name: string
+  size_grams: number
+  sku: string | null
+  price: string
+  stock_qty: number | null
+  min_stock: number
+  is_active: number
+}
+
+export function adminListInventory() {
+  return adminFetch<{ variants: AdminInventoryRow[] }>('/admin/inventory.php')
+}
+
+export type StockMovementReason = 'stock_in' | 'manual_out' | 'return' | 'correction'
+
+export function adminAdjustStock(variantId: number, changeQty: number, reason: StockMovementReason, note?: string) {
+  return adminFetch<{ stockQty: number }>('/admin/stock-adjust.php', {
+    method: 'POST',
+    body: JSON.stringify({ variantId, changeQty, reason, note }),
+  })
+}
+
+export interface AdminStockMovement {
+  id: number
+  change_qty: number
+  reason: StockMovementReason | 'order'
+  note: string | null
+  balance_after: number
+  created_at: string
+}
+
+export function adminListStockMovements(variantId: number) {
+  return adminFetch<{ movements: AdminStockMovement[] }>(`/admin/stock-movements.php?variantId=${variantId}`)
 }

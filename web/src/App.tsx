@@ -1,9 +1,11 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Landing from '@/pages/Landing'
 import ProductPage from '@/pages/ProductPage'
 import OrderSuccess from '@/pages/OrderSuccess'
 import PolicyPage from '@/pages/PolicyPage'
-import AdminApp from '@/admin/AdminApp'
+
+const AdminApp = lazy(() => import('@/admin/AdminApp'))
 
 export default function App() {
   return (
@@ -15,7 +17,14 @@ export default function App() {
       <Route path="/terms" element={<PolicyPage slug="terms" />} />
       <Route path="/refund" element={<PolicyPage slug="refund" />} />
       <Route path="/shipping" element={<PolicyPage slug="shipping" />} />
-      <Route path="/admin/*" element={<AdminApp />} />
+      <Route
+        path="/admin/*"
+        element={
+          <Suspense fallback={null}>
+            <AdminApp />
+          </Suspense>
+        }
+      />
     </Routes>
   )
 }

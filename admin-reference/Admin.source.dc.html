@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Mughal Tea — অ্যাডমিন প্যানেল</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;family=Noto+Serif+Bengali:wght@600;700;800&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;color:#12203F;background:#F6F1E3}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input,textarea{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #D9A520;outline-offset:2px}
+h1,h2,h3,h4,p{margin:0}
+.ad{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh;background:#F6F1E3}
+.sb{background:linear-gradient(180deg,#0B1E4A 0%,#07142F 100%);color:#C9D2EA;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 16px;overflow-y:auto}
+.sb-logo{display:flex;align-items:center;gap:12px;padding:0 6px 20px;border-bottom:1px solid rgba(242,207,99,.18)}
+.sb-logo img{height:54px;width:auto;border-radius:12px;display:block}
+.sb-logo b{display:block;font:700 15px 'Noto Serif Bengali',serif;color:#fff}
+.sb-logo span{font-size:12px;color:#F2CF63;letter-spacing:.06em}
+.nv{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 14px;border:0;border-radius:12px;background:transparent;color:#C9D2EA;font:500 15px 'Hind Siliguri',sans-serif;text-align:left;position:relative;margin-top:4px}
+.nv:hover{background:rgba(255,255,255,.06)}
+.nv.on{background:rgba(242,207,99,.14);color:#F2CF63;font-weight:600}
+.nv.on:before{content:"";position:absolute;left:-16px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:#F2CF63}
+.nv svg{flex:none}
+.nv .bd{margin-left:auto;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:#D9A520;color:#0B1E4A;font:700 12px/22px 'Hind Siliguri',sans-serif;text-align:center}
+.sb-foot{margin-top:auto;padding-top:18px}
+.sb-me{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:1px solid rgba(242,207,99,.2);border-radius:14px;background:rgba(255,255,255,.04);color:#fff;text-align:left}
+.av{flex:none;width:40px;height:40px;border-radius:50%;background:#F2CF63;color:#0B1E4A;font:700 15px/40px 'Hind Siliguri',sans-serif;text-align:center}
+.mn{padding:24px 34px 44px;min-width:0}
+.tb{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.tb h1{font:800 28px 'Noto Serif Bengali',serif;color:#0B1E4A;line-height:1.25}
+.tb p{color:#6B7494;font-size:14px;margin-top:2px}
+.tb .sp{flex:1}
+.srch{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid #E2DABF;border-radius:12px;background:#fff;width:260px;color:#6B7494}
+.srch input{border:0;outline:0;background:transparent;font:500 15px 'Hind Siliguri',sans-serif;width:100%;color:#12203F}
+.ib{position:relative;width:44px;height:44px;border-radius:12px;border:1.5px solid #E2DABF;background:#fff;display:grid;place-items:center;color:#0B1E4A;padding:0}
+.ib .dot{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:999px;background:#C0392B;color:#fff;font:700 11px/20px 'Hind Siliguri',sans-serif;text-align:center;padding:0 5px;border:2px solid #F6F1E3}
+.lang{display:inline-flex;border:1.5px solid #E2DABF;border-radius:12px;background:#fff;overflow:hidden}
+.lang span{padding:0 12px;min-height:41px;display:grid;place-items:center;font:600 14px 'Hind Siliguri',sans-serif;color:#6B7494}
+.lang span.on{background:#0B1E4A;color:#F2CF63}
+.mob-only{display:none}
+.card{background:#fff;border:1px solid #EDE5CC;border-radius:20px;padding:22px;min-width:0}
+.card-h{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.card-h h3{font:700 18px 'Noto Serif Bengali',serif;color:#0B1E4A}
+.card-h .sp{flex:1}
+.card-h small{color:#6B7494;font-size:13px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g21{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.g12{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.kpi{display:flex;gap:14px;align-items:flex-start}
+.kpi .ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
+.kpi small{display:block;color:#6B7494;font-size:14px;font-weight:500}
+.kpi b{display:block;font:800 28px/1.25 'Noto Serif Bengali',serif;color:#0B1E4A}
+.kpi em{font-style:normal;font:600 13px 'Hind Siliguri',sans-serif}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font:600 13px/1.3 'Hind Siliguri',sans-serif;white-space:nowrap}
+.c-ok{background:#E3F3EA;color:#0A4D3A}
+.c-low{background:#FBF1D4;color:#8A6200}
+.c-out{background:#FDE8E6;color:#B42318}
+.c-info{background:#E3EEFB;color:#1B4F9C}
+.c-mute{background:#EEF0F5;color:#4A5578}
+.c-gold{background:#0B1E4A;color:#F2CF63}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid #0B1E4A;background:#fff;color:#0B1E4A;font:600 15px 'Hind Siliguri',sans-serif;white-space:nowrap}
+.btn:hover{background:#FBF1D4}
+.btn.pri{background:#0B1E4A;color:#F2CF63}
+.btn.pri:hover{background:#14306F}
+.btn.gold{background:#D9A520;border-color:#D9A520;color:#0B1E4A}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn.danger{border-color:#B42318;color:#B42318}
+.btn.full{width:100%}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.pill{min-height:38px;padding:0 16px;border-radius:999px;border:1.5px solid #D9D2BE;background:#fff;color:#0B1E4A;font:600 14px 'Hind Siliguri',sans-serif}
+.pill.on{background:#0B1E4A;border-color:#0B1E4A;color:#F2CF63}
+.tg{flex:none;width:48px;height:28px;border-radius:999px;border:0;background:#D9D2BE;position:relative;padding:0;transition:background .2s}
+.tg i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.tg.on{background:#0A4D3A}
+.tg.on i{left:23px}
+.row{display:grid;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid #F0EAD5}
+.row.hd{background:#FBF7EC;border-top:0;border-radius:12px;font:600 13px 'Hind Siliguri',sans-serif;color:#6B7494;padding:10px 16px}
+.row small{color:#6B7494;font-size:13px;display:block}
+.row b{font-weight:600}
+.r-ord{grid-template-columns:1.05fr 1.4fr 1.8fr .8fr .8fr 1fr 1.25fr}
+.r-ordc{grid-template-columns:1fr 1.3fr .8fr 1fr}
+.r-inv{grid-template-columns:2fr .8fr 1.7fr .7fr .9fr 1.7fr}
+.r-prod{grid-template-columns:2fr 1.1fr 1.5fr .6fr}
+.r-prod .rt{white-space:nowrap}
+.r-cour{grid-template-columns:1.3fr 1fr 1.1fr .9fr .9fr}
+.r-rep{grid-template-columns:1fr 1fr 1fr 1fr}
+.r-low{grid-template-columns:1fr auto}
+.row .chip{justify-self:start}
+.sel{cursor:pointer}
+.sel.on{background:#FBF1D4;border-radius:14px}
+.bar{height:8px;border-radius:99px;background:#EDE5CC;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.step{display:inline-flex;align-items:center;border:1.5px solid #D9D2BE;border-radius:12px;background:#fff;overflow:hidden}
+.step button{width:38px;height:38px;border:0;background:#fff;color:#0B1E4A;font:700 18px 'Hind Siliguri',sans-serif;padding:0}
+.step button:hover{background:#FBF1D4}
+.step span{min-width:62px;text-align:center;font:700 15px 'Hind Siliguri',sans-serif;padding:0 6px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font:600 14px 'Hind Siliguri',sans-serif;color:#4A5578}
+.inp{min-height:46px;padding:0 14px;border:1.5px solid #D9D2BE;border-radius:12px;background:#FFFEFA;font:500 15px 'Hind Siliguri',sans-serif;color:#12203F;width:100%}
+textarea.inp{padding:12px 14px;min-height:78px;resize:vertical}
+.srow{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid #F0EAD5}
+.srow:first-of-type{border-top:0}
+.srow .tx{flex:1;min-width:0}
+.srow .tx b{display:block;font-weight:600}
+.srow .tx small{color:#6B7494;font-size:13px}
+.alert{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:#FBF1D4;border:1.5px solid #D9A520;margin-bottom:16px;flex-wrap:wrap}
+.alert .t{flex:1;min-width:200px}
+.alert b{color:#0B1E4A}
+.alert small{display:block;color:#6B5200}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#0B1E4A;color:#F2CF63;padding:13px 22px;border-radius:14px;font:600 15px 'Hind Siliguri',sans-serif;box-shadow:0 18px 40px rgba(7,20,47,.35);z-index:60;display:flex;gap:10px;align-items:center}
+.tabbar,.sheet,.scrim{display:none}
+.timeline{display:flex;flex-direction:column;gap:14px}
+.timeline div{display:flex;gap:12px;align-items:flex-start;font-size:14px}
+.timeline i{flex:none;width:10px;height:10px;border-radius:50%;background:#D9A520;margin-top:7px}
+.timeline small{display:block;color:#6B7494;font-size:12px}
+.pimg{border-radius:18px;display:grid;place-items:center;padding:14px}
+.pimg img{mix-blend-mode:multiply;display:block}
+@media (max-width:1180px){
+ .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .g21,.g12{grid-template-columns:minmax(0,1fr)}
+ .grid3{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:959px){
+ .ad{grid-template-columns:minmax(0,1fr)}
+ .sb,.srch,.tb .desk{display:none}
+ .mob-only{display:flex}
+ .mn{padding:14px 14px 104px}
+ .tb{gap:10px;margin-bottom:14px}
+ .tb h1{font-size:21px}
+ .tb p{font-size:13px}
+ .g2{grid-template-columns:minmax(0,1fr)}
+ .card{padding:16px;border-radius:18px}
+ .kpi b{font-size:22px}
+ .kpi .ic{width:40px;height:40px}
+ .grid4{gap:10px}
+ .grid4 .card{padding:14px}
+ .grid4 .kpi{flex-direction:column;gap:10px}
+ .row{grid-template-columns:minmax(0,1fr) auto!important;gap:6px 12px;padding:14px 4px}
+ .row.hd{display:none}
+ .row .hm{display:none}
+ .row .fw{grid-column:1/-1}
+ .row .rt{text-align:right;justify-self:end}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin:0 -2px}
+ .pill{flex:none}
+ .toast{bottom:92px;width:calc(100% - 28px);justify-content:center}
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:#07142F;border-top:1px solid rgba(242,207,99,.25);padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+ .tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:54px;border:0;background:transparent;color:#9AA7CC;font:500 11.5px 'Hind Siliguri',sans-serif;padding:6px 0;border-radius:12px}
+ .tabbar button.on{color:#F2CF63;background:rgba(242,207,99,.12)}
+ .tabbar .bd{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:99px;background:#D9A520;color:#0B1E4A;font:700 11px/18px 'Hind Siliguri',sans-serif;padding:0 5px}
+ .scrim{display:block;position:fixed;inset:0;background:rgba(7,20,47,.55);z-index:50}
+ .sheet{display:block;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-radius:24px 24px 0 0;padding:14px 16px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -20px 50px rgba(7,20,47,.3)}
+ .sheet .grab{width:44px;height:5px;border-radius:9px;background:#D9D2BE;margin:0 auto 14px}
+ .sheet .nv{color:#12203F;background:#FBF7EC;margin-top:8px;min-height:52px}
+ .sheet .nv.on{background:#0B1E4A;color:#F2CF63}
+ .sheet .nv.on:before{display:none}
+ .stk{flex-direction:column;align-items:stretch!important}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div class="ad">
+
+<!-- ============ SIDEBAR (desktop) ============ -->
+<aside class="sb" aria-label="অ্যাডমিন মেনু">
+<div class="sb-logo">
+<img src="/_blob/d2af5928599066a992bd413c628b95d8" alt="Mughal Tea">
+<div><b>Mughal Tea</b><span>ADMIN PANEL</span></div>
+</div>
+<nav style="padding-top:14px" aria-label="প্রধান মেনু">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="8">
+<button class="nv {{n.cls}}" onClick="{{n.go}}" aria-current="{{n.cur}}">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg>
+<span>{{n.label}}</span>
+<sc-if value="{{n.hasBadge}}" hint-placeholder-val="{{false}}"><span class="bd">{{n.badge}}</span></sc-if>
+</button>
+</sc-for>
+</nav>
+<div class="sb-foot">
+<a href="Main.dc.html" class="btn full" style="background:transparent;border-color:rgba(242,207,99,.4);color:#F2CF63;margin-bottom:12px;min-height:42px">
+সাইট দেখুন
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4L10 14M18 14v6H4V6h6"></path></svg>
+</a>
+<button class="sb-me" onClick="{{goProfile}}">
+<span class="av">MA</span>
+<span><b style="display:block;font-size:15px;font-weight:600">Mughal Admin</b><small style="color:#9AA7CC">মালিক · Owner</small></span>
+</button>
+</div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<main class="mn">
+
+<div class="tb">
+<div class="mob-only" style="align-items:center">
+<img src="/_blob/d2af5928599066a992bd413c628b95d8" alt="Mughal Tea" style="height:42px;width:auto;border-radius:10px;display:block">
+</div>
+<div>
+<h1>{{pageTitle}}</h1>
+<p class="desk">{{pageSub}}</p>
+</div>
+<div class="sp"></div>
+<label class="srch desk" aria-label="খুঁজুন">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 19a8 8 0 100-16 8 8 0 000 16zM21 21l-4.3-4.3"></path></svg>
+<input type="search" placeholder="অর্ডার, প্রোডাক্ট বা ফোন নম্বর…">
+</label>
+<div class="lang desk" role="group" aria-label="ভাষা"><span class="on">বাংলা</span><span>EN</span></div>
+<button class="ib" onClick="{{goInventory}}" aria-label="লো-স্টক সতর্কতা">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 004 0"></path></svg>
+<sc-if value="{{hasAlerts}}" hint-placeholder-val="{{true}}"><span class="dot">{{alertCountBn}}</span></sc-if>
+</button>
+<button class="ib mob-only" onClick="{{goProfile}}" aria-label="প্রোফাইল" style="background:#F2CF63;border-color:#F2CF63;font:700 14px 'Hind Siliguri',sans-serif;place-items:center;justify-content:center">MA</button>
+</div>
+
+<!-- ================= DASHBOARD ================= -->
+<sc-if value="{{isDash}}" hint-placeholder-val="{{true}}">
+<div class="stack">
+
+<sc-if value="{{hasAlerts}}" hint-placeholder-val="{{true}}">
+<div class="alert" role="alert">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8A6200" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"></path></svg>
+<div class="t"><b>লো-স্টক সতর্কতা: {{alertCountBn}}টি আইটেম রিস্টক দরকার</b><small>{{alertSummary}}</small></div>
+<button class="btn pri sm" onClick="{{goInventoryLow}}">রিস্টক করুন</button>
+</div>
+</sc-if>
+
+<div class="grid4">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+<div class="card kpi">
+<span class="ic" style="{{k.icStyle}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{k.d}}"></path></svg></span>
+<div><small>{{k.label}}</small><b>{{k.value}}</b><em style="{{k.noteStyle}}">{{k.note}}</em></div>
+</div>
+</sc-for>
+</div>
+
+<div class="g21">
+<div class="card">
+<div class="card-h"><h3>বিক্রি — গত ৭ দিন</h3><div class="sp"></div><small>মোট {{weekTotal}}</small></div>
+<svg viewBox="0 0 640 290" width="100%" role="img" aria-label="গত ৭ দিনের বিক্রির গ্রাফ" style="display:block">
+<defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A520" stop-opacity=".38"></stop><stop offset="1" stop-color="#D9A520" stop-opacity="0"></stop></linearGradient></defs>
+<sc-for list="{{chart.grid}}" as="g" hint-placeholder-count="4">
+<g><line x1="52" x2="630" y1="{{g.y}}" y2="{{g.y}}" stroke="#EDE5CC" stroke-width="1"></line><text x="44" y="{{g.ty}}" text-anchor="end" font-size="11" fill="#6B7494" font-family="Hind Siliguri">{{g.label}}</text></g>
+</sc-for>
+<path d="{{chart.area}}" fill="url(#gA)"></path>
+<path d="{{chart.line}}" fill="none" stroke="#0B1E4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+<sc-for list="{{chart.pts}}" as="p" hint-placeholder-count="7">
+<g><circle cx="{{p.x}}" cy="{{p.y}}" r="5" fill="#fff" stroke="#D9A520" stroke-width="3"></circle><text x="{{p.x}}" y="282" text-anchor="middle" font-size="12" fill="#6B7494" font-family="Hind Siliguri">{{p.label}}</text></g>
+</sc-for>
+</svg>
+</div>
+
+<div class="card">
+<div class="card-h"><h3>লো-স্টক আইটেম</h3><div class="sp"></div><button class="btn sm" onClick="{{goInventory}}">সব দেখুন</button></div>
+<sc-if value="{{noAlerts}}" hint-placeholder-val="{{false}}"><p style="color:#0A4D3A;font-weight:600;padding:18px 0">সব আইটেমের স্টক পর্যাপ্ত আছে।</p></sc-if>
+<sc-for list="{{alertTop}}" as="a" hint-placeholder-count="4">
+<div class="row r-low" style="padding:12px 0;grid-template-columns:minmax(0,1fr) auto">
+<div><b>{{a.name}}</b> <small style="display:inline">· {{a.size}}</small>
+<div class="bar" style="margin-top:8px"><i style="{{a.barStyle}}"></i></div>
+<small style="margin-top:4px">স্টক {{a.stock}} · ন্যূনতম {{a.min}}</small></div>
+<div style="text-align:right"><span class="chip {{a.chipCls}}">{{a.chip}}</span><div style="margin-top:8px"><button class="btn sm" onClick="{{a.restock}}">+৫০</button></div></div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div class="g21">
+<div class="card">
+<div class="card-h"><h3>সাম্প্রতিক অর্ডার</h3><div class="sp"></div><button class="btn sm" onClick="{{goOrders}}">সব অর্ডার</button></div>
+<div class="row hd r-ordc"><span>অর্ডার</span><span>গ্রাহক</span><span>মোট</span><span>স্ট্যাটাস</span></div>
+<sc-for list="{{recentOrders}}" as="o" hint-placeholder-count="5">
+<div class="row r-ordc">
+<div><b>{{o.id}}</b><small>{{o.date}}</small></div>
+<div class="hm"><b>{{o.customer}}</b><small>{{o.district}}</small></div>
+<b class="rt">{{o.total}}</b>
+<span class="chip {{o.stCls}} rt">{{o.stLabel}}</span>
+</div>
+</sc-for>
+</div>
+
+<div class="stack">
+<div class="card">
+<div class="card-h"><h3>প্রোডাক্ট অনুযায়ী বিক্রি</h3></div>
+<div style="display:flex;gap:18px;align-items:center">
+<svg viewBox="0 0 120 120" width="124" height="124" role="img" aria-label="প্রোডাক্ট শেয়ার" style="flex:none">
+<circle cx="60" cy="60" r="40" fill="none" stroke="#EDE5CC" stroke-width="16"></circle>
+<sc-for list="{{donut}}" as="s" hint-placeholder-count="3">
+<circle cx="60" cy="60" r="40" fill="none" stroke="{{s.color}}" stroke-width="16" stroke-dasharray="{{s.dash}}" stroke-dashoffset="{{s.off}}" transform="rotate(-90 60 60)"></circle>
+</sc-for>
+</svg>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{donut}}" as="s" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:10px;font-size:14px"><i style="width:12px;height:12px;border-radius:4px;background:{{s.color}}"></i><span style="flex:1">{{s.name}}</span><b>{{s.pct}}</b></div>
+</sc-for>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-h"><h3>কুরিয়ার স্ট্যাটাস</h3><div class="sp"></div><button class="btn sm" onClick="{{goCourier}}">বিস্তারিত</button></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center">
+<sc-for list="{{courierMini}}" as="c" hint-placeholder-count="3">
+<div style="background:#FBF7EC;border-radius:14px;padding:12px 6px"><b style="font:800 22px 'Noto Serif Bengali',serif;color:#0B1E4A;display:block">{{c.v}}</b><small style="color:#6B7494">{{c.l}}</small></div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</sc-if>
+
+<!-- ================= ORDERS ================= -->
+<sc-if value="{{isOrders}}" hint-placeholder-val="{{false}}">
+<div class="stack">
+<div class="tabs" role="tablist">
+<sc-for list="{{ordTabs}}" as="t" hint-placeholder-count="6"><button class="pill {{t.cls}}" onClick="{{t.pick}}">{{t.label}} <span style="opacity:.7">{{t.n}}</span></button></sc-for>
+</div>
+<div class="card" style="padding:14px 12px">
+<div class="row hd r-ord"><span>অর্ডার</span><span>গ্রাহক</span><span>আইটেম</span><span>মোট</span><span>পেমেন্ট</span><span>স্ট্যাটাস</span><span>অ্যাকশন</span></div>
+<sc-for list="{{orderRows}}" as="o" hint-placeholder-count="8">
+<div class="row r-ord">
+<div><b>{{o.id}}</b><small>{{o.date}}</small></div>
+<div class="hm"><b>{{o.customer}}</b><small>{{o.district}} · {{o.phone}}</small></div>
+<div class="hm fw" style="font-size:14px">{{o.items}}</div>
+<b class="rt">{{o.total}}</b>
+<span class="hm chip {{o.payCls}}" style="justify-self:start">{{o.pay}}</span>
+<span class="chip {{o.stCls}}" style="justify-self:start">{{o.stLabel}}</span>
+<div class="fw" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+<sc-if value="{{o.canConfirm}}" hint-placeholder-val="{{false}}"><button class="btn pri sm" onClick="{{o.confirm}}">কনফার্ম করুন</button></sc-if>
+<sc-if value="{{o.canSend}}" hint-placeholder-val="{{false}}"><button class="btn gold sm" onClick="{{o.send}}">কুরিয়ারে পাঠান</button></sc-if>
+<sc-if value="{{o.hasCourier}}" hint-placeholder-val="{{false}}"><span style="font-size:13px"><b>{{o.courier}}</b><small>{{o.track}}</small></span></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<!-- ================= PRODUCTS ================= -->
+<sc-if value="{{isProducts}}" hint-placeholder-val="{{false}}">
+<div class="g12" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)">
+<div class="card" style="padding:16px 12px">
+<div class="card-h" style="padding:0 6px"><h3>সব প্রোডাক্ট</h3><div class="sp"></div><button class="btn pri sm" onClick="{{toastNew}}">+ নতুন প্রোডাক্ট</button></div>
+<div class="row hd r-prod"><span>প্রোডাক্ট</span><span>ক্যাটাগরি</span><span>দাম</span><span>স্টক</span></div>
+<sc-for list="{{prodRows}}" as="p" hint-placeholder-count="3">
+<div class="row r-prod sel {{p.cls}}" onClick="{{p.pick}}">
+<div style="display:flex;align-items:center;gap:12px;min-width:0">
+<span class="pimg" style="{{p.tint}};padding:6px;border-radius:12px;flex:none"><img src="{{p.img}}" alt="" style="width:44px;height:auto"></span>
+<div style="min-width:0"><b>{{p.name}}</b><small><span class="chip {{p.stCls}}" style="padding:1px 8px;font-size:12px">{{p.stLabel}}</span></small></div>
+</div>
+<span class="hm">{{p.cat}}</span>
+<span class="rt">{{p.range}}</span>
+<span class="hm"><b>{{p.stock}}</b></span>
+</div>
+</sc-for>
+</div>
+
+<div class="card">
+<div class="card-h"><h3>{{ed.name}} — সম্পাদনা</h3><div class="sp"></div>
+<span style="display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600"><span>{{ed.stLabel}}</span><button class="tg {{ed.tgCls}}" onClick="{{ed.toggle}}" aria-label="প্রোডাক্ট সক্রিয়/নিষ্ক্রিয়" aria-pressed="{{ed.pressed}}"><i></i></button></span></div>
+<div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px" class="stk-prod">
+<div class="pimg" style="{{ed.tint}};align-self:start"><img src="{{ed.img}}" alt="{{ed.name}}" style="width:118px;height:auto"></div>
+<div class="stack" style="gap:12px">
+<div class="fld"><label>প্রোডাক্টের নাম</label><input class="inp" type="text" value="{{ed.name}}"></div>
+<div class="fld"><label>হেডলাইন</label><textarea class="inp" rows="2">{{ed.hl}}</textarea></div>
+<div class="g2" style="gap:12px">
+<div class="fld"><label>ব্যাজ</label><input class="inp" type="text" value="{{ed.badge}}"></div>
+<div class="fld"><label>ক্যাটাগরি</label><input class="inp" type="text" value="{{ed.cat}}"></div>
+</div>
+</div>
+</div>
+<h4 style="font:700 16px 'Noto Serif Bengali',serif;margin:22px 0 6px;color:#0B1E4A">প্যাক সাইজ, দাম ও স্টক</h4>
+<sc-for list="{{ed.variants}}" as="v" hint-placeholder-count="3">
+<div class="srow stk" style="flex-wrap:wrap">
+<div class="tx"><b>{{v.size}}</b><small>স্টক {{v.stock}} <span class="chip {{v.chipCls}}" style="padding:1px 8px;font-size:12px;margin-left:6px">{{v.chip}}</span></small></div>
+<div class="step" role="group" aria-label="দাম পরিবর্তন"><button onClick="{{v.dec}}" aria-label="৫ টাকা কমান">−</button><span>{{v.price}}</span><button onClick="{{v.inc}}" aria-label="৫ টাকা বাড়ান">+</button></div>
+</div>
+</sc-for>
+<p style="font-size:13px;color:#6B7494;margin-top:8px">১০০ ও ২০০ গ্রামের দাম নমুনা — ক্লায়েন্টের চূড়ান্ত দাম এখানেই বসবে।</p>
+<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+<button class="btn pri" onClick="{{saveProduct}}">সংরক্ষণ করুন</button>
+<a class="btn" href="Product.dc.html">সাইটে দেখুন</a>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- ================= INVENTORY ================= -->
+<sc-if value="{{isInv}}" hint-placeholder-val="{{false}}">
+<div class="stack">
+<sc-if value="{{hasAlerts}}" hint-placeholder-val="{{true}}">
+<div class="alert" role="alert">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8A6200" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"></path></svg>
+<div class="t"><b>{{alertCountBn}}টি আইটেম ন্যূনতম স্টকের নিচে</b><small>{{alertSummary}}</small></div>
+<button class="btn pri sm" onClick="{{restockAll}}">সবগুলো +৫০ রিস্টক</button>
+</div>
+</sc-if>
+<div class="grid4">
+<sc-for list="{{invKpis}}" as="k" hint-placeholder-count="4">
+<div class="card kpi">
+<span class="ic" style="{{k.icStyle}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{k.d}}"></path></svg></span>
+<div><small>{{k.label}}</small><b>{{k.value}}</b><em style="{{k.noteStyle}}">{{k.note}}</em></div>
+</div>
+</sc-for>
+</div>
+<div class="g21">
+<div class="card" style="padding:16px 12px">
+<div class="card-h" style="padding:0 6px"><h3>স্টক তালিকা</h3><div class="sp"></div>
+<div class="tabs"><sc-for list="{{invTabs}}" as="t" hint-placeholder-count="3"><button class="pill {{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div></div>
+<div class="row hd r-inv"><span>প্রোডাক্ট</span><span>স্টক</span><span>লেভেল</span><span>ন্যূনতম</span><span>স্ট্যাটাস</span><span>স্টক সমন্বয়</span></div>
+<sc-for list="{{invRows}}" as="r" hint-placeholder-count="9">
+<div class="row r-inv">
+<div><b>{{r.name}}</b><small>{{r.size}} · {{r.sku}}</small></div>
+<b class="rt" style="font-size:18px">{{r.stock}}</b>
+<div class="hm"><div class="bar"><i style="{{r.barStyle}}"></i></div></div>
+<span class="hm">{{r.min}}</span>
+<span class="chip {{r.chipCls}}" style="justify-self:start">{{r.chip}}</span>
+<div class="fw" style="display:flex;gap:6px;align-items:center">
+<button class="btn sm" onClick="{{r.out}}" aria-label="১০ কমান" style="padding:0 10px">−১০</button>
+<button class="btn sm" onClick="{{r.in10}}" aria-label="১০ বাড়ান" style="padding:0 10px">+১০</button>
+<button class="btn gold sm" onClick="{{r.in50}}">+৫০</button>
+</div>
+</div>
+</sc-for>
+</div>
+<div class="stack">
+<div class="card">
+<div class="card-h"><h3>স্টক সতর্কতা সেটিং</h3></div>
+<div class="srow"><div class="tx"><b>ডিফল্ট ন্যূনতম স্টক</b><small>এর নিচে নামলে সতর্কতা আসবে</small></div><div class="step"><button onClick="{{minDec}}" aria-label="কমান">−</button><span>{{minDefault}}</span><button onClick="{{minInc}}" aria-label="বাড়ান">+</button></div></div>
+<div class="srow"><div class="tx"><b>ড্যাশবোর্ড সতর্কতা</b><small>লাল ব্যাজ ও ব্যানার</small></div><button class="tg on" aria-pressed="true"><i></i></button></div>
+<div class="srow"><div class="tx"><b>SMS সতর্কতা</b><small>মালিকের নম্বরে বার্তা</small></div><button class="tg {{tgSmsStock}}" onClick="{{togSmsStock}}" aria-pressed="{{prSmsStock}}"><i></i></button></div>
+</div>
+<div class="card">
+<div class="card-h"><h3>সাম্প্রতিক স্টক মুভমেন্ট</h3></div>
+<div class="timeline">
+<sc-for list="{{log}}" as="l" hint-placeholder-count="5"><div><i></i><span>{{l.text}}<small>{{l.time}}</small></span></div></sc-for>
+</div>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- ================= REPORTS ================= -->
+<sc-if value="{{isReports}}" hint-placeholder-val="{{false}}">
+<div class="stack">
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+<div class="tabs"><sc-for list="{{repTabs}}" as="t" hint-placeholder-count="3"><button class="pill {{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+<div style="flex:1"></div>
+<button class="btn sm" onClick="{{toastCsv}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"></path></svg>CSV</button>
+<button class="btn pri sm" onClick="{{toastPdf}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"></path></svg>PDF রিপোর্ট</button>
+</div>
+<div class="grid4">
+<sc-for list="{{repKpis}}" as="k" hint-placeholder-count="4">
+<div class="card kpi">
+<span class="ic" style="{{k.icStyle}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{k.d}}"></path></svg></span>
+<div><small>{{k.label}}</small><b>{{k.value}}</b><em style="{{k.noteStyle}}">{{k.note}}</em></div>
+</div>
+</sc-for>
+</div>
+<div class="card">
+<div class="card-h"><h3>বিক্রির রিপোর্ট — {{repLabel}}</h3></div>
+<svg viewBox="0 0 700 250" width="100%" role="img" aria-label="বিক্রির বার চার্ট" style="display:block">
+<sc-for list="{{rep.grid}}" as="g" hint-placeholder-count="4"><g><line x1="56" x2="690" y1="{{g.y}}" y2="{{g.y}}" stroke="#EDE5CC"></line><text x="48" y="{{g.ty}}" text-anchor="end" font-size="11" fill="#6B7494" font-family="Hind Siliguri">{{g.label}}</text></g></sc-for>
+<sc-for list="{{rep.bars}}" as="b" hint-placeholder-count="7"><g><rect x="{{b.x}}" y="{{b.y}}" width="{{b.w}}" height="{{b.h}}" rx="4" fill="{{b.fill}}"></rect><text x="{{b.cx}}" y="240" text-anchor="middle" font-size="11" fill="#6B7494" font-family="Hind Siliguri">{{b.label}}</text></g></sc-for>
+</svg>
+</div>
+<div class="g2">
+<div class="card">
+<div class="card-h"><h3>সেরা বিক্রিত প্রোডাক্ট</h3></div>
+<sc-for list="{{topProducts}}" as="t" hint-placeholder-count="3">
+<div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><b>{{t.name}}</b><span>{{t.amount}} · {{t.units}} প্যাক</span></div><div class="bar" style="height:10px"><i style="{{t.barStyle}}"></i></div></div>
+</sc-for>
+</div>
+<div class="card">
+<div class="card-h"><h3>এলাকা ও পেমেন্ট</h3></div>
+<sc-for list="{{zoneSplit}}" as="t" hint-placeholder-count="3">
+<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span>{{t.name}}</span><b>{{t.pct}}</b></div><div class="bar"><i style="{{t.barStyle}}"></i></div></div>
+</sc-for>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><sc-for list="{{paySplit}}" as="t" hint-placeholder-count="3"><span class="chip c-mute">{{t.name}} {{t.pct}}</span></sc-for></div>
+</div>
+</div>
+<div class="card" style="padding:16px 12px">
+<div class="card-h" style="padding:0 6px"><h3>দৈনিক সারাংশ</h3></div>
+<div class="row hd r-rep"><span>তারিখ</span><span>অর্ডার</span><span>বিক্রি</span><span>ডেলিভারি</span></div>
+<sc-for list="{{repRows}}" as="r" hint-placeholder-count="7"><div class="row r-rep"><b>{{r.date}}</b><span class="hm">{{r.orders}}</span><b class="rt">{{r.sales}}</b><span class="hm">{{r.delivered}}</span></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<!-- ================= COURIER ================= -->
+<sc-if value="{{isCourier}}" hint-placeholder-val="{{false}}">
+<div class="stack">
+<div class="grid3">
+<sc-for list="{{providers}}" as="p" hint-placeholder-count="3">
+<div class="card" style="{{p.cardStyle}}">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:800 18px 'Playfair Display',serif;{{p.logoStyle}}">{{p.letter}}</span>
+<div style="flex:1;min-width:0"><b style="display:block;font-size:17px">{{p.name}}</b><small style="color:#6B7494">{{p.note}}</small></div>
+<span class="chip {{p.chipCls}}">{{p.chip}}</span>
+</div>
+<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+<button class="btn sm {{p.btnCls}}" onClick="{{p.toggle}}">{{p.btnLabel}}</button>
+<sc-if value="{{p.on}}" hint-placeholder-val="{{false}}"><button class="btn sm" onClick="{{p.test}}">সংযোগ পরীক্ষা</button></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div class="g12">
+<div class="stack">
+<div class="card">
+<div class="card-h"><h3>Steadfast (Packzy) কনফিগারেশন</h3></div>
+<div class="stack" style="gap:12px">
+<div class="fld"><label>API Key</label><input class="inp" type="text" value="sf_live_••••••••••••3f9a" readonly></div>
+<div class="fld"><label>Secret Key</label><input class="inp" type="text" value="••••••••••••••••••••" readonly></div>
+<div class="fld"><label>Webhook URL (স্ট্যাটাস আপডেটের জন্য)</label><input class="inp" type="text" value="https://yourdomain.com/api/courier/webhook.php" readonly></div>
+<div class="fld"><label>ডিফল্ট পিকআপ ঠিকানা</label><input class="inp" type="text" value="কাউছার মোল্লা কলোনি, ইস্পাহানি গোডাউন, পাহাড়তলী, চট্টগ্রাম" readonly></div>
+</div>
+<div class="srow" style="margin-top:8px"><div class="tx"><b>কনফার্ম হলে স্বয়ংক্রিয়ভাবে পাঠান</b><small>অর্ডার কনফার্ম হলেই কনসাইনমেন্ট তৈরি হবে</small></div><button class="tg {{tgAuto}}" onClick="{{togAuto}}" aria-pressed="{{prAuto}}"><i></i></button></div>
+<div class="srow"><div class="tx"><b>COD অ্যামাউন্ট সংগ্রহ</b><small>ক্যাশ অন ডেলিভারি অর্ডারে মোট টাকা কুরিয়ার সংগ্রহ করবে</small></div><button class="tg {{tgCod}}" onClick="{{togCod}}" aria-pressed="{{prCod}}"><i></i></button></div>
+<div class="srow"><div class="tx"><b>গ্রাহককে ট্র্যাকিং SMS</b><small>sms.net.bd এর মাধ্যমে ট্র্যাকিং লিংক</small></div><button class="tg {{tgTrack}}" onClick="{{togTrack}}" aria-pressed="{{prTrack}}"><i></i></button></div>
+<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn pri" onClick="{{saveCourier}}">সংরক্ষণ করুন</button><button class="btn" onClick="{{testSteadfast}}">সংযোগ পরীক্ষা করুন</button></div>
+</div>
+</div>
+
+<div class="stack">
+<div class="grid4" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<sc-for list="{{courierKpis}}" as="k" hint-placeholder-count="4">
+<div class="card kpi" style="padding:16px"><div><small>{{k.label}}</small><b style="font-size:24px">{{k.value}}</b><em style="{{k.noteStyle}}">{{k.note}}</em></div></div>
+</sc-for>
+</div>
+<div class="card" style="padding:16px 12px">
+<div class="card-h" style="padding:0 6px"><h3>সাম্প্রতিক কনসাইনমেন্ট</h3></div>
+<div class="row hd r-cour"><span>ট্র্যাকিং</span><span>অর্ডার</span><span>স্ট্যাটাস</span><span>COD</span><span>তারিখ</span></div>
+<sc-for list="{{consignments}}" as="c" hint-placeholder-count="6">
+<div class="row r-cour">
+<b>{{c.track}}</b>
+<span class="hm">{{c.order}}</span>
+<span class="chip {{c.cls}}" style="justify-self:end">{{c.status}}</span>
+<span class="hm">{{c.cod}}</span>
+<span class="hm">{{c.date}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- ================= SETTINGS ================= -->
+<sc-if value="{{isSettings}}" hint-placeholder-val="{{false}}">
+<div class="g2" style="align-items:start">
+<div class="stack">
+<div class="card">
+<div class="card-h"><h3>স্টোর তথ্য</h3></div>
+<div class="stack" style="gap:12px">
+<div class="fld"><label>ব্র্যান্ডের নাম</label><input class="inp" type="text" value="Mughal Tea"></div>
+<div class="g2" style="gap:12px">
+<div class="fld"><label>হটলাইন</label><input class="inp" type="text" value="+৮৮ ০১৩২২-৫৫১১০০"></div>
+<div class="fld"><label>WhatsApp নম্বর</label><input class="inp" type="text" value="8801322551100"></div>
+</div>
+<div class="fld"><label>ঠিকানা</label><textarea class="inp" rows="2">কাউছার মোল্লা কলোনি, ইস্পাহানি গোডাউন, পাহাড়তলী, চট্টগ্রাম</textarea></div>
+</div>
+</div>
+<div class="card">
+<div class="card-h"><h3>ডেলিভারি চার্জ</h3></div>
+<sc-for list="{{zoneSet}}" as="z" hint-placeholder-count="3">
+<div class="srow"><div class="tx"><b>{{z.label}}</b></div><div class="step"><button onClick="{{z.dec}}" aria-label="কমান">−</button><span>{{z.fee}}</span><button onClick="{{z.inc}}" aria-label="বাড়ান">+</button></div></div>
+</sc-for>
+<div class="srow"><div class="tx"><b>ফ্রি ডেলিভারির সীমা</b><small>এর উপরে অর্ডারে ডেলিভারি ফ্রি</small></div><div class="step"><button onClick="{{freeDec}}" aria-label="কমান">−</button><span>{{freeAt}}</span><button onClick="{{freeInc}}" aria-label="বাড়ান">+</button></div></div>
+</div>
+</div>
+<div class="stack">
+<div class="card">
+<div class="card-h"><h3>পেমেন্ট পদ্ধতি</h3></div>
+<sc-for list="{{paySet}}" as="p" hint-placeholder-count="4">
+<div class="srow"><div class="tx"><b>{{p.label}}</b><small>{{p.note}}</small></div><button class="tg {{p.cls}}" onClick="{{p.toggle}}" aria-pressed="{{p.pressed}}"><i></i></button></div>
+</sc-for>
+</div>
+<div class="card">
+<div class="card-h"><h3>নোটিফিকেশন</h3></div>
+<sc-for list="{{notifSet}}" as="p" hint-placeholder-count="3">
+<div class="srow"><div class="tx"><b>{{p.label}}</b><small>{{p.note}}</small></div><button class="tg {{p.cls}}" onClick="{{p.toggle}}" aria-pressed="{{p.pressed}}"><i></i></button></div>
+</sc-for>
+</div>
+<div class="card">
+<div class="card-h"><h3>ব্যবহারকারী ও রোল</h3><div class="sp"></div><button class="btn sm" onClick="{{toastInvite}}">+ আমন্ত্রণ</button></div>
+<sc-for list="{{users}}" as="u" hint-placeholder-count="3">
+<div class="srow"><span class="av" style="{{u.avStyle}}">{{u.init}}</span><div class="tx"><b>{{u.name}}</b><small>{{u.email}}</small></div><span class="chip {{u.cls}}">{{u.role}}</span></div>
+</sc-for>
+</div>
+<button class="btn pri" onClick="{{saveSettings}}" style="align-self:flex-start">সেটিংস সংরক্ষণ করুন</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ================= PROFILE ================= -->
+<sc-if value="{{isProfile}}" hint-placeholder-val="{{false}}">
+<div class="g12" style="align-items:start">
+<div class="stack">
+<div class="card" style="text-align:center;padding:28px 22px">
+<span class="av" style="width:92px;height:92px;font-size:32px;line-height:92px;margin:0 auto 14px;display:block;border:4px solid #FBF1D4">MA</span>
+<h2 style="font:800 22px 'Noto Serif Bengali',serif;color:#0B1E4A">Mughal Admin</h2>
+<p style="color:#6B7494;margin:4px 0 12px">admin@mughaltea.com</p>
+<span class="chip c-gold">মালিক · Owner</span>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px">
+<div style="background:#FBF7EC;border-radius:14px;padding:12px"><b style="font:800 20px 'Noto Serif Bengali',serif;color:#0B1E4A;display:block">{{processed}}</b><small style="color:#6B7494">প্রসেস করা অর্ডার</small></div>
+<div style="background:#FBF7EC;border-radius:14px;padding:12px"><b style="font:800 20px 'Noto Serif Bengali',serif;color:#0B1E4A;display:block">১৪ মাস</b><small style="color:#6B7494">সদস্য</small></div>
+</div>
+<button class="btn danger full" style="margin-top:18px" onClick="{{toastLogout}}">লগ আউট</button>
+</div>
+<div class="card">
+<div class="card-h"><h3>ভাষা</h3></div>
+<div class="tabs"><button class="pill on">বাংলা</button><button class="pill">English</button></div>
+</div>
+</div>
+<div class="stack">
+<div class="card">
+<div class="card-h"><h3>ব্যক্তিগত তথ্য</h3></div>
+<div class="g2" style="gap:12px">
+<div class="fld"><label>পূর্ণ নাম</label><input class="inp" type="text" value="Mughal Admin"></div>
+<div class="fld"><label>মোবাইল</label><input class="inp" type="tel" value="০১৩২২-৫৫১১০০"></div>
+</div>
+<div class="fld" style="margin-top:12px"><label>ইমেইল</label><input class="inp" type="text" value="admin@mughaltea.com"></div>
+<button class="btn pri" style="margin-top:16px" onClick="{{saveProfile}}">তথ্য সংরক্ষণ</button>
+</div>
+<div class="card">
+<div class="card-h"><h3>পাসওয়ার্ড ও নিরাপত্তা</h3></div>
+<div class="stack" style="gap:12px">
+<div class="fld"><label>বর্তমান পাসওয়ার্ড</label><input class="inp" type="password" value="••••••••"></div>
+<div class="g2" style="gap:12px"><div class="fld"><label>নতুন পাসওয়ার্ড</label><input class="inp" type="password" placeholder="কমপক্ষে ৮ অক্ষর"></div><div class="fld"><label>নিশ্চিত করুন</label><input class="inp" type="password" placeholder="আবার লিখুন"></div></div>
+</div>
+<div class="srow" style="margin-top:12px"><div class="tx"><b>টু-ফ্যাক্টর অথেনটিকেশন (2FA)</b><small>লগইনে SMS কোড লাগবে</small></div><button class="tg {{tg2fa}}" onClick="{{tog2fa}}" aria-pressed="{{pr2fa}}"><i></i></button></div>
+<button class="btn" style="margin-top:12px" onClick="{{savePass}}">পাসওয়ার্ড বদলান</button>
+</div>
+<div class="card">
+<div class="card-h"><h3>সাম্প্রতিক লগইন</h3></div>
+<sc-for list="{{sessions}}" as="s" hint-placeholder-count="3">
+<div class="srow"><div class="tx"><b>{{s.device}}</b><small>{{s.place}} · {{s.time}}</small></div><span class="chip {{s.cls}}">{{s.label}}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+</main>
+
+<!-- ============ MOBILE TAB BAR + SHEET ============ -->
+<sc-if value="{{moreOpen}}" hint-placeholder-val="{{false}}">
+<div class="scrim" onClick="{{closeMore}}"></div>
+<div class="sheet" role="dialog" aria-label="আরও মেনু">
+<div class="grab"></div>
+<sc-for list="{{moreNav}}" as="n" hint-placeholder-count="4">
+<button class="nv {{n.cls}}" onClick="{{n.go}}">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg>
+<span>{{n.label}}</span>
+</button>
+</sc-for>
+<a href="Main.dc.html" class="nv" style="color:#0B1E4A;background:#FBF1D4;margin-top:8px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4L10 14M18 14v6H4V6h6"></path></svg><span>সাইট দেখুন</span></a>
+</div>
+</sc-if>
+<nav class="tabbar" aria-label="নিচের মেনু">
+<sc-for list="{{tabNav}}" as="n" hint-placeholder-count="5">
+<button class="{{n.cls}}" onClick="{{n.go}}" aria-current="{{n.cur}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg>
+<span>{{n.label}}</span>
+<sc-if value="{{n.hasBadge}}" hint-placeholder-val="{{false}}"><span class="bd">{{n.badge}}</span></sc-if>
+</button>
+</sc-for>
+</nav>
+
+<sc-if value="{{showToast}}" hint-placeholder-val="{{false}}">
+<div class="toast" role="status" aria-live="polite"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>{{toast}}</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      view: 'dashboard', more: false, toast: '',
+      ordFilter: 'all', invFilter: 'all', repPeriod: '7', pid: 'gold',
+      stock: { g100: 120, g200: 85, g500: 18, d100: 64, d200: 9, d500: 54, s100: 0, s200: 48, s500: 26 },
+      min: { g100: 40, g200: 30, g500: 25, d100: 40, d200: 30, d500: 25, s100: 40, s200: 30, s500: 25 },
+      price: { g100: 105, g200: 200, g500: 480, d100: 115, d200: 215, d500: 520, s100: 55, s200: 105, s500: 250 },
+      active: { gold: true, diamond: true, silver: true },
+      minDefault: 30,
+      log: [
+        { text: 'Mughal Silver ১০০ গ্রাম — স্টক শেষ (অর্ডার MT-26-000121)', time: 'আজ, ০৯:১৮' },
+        { text: 'Mughal Gold ৫০০ গ্রাম — স্টক আউট −২ (অর্ডার)', time: 'গতকাল, ১৯:৩০' },
+        { text: 'Mughal Diamond ৫০০ গ্রাম — স্টক ইন +৫০', time: 'গতকাল, ১১:০২' },
+        { text: 'Mughal Gold ১০০ গ্রাম — স্টক ইন +১০০', time: '২৮ নভ, ১৬:৪০' }
+      ],
+      orders: [
+        { id: 'MT-26-000128', date: 'আজ, ১১:৪২', customer: 'রাকিব হাসান', district: 'চট্টগ্রাম', phone: '০১৭১১-২২৩৩৪৪', items: 'Gold ৫০০ গ্রাম ×১ · Diamond ২০০ গ্রাম ×২', total: 910, pay: 'cod', status: 'pending', courier: '', track: '' },
+        { id: 'MT-26-000127', date: 'আজ, ১০:১৫', customer: 'ফারজানা আক্তার', district: 'ঢাকা', phone: '০১৮১২-৫৫৬৬৭৭', items: 'Diamond ৫০০ গ্রাম ×২', total: 1140, pay: 'bkash', status: 'confirmed', courier: '', track: '' },
+        { id: 'MT-26-000126', date: 'আজ, ০৯:৫০', customer: 'সাইফুল ইসলাম', district: 'সিলেট', phone: '০১৯১৩-৮৮৯৯০০', items: 'Silver ৫০০ গ্রাম ×৪', total: 1130, pay: 'cod', status: 'shipped', courier: 'Steadfast', track: 'SF-84721936' },
+        { id: 'MT-26-000125', date: 'গতকাল, ১৮:২০', customer: 'মোঃ ইমরান', district: 'চট্টগ্রাম', phone: '০১৫৫৫-১২১২১২', items: 'Gold ২০০ গ্রাম ×৩', total: 660, pay: 'nagad', status: 'delivered', courier: 'Steadfast', track: 'SF-84719204' },
+        { id: 'MT-26-000124', date: 'গতকাল, ১৬:০৫', customer: 'নুসরাত জাহান', district: 'খুলনা', phone: '০১৬২২-৩৪৩৪৩৪', items: 'Gold ৫০০ গ্রাম ×১ · Silver ২০০ গ্রাম ×১', total: 715, pay: 'cod', status: 'confirmed', courier: '', track: '' },
+        { id: 'MT-26-000123', date: 'গতকাল, ১৪:৩০', customer: 'তানভীর আহমেদ', district: 'রাজশাহী', phone: '০১৭৩৩-৯০৯০৯০', items: 'Diamond ১০০ গ্রাম ×৫', total: 705, pay: 'cod', status: 'shipped', courier: 'Steadfast', track: 'SF-84711558' },
+        { id: 'MT-26-000122', date: '২৮ নভ, ২০:১০', customer: 'সুমাইয়া খাতুন', district: 'ঢাকা', phone: '০১৮৮৮-৪৫৪৫৪৫', items: 'Gold ৫০০ গ্রাম ×২', total: 1060, pay: 'bkash', status: 'delivered', courier: 'Steadfast', track: 'SF-84690771' },
+        { id: 'MT-26-000121', date: '২৮ নভ, ১৭:৪৫', customer: 'আরিফ হোসেন', district: 'বরিশাল', phone: '০১৯২২-৬৭৬৭৬৭', items: 'Silver ১০০ গ্রাম ×৬', total: 460, pay: 'cod', status: 'cancelled', courier: '', track: '' }
+      ],
+      zone: { ctg: 60, dhaka: 100, out: 130 }, freeAt: 1500,
+      tog: { auto: true, cod: true, track: true, smsStock: true, twofa: false, payCod: true, payBkash: true, payNagad: true, payCard: false, nOrder: true, nStock: true, nDaily: false },
+      providerOn: { steadfast: true, pathao: false, redx: false }
+    };
+  }
+  bn(n) { return String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]); }
+  num(n) { return this.bn(Number(n).toLocaleString('en-US')); }
+  money(n) { return '৳ ' + this.num(n); }
+  flash(msg) { this.setState({ toast: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2200); }
+  go(v) { this.setState({ view: v, more: false }); }
+  variants() {
+    const meta = { gold: 'Mughal Gold', diamond: 'Mughal Diamond', silver: 'Mughal Silver' };
+    const out = [];
+    ['gold', 'diamond', 'silver'].forEach((p) => [100, 200, 500].forEach((z) => out.push({ id: p[0] + z, p, name: meta[p], size: z })));
+    return out;
+  }
+  status(id) {
+    const s = this.state.stock[id], m = this.state.min[id];
+    if (s <= 0) return { k: 'out', label: 'স্টক শেষ', cls: 'c-out', color: '#C0392B' };
+    if (s <= m) return { k: 'low', label: 'কম স্টক', cls: 'c-low', color: '#D9A520' };
+    return { k: 'ok', label: 'পর্যাপ্ত', cls: 'c-ok', color: '#0A4D3A' };
+  }
+  adjust(v, d) {
+    const st = { ...this.state.stock }; st[v.id] = Math.max(0, st[v.id] + d);
+    const log = [{ text: v.name + ' ' + this.bn(v.size) + ' গ্রাম — ' + (d > 0 ? 'স্টক ইন +' : 'স্টক আউট −') + this.bn(Math.abs(d)), time: 'এইমাত্র' }, ...this.state.log].slice(0, 6);
+    this.setState({ stock: st, log });
+  }
+  setOrder(id, patch, msg) {
+    this.setState({ orders: this.state.orders.map((o) => o.id === id ? { ...o, ...patch } : o) });
+    if (msg) this.flash(msg);
+  }
+  line(vals, W, H, padL, padR, padT, padB) {
+    const max = Math.max(...vals) * 1.1, step = (W - padL - padR) / (vals.length - 1);
+    const pts = vals.map((v, i) => ({ x: Math.round(padL + i * step), y: Math.round(H - padB - (v / max) * (H - padT - padB)) }));
+    const line = pts.map((p, i) => (i ? 'L' : 'M') + p.x + ' ' + p.y).join(' ');
+    const area = line + ' L' + pts[pts.length - 1].x + ' ' + (H - padB) + ' L' + pts[0].x + ' ' + (H - padB) + ' Z';
+    const grid = [0, 1, 2, 3].map((i) => { const y = Math.round(H - padB - (i / 3) * (H - padT - padB)); return { y, ty: y + 4, label: i === 0 ? '০' : '৳ ' + this.bn(Math.round((max * i) / 3 / 1000)) + 'K' }; });
+    return { pts, line, area, grid };
+  }
+  repData() {
+    const p = this.state.repPeriod;
+    if (p === '7') return { label: 'গত ৭ দিন', vals: [8400, 11200, 9800, 13600, 12100, 15800, 14250], labels: ['২৪', '২৫', '২৬', '২৭', '২৮', '২৯', '৩০'], orders: 142, delivered: 118, aov: 862 };
+    if (p === '30') { const v = []; for (let i = 0; i < 30; i++) v.push(Math.round(9000 + 4200 * Math.sin(i / 3.1) + (i % 7) * 380 + i * 90)); return { label: 'গত ৩০ দিন', vals: v, labels: v.map((_, i) => ((i + 1) % 5 === 0 || i === 0) ? this.bn(i + 1) : ''), orders: 612, delivered: 548, aov: 851 }; }
+    const v = [182000, 164000, 205000, 231000, 219000, 248000, 262000, 241000, 276000, 291000, 318000, 342000];
+    return { label: 'চলতি বছর', vals: v, labels: ['জান', 'ফেব', 'মার্চ', 'এপ্রি', 'মে', 'জুন', 'জুলা', 'আগ', 'সেপ্টে', 'অক্টো', 'নভে', 'ডিসে'], orders: 7340, delivered: 6712, aov: 874 };
+  }
+  renderVals() {
+    const s = this.state, bn = (n) => this.bn(n), money = (n) => this.money(n);
+    const V = this.variants();
+    const P = {
+      gold: { name: 'Mughal Gold', img: '/_blob/56696c90763bff2e399bbf92e2bbf1f4', tint: '#FBF1D4', cat: 'Premium CTC', badge: 'বেস্ট সেলার', hl: 'প্রতিদিনের চায়ে রাজকীয় স্বাদের ছোঁয়া।' },
+      diamond: { name: 'Mughal Diamond', img: '/_blob/498e3a28834c0114f2bffca5dd815b3f', tint: '#E3F1F6', cat: 'Fresh CTC Blend', badge: 'নতুন', hl: 'প্রতিটি চুমুকে সতেজতার নতুন অনুভূতি।' },
+      silver: { name: 'Mughal Silver', img: '/_blob/5da992fb2d91c3b395324741ebd98b90', tint: '#ECEEF2', cat: 'High Strength CTC', badge: 'হাই স্ট্রেংথ', hl: 'যারা গাঢ় চা ভালোবাসেন, তাদের জন্য বিশেষ আয়োজন।' }
+    };
+    const stat = V.map((v) => ({ v, st: this.status(v.id) }));
+    const alerts = stat.filter((x) => x.st.k !== 'ok');
+    const pendingN = s.orders.filter((o) => o.status === 'pending').length;
+    const IC = { dash: 'M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z', ord: 'M6 2h12l2 5v13a2 2 0 01-2 2H6a2 2 0 01-2-2V7zM4 7h16M9 11a3 3 0 006 0', prod: 'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8', inv: 'M3 9l9-6 9 6v11H3zM8 20v-7h8v7M8 16h8', rep: 'M4 20V10M10 20V4M16 20v-8M22 20H2', cour: 'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z', set: 'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4', usr: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6', more: 'M5 12h.01M12 12h.01M19 12h.01', cash: 'M3 6h18v12H3zM12 15a3 3 0 100-6 3 3 0 000 6z', warn: 'M12 3l10 18H2zM12 10v5M12 18h.01', clock: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2', box: 'M21 8l-9-5-9 5v8l9 5 9-5z', up: 'M3 17l6-6 4 4 8-8M15 7h6v6' };
+    const navDefs = [
+      { k: 'dashboard', label: 'ড্যাশবোর্ড', d: IC.dash }, { k: 'orders', label: 'অর্ডার', d: IC.ord, badge: pendingN },
+      { k: 'products', label: 'প্রোডাক্ট ম্যানেজমেন্ট', d: IC.prod }, { k: 'inventory', label: 'ইনভেন্টরি', d: IC.inv, badge: alerts.length },
+      { k: 'reports', label: 'রিপোর্ট', d: IC.rep }, { k: 'courier', label: 'কুরিয়ার ইন্টিগ্রেশন', d: IC.cour },
+      { k: 'settings', label: 'সেটিংস', d: IC.set }, { k: 'profile', label: 'প্রোফাইল', d: IC.usr }
+    ];
+    const nav = navDefs.map((n) => ({ ...n, cls: s.view === n.k ? 'on' : '', cur: s.view === n.k ? 'page' : 'false', hasBadge: !!n.badge, badge: bn(n.badge || 0), go: () => this.go(n.k) }));
+    const tabKeys = ['dashboard', 'orders', 'products', 'inventory'];
+    const tabLabels = { dashboard: 'ড্যাশবোর্ড', orders: 'অর্ডার', products: 'প্রোডাক্ট', inventory: 'ইনভেন্টরি' };
+    const moreKeys = ['reports', 'courier', 'settings', 'profile'];
+    const tabNav = tabKeys.map((k) => { const n = nav.find((x) => x.k === k); return { ...n, label: tabLabels[k], cls: s.view === k ? 'on' : '' }; })
+      .concat([{ k: 'more', label: 'আরও', d: IC.more, cls: (s.more || moreKeys.includes(s.view)) ? 'on' : '', cur: 'false', hasBadge: false, badge: '', go: () => this.setState({ more: !this.state.more }) }]);
+    const moreNav = moreKeys.map((k) => nav.find((x) => x.k === k));
+    const titles = { dashboard: ['ড্যাশবোর্ড', 'আজ ৩০ নভেম্বর ২০২৬ — আপনার ব্যবসার এক নজর'], orders: ['অর্ডার ম্যানেজমেন্ট', 'অর্ডার কনফার্ম করুন ও কুরিয়ারে পাঠান'], products: ['প্রোডাক্ট ম্যানেজমেন্ট', 'প্রোডাক্ট, দাম ও প্যাক সাইজ সম্পাদনা'], inventory: ['ইনভেন্টরি', 'স্টক ট্র্যাক করুন, লো-স্টকে সতর্কতা পান'], reports: ['রিপোর্ট', 'বিক্রি, প্রোডাক্ট ও এলাকাভিত্তিক বিশ্লেষণ'], courier: ['কুরিয়ার ইন্টিগ্রেশন', 'Steadfast (Packzy) ও অন্যান্য কুরিয়ার সংযোগ'], settings: ['সেটিংস', 'স্টোর, ডেলিভারি, পেমেন্ট ও নোটিফিকেশন'], profile: ['প্রোফাইল', 'আপনার অ্যাকাউন্ট ও নিরাপত্তা'] };
+    const alertSummary = alerts.map((a) => a.v.name.replace('Mughal ', '') + ' ' + bn(a.v.size) + 'g (' + bn(s.stock[a.v.id]) + ')').join(' · ');
+    const tgc = (k) => s.tog[k] ? 'on' : '';
+    const flip = (k, msg) => () => { this.setState({ tog: { ...this.state.tog, [k]: !this.state.tog[k] } }); if (msg) this.flash(msg); };
+
+    /* ---- dashboard ---- */
+    const week = [8400, 11200, 9800, 13600, 12100, 15800, 14250];
+    const ch = this.line(week, 640, 290, 52, 18, 16, 28);
+    const dayL = ['২৪ নভ', '২৫', '২৬', '২৭', '২৮', '২৯', '৩০'];
+    const chart = { ...ch, pts: ch.pts.map((p, i) => ({ ...p, label: dayL[i] })) };
+    const kpis = [
+      { label: 'আজকের অর্ডার', value: bn(24), note: '▲ গতকালের চেয়ে ১২% বেশি', noteStyle: 'color:#0A4D3A', d: IC.ord, icStyle: 'background:#E3EEFB;color:#1B4F9C' },
+      { label: 'আজকের বিক্রি', value: money(14250), note: '▲ ৮.৫% বৃদ্ধি', noteStyle: 'color:#0A4D3A', d: IC.cash, icStyle: 'background:#E3F3EA;color:#0A4D3A' },
+      { label: 'পেন্ডিং অর্ডার', value: bn(pendingN), note: 'কনফার্মের অপেক্ষায়', noteStyle: 'color:#8A6200', d: IC.clock, icStyle: 'background:#FBF1D4;color:#8A6200' },
+      { label: 'লো-স্টক আইটেম', value: bn(alerts.length), note: alerts.length ? 'রিস্টক দরকার' : 'সব ঠিক আছে', noteStyle: alerts.length ? 'color:#B42318' : 'color:#0A4D3A', d: IC.warn, icStyle: 'background:#FDE8E6;color:#B42318' }
+    ];
+    const alertTop = alerts.slice(0, 4).map((a) => ({ name: a.v.name, size: bn(a.v.size) + ' গ্রাম', stock: bn(s.stock[a.v.id]), min: bn(s.min[a.v.id]), chip: a.st.label, chipCls: a.st.cls, barStyle: 'width:' + Math.min(100, Math.round((s.stock[a.v.id] / (s.min[a.v.id] * 2)) * 100)) + '%;background:' + a.st.color, restock: () => { this.adjust(a.v, 50); this.flash(a.v.name + ' ' + bn(a.v.size) + ' গ্রামে +৫০ স্টক যোগ হয়েছে'); } }));
+    const stMap = { pending: ['c-low', 'পেন্ডিং'], confirmed: ['c-info', 'কনফার্মড'], shipped: ['c-gold', 'শিপড'], delivered: ['c-ok', 'ডেলিভারড'], cancelled: ['c-out', 'বাতিল'] };
+    const payMap = { cod: ['c-mute', 'COD'], bkash: ['c-out', 'bKash'], nagad: ['c-low', 'নগদ'], card: ['c-info', 'কার্ড'] };
+    const mapOrder = (o) => ({ ...o, total: money(o.total), stCls: stMap[o.status][0], stLabel: stMap[o.status][1], payCls: payMap[o.pay][0], pay: payMap[o.pay][1],
+      canConfirm: o.status === 'pending', canSend: o.status === 'confirmed' && !o.courier, hasCourier: !!o.courier,
+      confirm: () => this.setOrder(o.id, { status: 'confirmed' }, o.id + ' কনফার্ম হয়েছে'),
+      send: () => this.setOrder(o.id, { status: 'shipped', courier: 'Steadfast', track: 'SF-8' + String(4700000 + Math.floor(Math.random() * 99999)) }, o.id + ' Steadfast-এ পাঠানো হয়েছে') });
+    const recentOrders = s.orders.slice(0, 5).map(mapOrder);
+    const donut = [{ name: 'Mughal Gold', pct: 46, color: '#D9A520' }, { name: 'Mughal Diamond', pct: 34, color: '#1E6FA8' }, { name: 'Mughal Silver', pct: 20, color: '#8892AE' }];
+    let acc = 0; const circ = 251.3;
+    const donutV = donut.map((d) => { const len = (d.pct / 100) * circ, o = { name: d.name, pct: bn(d.pct) + '%', color: d.color, dash: len.toFixed(1) + ' ' + (circ - len).toFixed(1), off: (-acc).toFixed(1) }; acc += len; return o; });
+
+    /* ---- orders ---- */
+    const ordTabDefs = [['all', 'সব'], ['pending', 'পেন্ডিং'], ['confirmed', 'কনফার্মড'], ['shipped', 'শিপড'], ['delivered', 'ডেলিভারড'], ['cancelled', 'বাতিল']];
+    const ordTabs = ordTabDefs.map(([k, l]) => ({ label: l, n: bn(k === 'all' ? s.orders.length : s.orders.filter((o) => o.status === k).length), cls: s.ordFilter === k ? 'on' : '', pick: () => this.setState({ ordFilter: k }) }));
+    const orderRows = s.orders.filter((o) => s.ordFilter === 'all' || o.status === s.ordFilter).map(mapOrder);
+
+    /* ---- products ---- */
+    const sums = (p) => V.filter((v) => v.p === p);
+    const prodRows = ['gold', 'diamond', 'silver'].map((p) => { const vs = sums(p), prices = vs.map((v) => s.price[v.id]); return { name: P[p].name, img: P[p].img, tint: 'background:' + P[p].tint, cat: P[p].cat, range: money(Math.min(...prices)) + ' – ' + money(Math.max(...prices)), stock: bn(vs.reduce((a, v) => a + s.stock[v.id], 0)), stCls: s.active[p] ? 'c-ok' : 'c-mute', stLabel: s.active[p] ? 'সক্রিয়' : 'নিষ্ক্রিয়', cls: s.pid === p ? 'on' : '', pick: () => this.setState({ pid: p }) }; });
+    const e = P[s.pid];
+    const ed = { name: e.name, img: e.img, tint: 'background:' + e.tint, hl: e.hl, badge: e.badge, cat: e.cat, stLabel: s.active[s.pid] ? 'সক্রিয়' : 'নিষ্ক্রিয়', tgCls: s.active[s.pid] ? 'on' : '', pressed: s.active[s.pid] ? 'true' : 'false',
+      toggle: () => this.setState({ active: { ...this.state.active, [this.state.pid]: !this.state.active[this.state.pid] } }),
+      variants: sums(s.pid).map((v) => { const st = this.status(v.id); return { size: bn(v.size) + ' গ্রাম', stock: bn(s.stock[v.id]), chip: st.label, chipCls: st.cls, price: money(s.price[v.id]), dec: () => this.setState({ price: { ...this.state.price, [v.id]: Math.max(5, this.state.price[v.id] - 5) } }), inc: () => this.setState({ price: { ...this.state.price, [v.id]: this.state.price[v.id] + 5 } }) }; }) };
+
+    /* ---- inventory ---- */
+    const totalUnits = V.reduce((a, v) => a + s.stock[v.id], 0);
+    const stockValue = V.reduce((a, v) => a + s.stock[v.id] * s.price[v.id], 0);
+    const invKpis = [
+      { label: 'মোট স্টক (প্যাক)', value: bn(totalUnits), note: '৯টি ভ্যারিয়েন্ট', noteStyle: 'color:#6B7494', d: IC.box, icStyle: 'background:#E3EEFB;color:#1B4F9C' },
+      { label: 'কম স্টক', value: bn(stat.filter((x) => x.st.k === 'low').length), note: 'ন্যূনতমের নিচে', noteStyle: 'color:#8A6200', d: IC.warn, icStyle: 'background:#FBF1D4;color:#8A6200' },
+      { label: 'স্টক শেষ', value: bn(stat.filter((x) => x.st.k === 'out').length), note: 'এখনই রিস্টক করুন', noteStyle: 'color:#B42318', d: IC.warn, icStyle: 'background:#FDE8E6;color:#B42318' },
+      { label: 'স্টকের মূল্য', value: money(stockValue), note: 'বিক্রয়মূল্য হিসাবে', noteStyle: 'color:#6B7494', d: IC.cash, icStyle: 'background:#E3F3EA;color:#0A4D3A' }
+    ];
+    const invTabs = [['all', 'সব'], ['low', 'কম স্টক'], ['out', 'শেষ']].map(([k, l]) => ({ label: l, cls: s.invFilter === k ? 'on' : '', pick: () => this.setState({ invFilter: k }) }));
+    const invRows = stat.filter((x) => s.invFilter === 'all' || x.st.k === s.invFilter).map((x) => ({ name: x.v.name, size: bn(x.v.size) + ' গ্রাম', sku: 'MT-' + x.v.p.slice(0, 1).toUpperCase() + bn(x.v.size), stock: bn(s.stock[x.v.id]), min: bn(s.min[x.v.id]), chip: x.st.label, chipCls: x.st.cls,
+      barStyle: 'width:' + Math.min(100, Math.round((s.stock[x.v.id] / (s.min[x.v.id] * 2)) * 100)) + '%;background:' + x.st.color,
+      out: () => this.adjust(x.v, -10), in10: () => this.adjust(x.v, 10), in50: () => { this.adjust(x.v, 50); this.flash(x.v.name + ' ' + bn(x.v.size) + ' গ্রামে +৫০ যোগ হয়েছে'); } }));
+
+    /* ---- reports ---- */
+    const R = this.repData(), total = R.vals.reduce((a, b) => a + b, 0), maxV = Math.max(...R.vals) * 1.1, BW = 634, n = R.vals.length, gap = n > 14 ? 3 : 14, bw = Math.floor((BW - gap * (n - 1)) / n);
+    const rep = { grid: [0, 1, 2, 3].map((i) => { const y = Math.round(220 - (i / 3) * 190); return { y, ty: y + 4, label: i === 0 ? '০' : '৳ ' + bn(Math.round((maxV * i) / 3 / 1000)) + 'K' }; }),
+      bars: R.vals.map((v, i) => { const h = Math.round((v / maxV) * 190); return { x: 56 + i * (bw + gap), y: 220 - h, w: bw, h, cx: 56 + i * (bw + gap) + bw / 2, label: R.labels[i], fill: i === n - 1 ? '#D9A520' : '#0B1E4A' }; }) };
+    const repKpis = [
+      { label: 'মোট বিক্রি', value: money(total), note: '▲ আগের সময়ের চেয়ে ১৪%', noteStyle: 'color:#0A4D3A', d: IC.cash, icStyle: 'background:#E3F3EA;color:#0A4D3A' },
+      { label: 'মোট অর্ডার', value: bn(R.orders), note: bn(R.delivered) + 'টি ডেলিভারড', noteStyle: 'color:#6B7494', d: IC.ord, icStyle: 'background:#E3EEFB;color:#1B4F9C' },
+      { label: 'গড় অর্ডার মূল্য', value: money(R.aov), note: 'প্রতি অর্ডারে', noteStyle: 'color:#6B7494', d: IC.up, icStyle: 'background:#FBF1D4;color:#8A6200' },
+      { label: 'ডেলিভারি সাফল্য', value: bn(Math.round((R.delivered / R.orders) * 100)) + '%', note: 'রিটার্ন কম রাখুন', noteStyle: 'color:#0A4D3A', d: IC.cour, icStyle: 'background:#E3F3EA;color:#0A4D3A' }
+    ];
+    const repTabs = [['7', '৭ দিন'], ['30', '৩০ দিন'], ['365', 'চলতি বছর']].map(([k, l]) => ({ label: l, cls: s.repPeriod === k ? 'on' : '', pick: () => this.setState({ repPeriod: k }) }));
+    const share = [['Mughal Gold', 0.46, '#D9A520'], ['Mughal Diamond', 0.34, '#1E6FA8'], ['Mughal Silver', 0.2, '#8892AE']];
+    const topProducts = share.map(([nm, f, c]) => ({ name: nm, amount: money(Math.round(total * f)), units: bn(Math.round((R.orders * 1.6) * f)), barStyle: 'width:' + Math.round(f * 100 / 0.46 * 0.9) + '%;background:' + c }));
+    const zoneSplit = [['চট্টগ্রাম শহর', 48, '#0B1E4A'], ['ঢাকা', 27, '#D9A520'], ['সারা দেশ (অন্যান্য)', 25, '#0A4D3A']].map(([nm, p, c]) => ({ name: nm, pct: bn(p) + '%', barStyle: 'width:' + p + '%;background:' + c }));
+    const paySplit = [['COD', 71], ['bKash', 19], ['নগদ', 10]].map(([nm, p]) => ({ name: nm, pct: bn(p) + '%' }));
+    const repRows = [[ '৩০ নভ', 24, 14250, 19 ], [ '২৯ নভ', 21, 15800, 18 ], [ '২৮ নভ', 17, 12100, 15 ], [ '২৭ নভ', 19, 13600, 16 ], [ '২৬ নভ', 14, 9800, 12 ], [ '২৫ নভ', 16, 11200, 14 ], [ '২৪ নভ', 12, 8400, 10 ]].map(([d, o, sa, dl]) => ({ date: d, orders: bn(o), sales: money(sa), delivered: bn(dl) }));
+
+    /* ---- courier ---- */
+    const provDefs = [['steadfast', 'Steadfast (Packzy)', 'S', 'সারা দেশে ডেলিভারি ও COD', 'background:#0B1E4A;color:#F2CF63'], ['pathao', 'Pathao Courier', 'P', 'ঢাকা ও বড় শহর', 'background:#FDE8E6;color:#B42318'], ['redx', 'RedX', 'R', 'হোম ডেলিভারি নেটওয়ার্ক', 'background:#E3EEFB;color:#1B4F9C']];
+    const providers = provDefs.map(([k, nm, l, note, ls]) => { const on = s.providerOn[k]; return { name: nm, letter: l, note, logoStyle: ls, on, chip: on ? 'সংযুক্ত' : 'সংযুক্ত নয়', chipCls: on ? 'c-ok' : 'c-mute', btnLabel: on ? 'ডিসকানেক্ট' : 'কানেক্ট করুন', btnCls: on ? '' : 'pri', cardStyle: on ? 'border:2px solid #0A4D3A' : '',
+      toggle: () => { this.setState({ providerOn: { ...this.state.providerOn, [k]: !this.state.providerOn[k] } }); this.flash(on ? nm + ' ডিসকানেক্ট হয়েছে' : nm + ' সংযুক্ত হয়েছে'); }, test: () => this.flash(nm + ' — সংযোগ সফল ✓') }; });
+    const courierKpis = [
+      { label: 'অ্যাকাউন্ট ব্যালেন্স', value: money(4250), note: 'Steadfast', noteStyle: 'color:#6B7494' }, { label: 'ডেলিভারি সাফল্য', value: bn(92) + '%', note: '▲ ২% বৃদ্ধি', noteStyle: 'color:#0A4D3A' },
+      { label: 'পথে আছে', value: bn(14), note: 'কনসাইনমেন্ট', noteStyle: 'color:#6B7494' }, { label: 'রিটার্ন', value: bn(3), note: 'এ মাসে', noteStyle: 'color:#B42318' }
+    ];
+    const cStat = { transit: ['c-info', 'পথে আছে'], delivered: ['c-ok', 'ডেলিভারড'], returned: ['c-out', 'রিটার্ন'], pending: ['c-low', 'পিকআপ বাকি'] };
+    const consignments = [['SF-84721936', 'MT-26-000126', 'transit', 1130, '৩০ নভ'], ['SF-84719204', 'MT-26-000125', 'delivered', 0, '২৯ নভ'], ['SF-84711558', 'MT-26-000123', 'transit', 705, '২৯ নভ'], ['SF-84690771', 'MT-26-000122', 'delivered', 0, '২৮ নভ'], ['SF-84688120', 'MT-26-000119', 'returned', 540, '২৭ নভ'], ['SF-84672044', 'MT-26-000117', 'pending', 880, '২৭ নভ']].map(([t, o, st, cod, d]) => ({ track: t, order: o, cls: cStat[st][0], status: cStat[st][1], cod: cod ? money(cod) : 'পরিশোধিত', date: d }));
+
+    /* ---- settings ---- */
+    const zl = { ctg: 'চট্টগ্রাম শহর', dhaka: 'ঢাকা', out: 'সারা দেশ (অন্যান্য)' };
+    const zoneSet = ['ctg', 'dhaka', 'out'].map((k) => ({ label: zl[k], fee: money(s.zone[k]), dec: () => this.setState({ zone: { ...this.state.zone, [k]: Math.max(0, this.state.zone[k] - 10) } }), inc: () => this.setState({ zone: { ...this.state.zone, [k]: this.state.zone[k] + 10 } }) }));
+    const mkT = (k, label, note) => ({ label, note, cls: tgc(k), pressed: s.tog[k] ? 'true' : 'false', toggle: flip(k) });
+    const paySet = [mkT('payCod', 'ক্যাশ অন ডেলিভারি', 'সব অর্ডারে চালু'), mkT('payBkash', 'বিকাশ (ম্যানুয়াল TrxID)', 'মার্চেন্ট নম্বর সেটিংসে দিন'), mkT('payNagad', 'নগদ (ম্যানুয়াল TrxID)', 'মার্চেন্ট নম্বর সেটিংসে দিন'), mkT('payCard', 'কার্ড পেমেন্ট', 'গেটওয়ে যুক্ত হলে চালু করুন (ফেজ ২)')];
+    const notifSet = [mkT('nOrder', 'নতুন অর্ডারের নোটিফিকেশন', 'ইমেইল ও ড্যাশবোর্ড বেল'), mkT('nStock', 'লো-স্টক সতর্কতা', 'ন্যূনতম স্টকের নিচে নামলে'), mkT('nDaily', 'দৈনিক বিক্রির সারাংশ', 'প্রতিদিন রাত ১০টায় ইমেইল')];
+    const users = [{ init: 'MA', name: 'Mughal Admin', email: 'admin@mughaltea.com', role: 'মালিক', cls: 'c-gold', avStyle: 'width:38px;height:38px;line-height:38px;font-size:14px' }, { init: 'ST', name: 'স্টাফ — অর্ডার ডেস্ক', email: 'orders@mughaltea.com', role: 'স্টাফ', cls: 'c-info', avStyle: 'width:38px;height:38px;line-height:38px;font-size:14px;background:#E3EEFB;color:#1B4F9C' }];
+    const sessions = [{ device: 'Chrome · Windows', place: 'চট্টগ্রাম', time: 'এখন সক্রিয়', label: 'এই ডিভাইস', cls: 'c-ok' }, { device: 'Safari · iPhone', place: 'চট্টগ্রাম', time: 'গতকাল, ২১:১০', label: 'সাইন আউট', cls: 'c-mute' }, { device: 'Chrome · Android', place: 'ঢাকা', time: '২৭ নভ, ১৪:৩২', label: 'সাইন আউট', cls: 'c-mute' }];
+
+    return {
+      nav, tabNav, moreNav, pageTitle: titles[s.view][0], pageSub: titles[s.view][1],
+      isDash: s.view === 'dashboard', isOrders: s.view === 'orders', isProducts: s.view === 'products', isInv: s.view === 'inventory', isReports: s.view === 'reports', isCourier: s.view === 'courier', isSettings: s.view === 'settings', isProfile: s.view === 'profile',
+      moreOpen: s.more, closeMore: () => this.setState({ more: false }),
+      goProfile: () => this.go('profile'), goInventory: () => this.go('inventory'), goInventoryLow: () => { this.setState({ invFilter: 'all' }); this.go('inventory'); }, goOrders: () => this.go('orders'), goCourier: () => this.go('courier'),
+      hasAlerts: alerts.length > 0, noAlerts: alerts.length === 0, alertCountBn: bn(alerts.length), alertSummary,
+      kpis, chart, weekTotal: money(week.reduce((a, b) => a + b, 0)), alertTop, recentOrders, donut: donutV,
+      courierMini: [{ v: bn(14), l: 'পথে আছে' }, { v: bn(118), l: 'ডেলিভারড' }, { v: bn(3), l: 'রিটার্ন' }],
+      ordTabs, orderRows,
+      prodRows, ed, toastNew: () => this.flash('নতুন প্রোডাক্ট ফর্ম — ব্যাকএন্ড যুক্ত হলে চালু হবে'), saveProduct: () => this.flash(P[s.pid].name + ' সংরক্ষিত হয়েছে'),
+      invKpis, invTabs, invRows, restockAll: () => { const st = { ...this.state.stock }; alerts.forEach((a) => { st[a.v.id] += 50; }); this.setState({ stock: st }); this.flash('সবগুলো কম-স্টক আইটেমে +৫০ যোগ হয়েছে'); },
+      minDefault: bn(s.minDefault), minDec: () => this.setState({ minDefault: Math.max(5, this.state.minDefault - 5) }), minInc: () => this.setState({ minDefault: this.state.minDefault + 5 }),
+      tgSmsStock: tgc('smsStock'), prSmsStock: s.tog.smsStock ? 'true' : 'false', togSmsStock: flip('smsStock'), log: s.log,
+      repTabs, repKpis, repLabel: R.label, rep, topProducts, zoneSplit, paySplit, repRows, toastCsv: () => this.flash('CSV ফাইল তৈরি হয়েছে'), toastPdf: () => this.flash('PDF রিপোর্ট তৈরি হচ্ছে…'),
+      providers, courierKpis, consignments,
+      tgAuto: tgc('auto'), prAuto: s.tog.auto ? 'true' : 'false', togAuto: flip('auto'), tgCod: tgc('cod'), prCod: s.tog.cod ? 'true' : 'false', togCod: flip('cod'), tgTrack: tgc('track'), prTrack: s.tog.track ? 'true' : 'false', togTrack: flip('track'),
+      saveCourier: () => this.flash('কুরিয়ার সেটিংস সংরক্ষিত হয়েছে'), testSteadfast: () => this.flash('Steadfast — সংযোগ সফল ✓'),
+      zoneSet, freeAt: money(s.freeAt), freeDec: () => this.setState({ freeAt: Math.max(500, this.state.freeAt - 100) }), freeInc: () => this.setState({ freeAt: this.state.freeAt + 100 }),
+      paySet, notifSet, users, toastInvite: () => this.flash('আমন্ত্রণ লিংক ইমেইলে পাঠানো হয়েছে'), saveSettings: () => this.flash('সেটিংস সংরক্ষিত হয়েছে'),
+      processed: bn(1284), sessions, tg2fa: tgc('twofa'), pr2fa: s.tog.twofa ? 'true' : 'false', tog2fa: flip('twofa', '২FA সেটিং আপডেট হয়েছে'),
+      saveProfile: () => this.flash('প্রোফাইল সংরক্ষিত হয়েছে'), savePass: () => this.flash('পাসওয়ার্ড আপডেট হয়েছে'), toastLogout: () => this.flash('লগ আউট (ডেমো)'),
+      showToast: !!s.toast, toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

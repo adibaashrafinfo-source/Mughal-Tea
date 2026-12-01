@@ -1,13 +1,20 @@
+import { Helmet } from 'react-helmet-async'
 import { Route, Routes } from 'react-router-dom'
 import { AdminAuthProvider, useAdminAuth } from '@/admin/AdminAuthContext'
-import AdminLayout from '@/admin/components/AdminLayout'
+import { AdminLocaleProvider } from '@/admin/i18n/AdminLocaleContext'
+import { ToastProvider } from '@/admin/components/Toast'
+import AdminShell from '@/admin/components/AdminShell'
 import Login from '@/admin/pages/Login'
 import Dashboard from '@/admin/pages/Dashboard'
 import Orders from '@/admin/pages/Orders'
 import OrderDetail from '@/admin/pages/OrderDetail'
 import Products from '@/admin/pages/Products'
-import Zones from '@/admin/pages/Zones'
-import BlockedPhones from '@/admin/pages/BlockedPhones'
+import Inventory from '@/admin/pages/Inventory'
+import Reports from '@/admin/pages/Reports'
+import Courier from '@/admin/pages/Courier'
+import Settings from '@/admin/pages/Settings'
+import Profile from '@/admin/pages/Profile'
+import './admin.css'
 
 function AdminGate() {
   const { admin, loading } = useAdminAuth()
@@ -21,23 +28,35 @@ function AdminGate() {
   }
 
   return (
-    <AdminLayout>
+    <AdminShell>
       <Routes>
         <Route path="/" element={<Dashboard />} />
         <Route path="orders" element={<Orders />} />
         <Route path="orders/:id" element={<OrderDetail />} />
         <Route path="products" element={<Products />} />
-        <Route path="zones" element={<Zones />} />
-        <Route path="blocked-phones" element={<BlockedPhones />} />
+        <Route path="inventory" element={<Inventory />} />
+        <Route path="reports" element={<Reports />} />
+        <Route path="courier" element={<Courier />} />
+        <Route path="settings" element={<Settings />} />
+        <Route path="profile" element={<Profile />} />
       </Routes>
-    </AdminLayout>
+    </AdminShell>
   )
 }
 
 export default function AdminApp() {
   return (
-    <AdminAuthProvider>
-      <AdminGate />
-    </AdminAuthProvider>
+    <>
+      <Helmet>
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
+      <AdminLocaleProvider>
+        <ToastProvider>
+          <AdminAuthProvider>
+            <AdminGate />
+          </AdminAuthProvider>
+        </ToastProvider>
+      </AdminLocaleProvider>
+    </>
   )
 }
