@@ -197,7 +197,7 @@ const orders: MockOrder[] = orderSeeds.map((seed) => {
   const subtotal = sumLines(seed.lines)
   const delivery = zoneFee(seed.zoneId)
   const createdAt = hoursAgo(seed.hoursAgo)
-  const statusLog = [{ id: seed.id * 10, status: 'pending', note: null, admin_id: null, created_at: createdAt }]
+  const statusLog: MockOrder['statusLog'] = [{ id: seed.id * 10, status: 'pending', note: null, admin_id: null, created_at: createdAt }]
   if (seed.status !== 'pending') {
     statusLog.push({ id: seed.id * 10 + 1, status: seed.status, note: seed.courierRef ? `Steadfast — ${seed.courierRef}` : null, admin_id: 1, created_at: createdAt })
   }
@@ -315,17 +315,16 @@ const courierConfig = {
   trackingSms: true,
 }
 
-const profile = {
+const profile: { id: number; email: string; name: string; phone: string | null; role: 'owner' | 'staff'; twoFactorEnabled: boolean; createdAt: string } = {
   id: 1,
   email: 'admin@mughaltea.com',
   name: 'Mughal Admin',
   phone: '01322551100',
-  role: 'owner' as const,
+  role: 'owner',
   twoFactorEnabled: false,
   createdAt: hoursAgo(24 * 30 * 14),
 }
 
-let sessionSeq = 3
 const sessions = [
   { id: 1, deviceLabel: 'Chrome · Windows', ipAddress: '103.x.x.x', createdAt: hoursAgo(0), revoked: false, isCurrent: true },
   { id: 2, deviceLabel: 'Safari · iPhone', ipAddress: '103.x.x.x', createdAt: hoursAgo(28), revoked: true, isCurrent: false },
@@ -529,7 +528,7 @@ export const mockStore = {
     const courier = {
       inTransit: consignments.filter((c) => c.status === 'in_transit').length,
       delivered: consignments.filter((c) => c.status === 'delivered').length,
-      returned: consignments.filter((c) => c.status === 'returned').length,
+      returned: 0,
     }
 
     return {
