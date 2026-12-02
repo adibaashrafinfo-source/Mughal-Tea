@@ -10,6 +10,7 @@ import { calcDelivery } from '@/lib/money'
 import { usePricing } from '@/data/PricingContext'
 import { USE_MOCK, submitOrder } from '@/lib/api'
 import { CloseIcon } from '@/components/WhatsAppIcon'
+import OrderSuccessModal from '@/components/OrderSuccessModal'
 
 type CheckoutCopy = {
   eyebrow: Localized
@@ -194,28 +195,9 @@ export default function CheckoutSection() {
           <p style={{ fontSize: 18, color: '#5B6784', margin: '12px 0 0' }}>{t(copy.sub)}</p>
         </div>
 
-        {orderNo ? (
-          <div style={{ maxWidth: 560, margin: '48px auto 0', background: '#fff', borderRadius: 28, padding: 48, border: '1px solid #EDE5CC', textAlign: 'center' }}>
-            <span style={{ display: 'inline-flex', width: 64, height: 64, borderRadius: '50%', background: '#0B1E4A', alignItems: 'center', justifyContent: 'center' }}>
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F2CF63" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12l5 5 9-10" />
-              </svg>
-            </span>
-            <h3 style={{ fontFamily: "'Noto Serif Bengali',serif", fontWeight: 800, fontSize: 28, margin: '20px 0 0', color: '#0B1E4A' }}>{t(copy.success.title)}</h3>
-            <p style={{ fontSize: 16, color: '#5B6784', margin: '10px 0 0' }}>{t(copy.success.text)}</p>
-            <p style={{ fontSize: 18, fontWeight: 700, color: '#0B1E4A', margin: '18px 0 0' }}>
-              {t(copy.success.orderNo)}: <span style={{ color: '#8A6200' }}>{orderNo}</span>
-            </p>
-            <button
-              type="button"
-              onClick={handleOrderMore}
-              style={{ marginTop: 24, minHeight: 52, padding: '0 32px', borderRadius: 14, border: 0, background: '#D9A520', color: '#0B1E4A', fontWeight: 700, fontSize: 16, cursor: 'pointer' }}
-            >
-              {t(copy.success.again)}
-            </button>
-          </div>
-        ) : (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 28, marginTop: 48, alignItems: 'flex-start' }}>
+        {orderNo && <OrderSuccessModal orderNo={orderNo} onClose={handleOrderMore} />}
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 28, marginTop: 48, alignItems: 'flex-start' }}>
             <form
               onSubmit={handleSubmit}
               noValidate
@@ -489,8 +471,7 @@ export default function CheckoutSection() {
                 </>
               )}
             </aside>
-          </div>
-        )}
+        </div>
       </div>
     </section>
   )
