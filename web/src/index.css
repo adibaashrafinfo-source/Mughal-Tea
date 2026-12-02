@@ -447,6 +447,24 @@ a.nav:hover {
   }
 }
 
+@media (max-width: 640px) {
+  .mt-footer-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    row-gap: 32px;
+  }
+
+  .mt-footer-brand-col,
+  .mt-footer-contact-col {
+    grid-column: 1 / -1;
+  }
+
+  .mt-footer-link-col {
+    min-width: 0;
+  }
+}
+
 @media print {
   .no-print {
     display: none !important;

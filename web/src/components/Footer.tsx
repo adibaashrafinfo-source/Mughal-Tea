@@ -17,8 +17,11 @@ export default function Footer({ compact = false }: FooterProps) {
 
   return (
     <footer style={{ background: '#07142F', color: '#C9D2EA', padding: compact ? '56px 24px 26px' : '72px 24px 28px' }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', flexWrap: 'wrap', gap: compact ? 32 : 40, justifyContent: compact ? 'space-between' : undefined, alignItems: compact ? 'flex-start' : undefined }}>
-        <div style={{ flex: '1 1 300px', minWidth: 0 }}>
+      <div
+        className={compact ? undefined : 'mt-footer-grid'}
+        style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', flexWrap: 'wrap', gap: compact ? 32 : 40, justifyContent: compact ? 'space-between' : undefined, alignItems: compact ? 'flex-start' : undefined }}
+      >
+        <div className={compact ? undefined : 'mt-footer-brand-col'} style={{ flex: '1 1 300px', minWidth: 0 }}>
           <Link to="/">
             <img
               src={brand.logo}
@@ -32,7 +35,7 @@ export default function Footer({ compact = false }: FooterProps) {
         </div>
 
         {!compact && (
-          <div style={{ flex: '1 1 180px', minWidth: 0 }}>
+          <div className="mt-footer-link-col" style={{ flex: '1 1 180px', minWidth: 0 }}>
             <p style={{ color: '#F2CF63', fontSize: 17, fontWeight: 700, margin: '0 0 16px' }}>{t(content.footer.quickLinks as { bn: string; en: string })}</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 16 }}>
               {(content.nav.landing as { href: string; label: { bn: string; en: string } }[]).map((item) => (
@@ -44,7 +47,7 @@ export default function Footer({ compact = false }: FooterProps) {
           </div>
         )}
 
-        <div style={{ flex: compact ? '0 1 auto' : '1 1 180px', minWidth: 0 }}>
+        <div className={compact ? undefined : 'mt-footer-link-col'} style={{ flex: compact ? '0 1 auto' : '1 1 180px', minWidth: 0 }}>
           {!compact && (
             <p style={{ color: '#F2CF63', fontSize: 17, fontWeight: 700, margin: '0 0 16px' }}>{t(content.footer.policies as { bn: string; en: string })}</p>
           )}
@@ -60,7 +63,7 @@ export default function Footer({ compact = false }: FooterProps) {
           </div>
         </div>
 
-        <div style={{ flex: compact ? '1 1 360px' : '1 1 280px', minWidth: 0 }}>
+        <div className={compact ? undefined : 'mt-footer-contact-col'} style={{ flex: compact ? '1 1 360px' : '1 1 280px', minWidth: 0 }}>
           {!compact && (
             <p style={{ color: '#F2CF63', fontSize: 17, fontWeight: 700, margin: '0 0 16px' }}>{t(content.footer.contact as { bn: string; en: string })}</p>
           )}
