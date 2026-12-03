@@ -2,15 +2,17 @@ import { useEffect } from 'react'
 import { content } from '@/lib/content'
 import { useLocale } from '@/i18n/LocaleContext'
 import { useCart } from '@/cart/CartContext'
+import { useCheckoutModal } from '@/cart/CheckoutModalContext'
 import { CartIcon } from '@/components/WhatsAppIcon'
 
 interface CartToastProps {
   cartHref?: string
 }
 
-export default function CartToast({ cartHref = '#checkout' }: CartToastProps) {
+export default function CartToast(_props: CartToastProps) {
   const { t } = useLocale()
   const { toast, dismissToast } = useCart()
+  const { openCheckout } = useCheckoutModal()
 
   useEffect(() => {
     if (!toast) return
@@ -45,8 +47,12 @@ export default function CartToast({ cartHref = '#checkout' }: CartToastProps) {
         </span>
         <span style={{ fontWeight: 600, fontSize: 14, flex: '1 1 auto', minWidth: 100 }}>{toast.label}</span>
         <a
-          href={cartHref}
-          onClick={dismissToast}
+          href="#checkout"
+          onClick={(e) => {
+            e.preventDefault()
+            dismissToast()
+            openCheckout()
+          }}
           style={{
             flex: 'none',
             background: '#F2CF63',

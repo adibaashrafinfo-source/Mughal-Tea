@@ -4,6 +4,7 @@ import { content, type NavLink } from '@/lib/content'
 import { useLocale } from '@/i18n/LocaleContext'
 import { formatNumber } from '@/lib/digits'
 import { useCart } from '@/cart/CartContext'
+import { useCheckoutModal } from '@/cart/CheckoutModalContext'
 import { CartIcon } from '@/components/WhatsAppIcon'
 
 interface HeaderProps {
@@ -12,9 +13,10 @@ interface HeaderProps {
   cartHref?: string
 }
 
-export default function Header({ navItems, logoHref, cartHref = '#checkout' }: HeaderProps) {
+export default function Header({ navItems, logoHref }: HeaderProps) {
   const { t, locale, toggleLocale } = useLocale()
   const { totalCount } = useCart()
+  const { openCheckout } = useCheckoutModal()
   const [menuOpen, setMenuOpen] = useState(false)
 
   const navLinks = navItems.map((item) =>
@@ -83,7 +85,12 @@ export default function Header({ navItems, logoHref, cartHref = '#checkout' }: H
             <span style={{ color: locale === 'en' ? '#F2CF63' : '#C9D2EA' }}>EN</span>
           </button>
           <a
-            href={cartHref}
+            href="#checkout"
+            onClick={(e) => {
+              e.preventDefault()
+              setMenuOpen(false)
+              openCheckout()
+            }}
             className="mt-header-cart-pill"
             style={{
               display: 'flex',

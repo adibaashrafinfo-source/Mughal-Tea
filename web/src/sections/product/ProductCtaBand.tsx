@@ -1,5 +1,6 @@
 import { content, type Product } from '@/lib/content'
 import { useLocale } from '@/i18n/LocaleContext'
+import { useCheckoutModal } from '@/cart/CheckoutModalContext'
 
 interface ProductCtaBandProps {
   product: Product
@@ -7,6 +8,7 @@ interface ProductCtaBandProps {
 
 export default function ProductCtaBand({ product }: ProductCtaBandProps) {
   const { t } = useLocale()
+  const { openCheckout } = useCheckoutModal()
   const ctaBand = content.productPage.ctaBand as { title: { bn: string; en: string }; order: { bn: string; en: string }; whatsapp: { bn: string; en: string } }
 
   return (
@@ -29,12 +31,13 @@ export default function ProductCtaBand({ product }: ProductCtaBandProps) {
           {content.brand.taglineSecondary as string}
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, justifyContent: 'center', marginTop: 32 }}>
-          <a
-            href="/#checkout"
-            style={{ display: 'inline-flex', alignItems: 'center', background: '#D9A520', color: '#0B1E4A', fontWeight: 700, fontSize: 18, padding: '0 36px', minHeight: 56, borderRadius: 999 }}
+          <button
+            type="button"
+            onClick={openCheckout}
+            style={{ display: 'inline-flex', alignItems: 'center', background: '#D9A520', color: '#0B1E4A', fontWeight: 700, fontSize: 18, padding: '0 36px', minHeight: 56, borderRadius: 999, border: 0, cursor: 'pointer' }}
           >
             {t(ctaBand.order)}
-          </a>
+          </button>
           <a
             href={content.contact.whatsapp as string}
             style={{ display: 'inline-flex', alignItems: 'center', color: '#fff', fontWeight: 600, fontSize: 18, padding: '0 30px', minHeight: 56, borderRadius: 999, border: '1.5px solid rgba(255,255,255,.55)' }}

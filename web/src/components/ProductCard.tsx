@@ -5,6 +5,7 @@ import { useLocale } from '@/i18n/LocaleContext'
 import { formatNumber } from '@/lib/digits'
 import { formatMoney } from '@/lib/money'
 import { useCart } from '@/cart/CartContext'
+import { useCheckoutModal } from '@/cart/CheckoutModalContext'
 import { usePricing } from '@/data/PricingContext'
 
 interface ProductCardProps {
@@ -14,6 +15,7 @@ interface ProductCardProps {
 export default function ProductCard({ product }: ProductCardProps) {
   const { t, locale } = useLocale()
   const { addItem } = useCart()
+  const { openCheckout } = useCheckoutModal()
   const { getVariant } = usePricing()
   const [size, setSize] = useState<100 | 200 | 500>(500)
   const [qty, setQty] = useState(1)
@@ -22,9 +24,15 @@ export default function ProductCard({ product }: ProductCardProps) {
   const price = getVariant(product.id, size).price
 
   const handleAddToCart = () => {
-    addItem(product.id, size, qty, t(content.ui.cartToastAdded, { name: product.name }))
+    addItem(product.id, size, qty)
     setAdded(true)
     window.setTimeout(() => setAdded(false), 1500)
+    openCheckout()
+  }
+
+  const handleOrderNow = () => {
+    addItem(product.id, size, qty)
+    openCheckout()
   }
 
   return (
@@ -129,9 +137,9 @@ export default function ProductCard({ product }: ProductCardProps) {
           >
             {added ? t(content.ui.added) : t(content.ui.addToCart)}
           </button>
-          <a
-            href="#checkout"
-            onClick={handleAddToCart}
+          <button
+            type="button"
+            onClick={handleOrderNow}
             style={{
               flex: '1 1 140px',
               minHeight: 50,
@@ -149,7 +157,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             }}
           >
             {t(content.ui.orderNow)}
-          </a>
+          </button>
         </div>
       </div>
     </article>

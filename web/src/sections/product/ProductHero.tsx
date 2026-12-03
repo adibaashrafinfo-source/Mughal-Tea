@@ -5,6 +5,7 @@ import { formatNumber } from '@/lib/digits'
 import { formatMoney } from '@/lib/money'
 import { WhatsAppGlyph } from '@/components/WhatsAppIcon'
 import { useCart } from '@/cart/CartContext'
+import { useCheckoutModal } from '@/cart/CheckoutModalContext'
 import { usePricing } from '@/data/PricingContext'
 
 interface ProductHeroProps {
@@ -22,6 +23,7 @@ const BADGES: { bn: string; en: string }[] = [
 export default function ProductHero({ product }: ProductHeroProps) {
   const { t, locale } = useLocale()
   const { addItem } = useCart()
+  const { openCheckout } = useCheckoutModal()
   const { getVariant } = usePricing()
   const [size, setSize] = useState<100 | 200 | 500>(500)
   const [qty, setQty] = useState(1)
@@ -30,9 +32,15 @@ export default function ProductHero({ product }: ProductHeroProps) {
   const price = getVariant(product.id, size).price
 
   const handleAddToCart = () => {
-    addItem(product.id, size, qty, t(content.ui.cartToastAdded, { name: product.name }))
+    addItem(product.id, size, qty)
     setAdded(true)
     window.setTimeout(() => setAdded(false), 1500)
+    openCheckout()
+  }
+
+  const handleOrderNow = () => {
+    addItem(product.id, size, qty)
+    openCheckout()
   }
 
   return (
@@ -166,17 +174,19 @@ export default function ProductHero({ product }: ProductHeroProps) {
           >
             {added ? t(content.ui.added) : t(content.ui.addToCart)}
           </button>
-          <a
-            href="/#checkout"
-            onClick={handleAddToCart}
+          <button
+            type="button"
+            onClick={handleOrderNow}
             style={{
               flex: '1 1 180px',
               minHeight: 58,
               borderRadius: 16,
+              border: 0,
               background: '#0B1E4A',
               color: '#F2CF63',
               fontWeight: 700,
               fontSize: 18,
+              cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -184,7 +194,7 @@ export default function ProductHero({ product }: ProductHeroProps) {
             }}
           >
             {t(content.ui.orderNow)}
-          </a>
+          </button>
         </div>
 
         <a
